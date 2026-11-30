@@ -233,7 +233,8 @@
 
 <nav class="tabs" aria-label="Navigasi dashboard">
   <div class="tabbar" role="tablist">
-    <button class="tab active" id="tab-pay" role="tab" aria-selected="true" aria-controls="pay" data-panel="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>Pembayaran Pajak</button>
+    <button class="tab active" id="tab-pay" role="tab" aria-selected="true" aria-controls="pay" data-panel="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>Overview</button>
+    <button class="tab" id="tab-rincian" role="tab" aria-selected="false" aria-controls="rincian" tabindex="-1" data-panel="rincian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Rincian Pajak</button>
     <button class="tab" id="tab-analysis" role="tab" aria-selected="false" aria-controls="analysis" tabindex="-1" data-panel="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analisis &amp; Rekomendasi</button>
   </div>
 </nav>
@@ -243,7 +244,7 @@
   <!-- ===================== PEMBAYARAN PAJAK ===================== -->
   <div id="pay" role="tabpanel" aria-labelledby="tab-pay">
     <section class="section">
-      <h2 class="section-title"><span class="num">01</span> Rekap Pembayaran Pajak</h2>
+      <h2 class="section-title"><span class="num">03</span> Rekap Pembayaran Pajak</h2>
       <div class="rule"></div>
 
       <div class="cards" id="monthly-kpis" aria-live="polite"></div>
@@ -302,6 +303,15 @@
         </div>
       </div>
 
+    </section>
+  </div>
+
+  <!-- ===================== RINCIAN PAJAK ===================== -->
+  <div id="rincian" role="tabpanel" aria-labelledby="tab-rincian" hidden>
+    <section class="section">
+      <h2 class="section-title"><span class="num">03</span> Rincian Pajak</h2>
+      <div class="rule"></div>
+
       <div class="table-head"><h3>Rekap Unit · Januari–Oktober 2026</h3></div>
       <div class="box">
         <div class="box-head">
@@ -332,6 +342,21 @@
         <div class="chart tall"><canvas id="unitCompChart"></canvas></div>
       </div>
 
+      <div class="table-head"><h3>Rincian Agregat Bulanan · Komposisi Per Unit</h3></div>
+      <div class="box">
+        <div class="box-head">
+          <div class="chart-toolbar">
+            <label for="unitMonthSort">Urutkan berdasarkan:</label>
+            <select id="unitMonthSort"></select>
+          </div>
+        </div>
+        <div class="leg-wrap">
+          <div class="leg" id="unitMonthLeg"></div>
+          <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+        </div>
+        <div class="chart tall"><canvas id="unitMonthChart"></canvas></div>
+      </div>
+
       <div class="table-head"><h3>Rincian Agregat Bulanan · Operasi, Investasi &amp; Pasal</h3></div>
       <div class="box">
         <div class="box-head">
@@ -355,21 +380,21 @@
         <table id="monthly-table">
           <thead>
             <tr>
-              <th>Masa</th><th>PPN (Rp)</th><th>PPh (Rp)</th><th>Total (Rp)</th><th>Perubahan MoM</th><th>Kumulatif YTD (Rp)</th><th>Status</th>
+              <th>Masa</th><th>PPN (Rp)</th><th>PPh (Rp)</th><th>Total (Rp)</th><th>Δ MOM</th><th>Kumulatif YTD (Rp)</th><th>Status</th>
             </tr>
           </thead>
           <tbody id="monthly-body"></tbody>
           <tfoot id="monthly-foot"></tfoot>
         </table>
       </div>
-      <p class="small">MoM = perubahan total terhadap bulan kalender sebelumnya, bukan terhadap baris sebelumnya setelah filter. Filter hanya memengaruhi KPI, grafik, tabel, dan CSV bulanan.</p>
+      <p class="small">MOM = perubahan total terhadap bulan kalender sebelumnya, bukan terhadap baris sebelumnya setelah filter. Filter hanya memengaruhi KPI, grafik, tabel, dan CSV bulanan.</p>
     </section>
   </div>
 
   <!-- ===================== ANALISIS & REKOMENDASI ===================== -->
   <div id="analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
     <section class="section">
-      <h2 class="section-title"><span class="num">03</span> Analisis &amp; Rekomendasi</h2>
+      <h2 class="section-title"><span class="num">04</span> Analisis &amp; Rekomendasi</h2>
       <div class="rule"></div>
       <p class="intro">Temuan berbasis angka realisasi Januari–Oktober. Rekomendasi berfokus pada pengendalian kas, konsentrasi pembayaran, dan mutu data; tidak menyimpulkan keterlambatan atau pelanggaran tanpa dokumen pendukung.</p>
 
@@ -426,7 +451,7 @@ const units=[
   [5219,'UP3 Klaten',574293916,1747497012,85651798,78480186,0,276971509,113210855,327892638],
   [5220,'UP3 Pekalongan',1069343057,1994594708,50207238,254368871,0,288705699,185679322,407602486],
   [5221,'UP3 Cilacap',952402786,1668184678,47047002,199640120,0,229364321,134921359,341130084],
-  [5222,'UP3 Demak',464566827,1238834666,29890546,91621119,0,222042766,78302657,265251774],
+  [5222,'UP3 Grobogan',464566827,1238834666,29890546,91621119,0,222042766,78302657,265251774],
   [5223,'UP3 Sukoharjo',674881398,1005898844,70267289,119446744,0,77586601,115024084,152276550],
   [5256,'UP2D Jateng',2166861638,3055562751,163879877,734904885,0,77711516,470536307,505959971]
 ].map(([ba,name,op,inv,p22,p23,p15,p42,phOp,phInv])=>({
@@ -588,10 +613,56 @@ function renderMonthly(){
 
 /* ---------- KOMPOSISI ---------- */
 const UNIT_COMP_COLORS=['#0F6E8C','#1B3A63','#D9A21B','#2877A8','#7A4FA3','#8D9AAC','#2E9E6B','#D9534F','#E08A3C','#4FB3BF','#9C6B30','#5B6ABF','#B5527A','#6E8B3D','#3E4C63'];
+/* Nama unit pada grafik (penulisan singkat) */
+const UNIT_SHORT={5201:'UID',5211:'UP3 KDS',5212:'UP3 SKA',5213:'UP3 YGY',5214:'UP3 MGL',5215:'UP3 PWT',5216:'UP3 TGL',5217:'UP3 SMG',5218:'UP3 SLT',5219:'UP3 KLT',5220:'UP3 PKL',5221:'UP3 CLP',5222:'UP3 GBO',5223:'UP3 SKH',5256:'UP2D'};
+const UNIT_ORDER=[5201,5211,5212,5213,5214,5215,5216,5217,5218,5219,5220,5221,5222,5223,5256];
+/* Data per unit per bulan (Rp), urutan Januari–Oktober. Total = PPN + JUMLAH PPh. */
+const UNIT_RAW_PPN={
+  5201:[2751714914,8000866726,17631361001,22519938091,12427820739,22647569829,24412206281,19179369555,16220215051,13886062320],
+  5211:[0,450608006,731862962,788185003,449795154,1204186056,375363827,513459169,268051963,185304868],
+  5212:[86466184,220404759,370134353,812986825,414384422,384424322,515766554,347042363,294280719,419336656],
+  5213:[0,122262999,465590785,553196497,0,0,0,0,0,0],
+  5214:[0,124660702,179520404,579967617,139644177,259188534,225465108,401452496,307966998,720246880],
+  5215:[8317441,134899500,211068771,462546627,314030184,347417667,283849467,278468177,333656544,221481029],
+  5216:[0,262971435,169171363,626815162,438806806,527978001,412958203,344991477,190138218,373599440],
+  5217:[0,196597852,377431921,561716169,719689330,487587767,715789561,213803235,366832669,587908693],
+  5218:[0,118264889,54843506,204276433,143546648,214638345,193403329,157773052,106161894,189634884],
+  5219:[29504698,75215526,195216598,425431070,259186480,292823076,262158563,164715673,373148671,244390573],
+  5220:[2215990,32363066,343740980,638160344,306448308,272591500,458469507,232919379,599764155,177264536],
+  5221:[34593549,196468931,134635735,363317864,387227696,261115993,169372922,397183010,290542612,386129152],
+  5222:[2964500,104035627,219782897,254110269,142191511,283672168,159495204,148801090,264120632,124227595],
+  5223:[918736,148096053,136338445,386333821,150554368,98044472,124210661,253914940,198703818,183664928],
+  5256:[211528049,193943531,517216968,479528092,353552475,517554916,507459727,647168356,752794625,1041677650]
+};
+const UNIT_RAW_PPH={
+  5201:[1848067237,1459926193,1876641613,4412636192,3608059036,3767726823,4643096294,2467454300,3960451537,2456595465],
+  5211:[0,70725557,170995762,122480019,51924539,266657103,81225257,84725083,59870703,38248423],
+  5212:[7892685,42602634,76271821,135481866,71621806,75267337,69674220,76061969,45436206,61799171],
+  5213:[18629,20573,105160063,42757291,55569996,0,0,0,0,0],
+  5214:[60500,21542175,41895253,97790523,2779524,66931687,26233068,53161550,92239791,149494379],
+  5215:[1203490,21667873,35580992,77536880,53339250,55196602,54941592,47222246,47446827,47735915],
+  5216:[306306,45201367,27500946,87854290,82877705,94542899,65773200,61610940,26001040,55987116],
+  5217:[0,20157986,59915010,110276816,110659017,158293735,80883444,57287357,77218340,116879392],
+  5218:[3087387,20114275,5527464,36669832,10967406,38095941,46233715,23027844,24034034,32079323],
+  5219:[18689040,10804544,39316320,81017401,47575147,55718155,48858919,30753690,62466421,45903856],
+  5220:[0,7365334,60154806,123199750,54280773,62086490,87337940,46656703,108225202,43974810],
+  5221:[0,40296633,22547091,77470516,86465479,45161633,27055896,63970600,70893572,42190023],
+  5222:[539000,16333705,47106656,36432903,36268882,68626785,36352592,4400596,84593182,12900130],
+  5223:[0,15923746,29418806,44773269,35963196,15072687,18088947,36488536,30610710,40960737],
+  5256:[9642268,33528247,96555590,116482489,75793341,99014219,80341447,154128484,135859281,175150912]
+};
+const unitMonthTotal=(ba,i)=>(UNIT_RAW_PPN[ba][i]||0)+(UNIT_RAW_PPH[ba][i]||0);
+const unitMonthItems=()=>available.map(x=>{
+  const vals=UNIT_ORDER.map(ba=>unitMonthTotal(ba,x.i));
+  return {label:x.name,total:vals.reduce((a,b)=>a+b,0),vals};
+});
 function renderUnits(){
   stackedChart({canvasId:'unitCompChart',legId:'unitCompLeg',selId:'unitCompSort',sortAll:'total',
-    names:units.map(u=>u.name),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total semua unit',
+    names:units.map(u=>UNIT_SHORT[u.ba]),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total semua unit',
     items:STK_NAMES.map((n,i)=>({label:n,total:sum(units,STK_KEYS[i]),vals:units.map(u=>u[STK_KEYS[i]])}))});
+  stackedChart({canvasId:'unitMonthChart',legId:'unitMonthLeg',selId:'unitMonthSort',sortAll:'none',
+    names:UNIT_ORDER.map(ba=>UNIT_SHORT[ba]),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total pajak bulan ini',
+    items:unitMonthItems()});
   stackedChart({canvasId:'unitStackChart',legId:'unitStackLeg',selId:'unitStackSort',sortAll:'total',
     items:units.map(u=>({label:u.name,total:u.total,vals:[u.op,u.inv,u.p22,u.p23,u.p15,u.p42]}))});
 }
@@ -1326,7 +1397,7 @@ makeTableSortable('monthly-table');
 window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll('#pay .box').forEach(el=>gsap.from(el,{y:12,duration:.45,scrollTrigger:{trigger:el,start:'top 94%',once:true}}));
+  document.querySelectorAll('#pay .box, #rincian .box').forEach(el=>gsap.from(el,{y:12,duration:.45,scrollTrigger:{trigger:el,start:'top 94%',once:true}}));
 }
 function restorePageView(){
   const tab=restoredView?.tab;
