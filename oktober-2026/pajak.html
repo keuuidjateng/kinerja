@@ -78,7 +78,7 @@
     .chart.short{height:280px}
     .chart.tall{height:460px}
     .chart.xtall{height:560px}
-    #ppn-split{height:340px}
+    #ppn-split,#pph-split{height:340px}
     .chart-note{font-size:11.5px;color:var(--text2);margin-top:8px}
 
     /* FILTER & TABEL */
@@ -143,9 +143,8 @@
     .ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
     .ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
     .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-    #pph-chart-legend{grid-template-columns:repeat(4,max-content);justify-content:center}
-    #ppn-donut-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px}
-    #ppn-donut-legend button{justify-content:center}
+    #ppn-donut-legend,#pph-donut-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px}
+    #ppn-donut-legend button,#pph-donut-legend button{justify-content:center}
     .leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
     .leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
     .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
@@ -184,7 +183,7 @@
     @media(max-width:600px){
       .cards{grid-template-columns:1fr}
       .ai-donut-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
-      #ppn-split{height:300px}
+      #ppn-split,#pph-split{height:300px}
       .chart-toolbar{flex-wrap:wrap}
       .chart-toolbar select{min-width:0;max-width:100%}
       .chart{height:300px}
@@ -274,23 +273,6 @@
           <div class="chart-note">Nilai kumulatif November–Desember tidak diteruskan karena data belum tersedia.</div>
         </div>
       </div>
-
-      <div class="table-head">
-        <h3>Rekap Bulanan · Rupiah Penuh</h3>
-        <button class="btn" id="export-month">Unduh CSV bulanan</button>
-      </div>
-      <div class="table-wrap" tabindex="0" aria-label="Tabel bulanan dapat digeser horizontal">
-        <table id="monthly-table">
-          <thead>
-            <tr>
-              <th>Masa</th><th>PPN (Rp)</th><th>PPh (Rp)</th><th>Total (Rp)</th><th>Perubahan MoM</th><th>Kumulatif YTD (Rp)</th><th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="monthly-body"></tbody>
-          <tfoot id="monthly-foot"></tfoot>
-        </table>
-      </div>
-      <p class="small">MoM = perubahan total terhadap bulan kalender sebelumnya, bukan terhadap baris sebelumnya setelah filter. Filter hanya memengaruhi KPI, grafik, tabel, dan CSV bulanan.</p>
     </section>
 
     <section class="section">
@@ -310,22 +292,13 @@
           <div id="ppn-legend" hidden></div>
         </div>
         <div class="box">
-          <h3>Perbandingan PPh per Pasal</h3>
+          <h3>Komposisi PPh</h3>
           <div class="small">Basis total PPh · Rp37,98 Miliar</div>
-          <div class="chart short" id="pph-split" role="img" aria-label="Grafik PPh per pasal."></div>
-        </div>
-      </div>
-
-      <div class="grid" style="margin-top:16px">
-        <div class="box">
-          <h3>Kontribusi Unit Terbesar</h3>
-          <div class="small">Lima unit terbesar · persentase terhadap total pajak YTD</div>
-          <div class="rank-list" id="ranking"></div>
-        </div>
-        <div class="box">
-          <h3>Rekonsiliasi Angka</h3>
-          <div id="audit" aria-live="polite"></div>
-          <p class="small">Kecocokan aritmetika bukan bukti kepatuhan pajak. Validasi kewajiban, tanggal setor, bukti potong, dan NTPN (Nomor Transaksi Penerimaan Negara) memerlukan dokumen pendukung.</p>
+          <div class="chart short" id="pph-split" role="img" aria-label="Donat PPh per pasal.">
+            <canvas id="pphDonut"></canvas>
+          </div>
+          <div id="pph-donut-legend" class="ai-donut-legend" aria-label="Legenda donat PPh"></div>
+          <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
         </div>
       </div>
 
@@ -344,6 +317,21 @@
         <div class="chart xtall"><canvas id="unitStackChart"></canvas></div>
       </div>
 
+      <div class="table-head"><h3>Rincian Agregat Jenis Pajak · Komposisi Per Unit</h3></div>
+      <div class="box">
+        <div class="box-head">
+          <div class="chart-toolbar">
+            <label for="unitCompSort">Urutkan berdasarkan:</label>
+            <select id="unitCompSort"></select>
+          </div>
+        </div>
+        <div class="leg-wrap">
+          <div class="leg" id="unitCompLeg"></div>
+          <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+        </div>
+        <div class="chart tall"><canvas id="unitCompChart"></canvas></div>
+      </div>
+
       <div class="table-head"><h3>Rincian Agregat Bulanan · Operasi, Investasi &amp; Pasal</h3></div>
       <div class="box">
         <div class="box-head">
@@ -358,6 +346,23 @@
         </div>
         <div class="chart tall"><canvas id="monthStackChart"></canvas></div>
       </div>
+
+      <div class="table-head">
+        <h3>Rekap Bulanan · Rupiah Penuh</h3>
+        <button class="btn" id="export-month">Unduh CSV bulanan</button>
+      </div>
+      <div class="table-wrap" tabindex="0" aria-label="Tabel bulanan dapat digeser horizontal">
+        <table id="monthly-table">
+          <thead>
+            <tr>
+              <th>Masa</th><th>PPN (Rp)</th><th>PPh (Rp)</th><th>Total (Rp)</th><th>Perubahan MoM</th><th>Kumulatif YTD (Rp)</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-body"></tbody>
+          <tfoot id="monthly-foot"></tfoot>
+        </table>
+      </div>
+      <p class="small">MoM = perubahan total terhadap bulan kalender sebelumnya, bukan terhadap baris sebelumnya setelah filter. Filter hanya memengaruhi KPI, grafik, tabel, dan CSV bulanan.</p>
     </section>
   </div>
 
@@ -582,39 +587,17 @@ function renderMonthly(){
 }
 
 /* ---------- KOMPOSISI ---------- */
+const UNIT_COMP_COLORS=['#0F6E8C','#1B3A63','#D9A21B','#2877A8','#7A4FA3','#8D9AAC','#2E9E6B','#D9534F','#E08A3C','#4FB3BF','#9C6B30','#5B6ABF','#B5527A','#6E8B3D','#3E4C63'];
 function renderUnits(){
+  stackedChart({canvasId:'unitCompChart',legId:'unitCompLeg',selId:'unitCompSort',sortAll:'total',
+    names:units.map(u=>u.name),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total semua unit',
+    items:STK_NAMES.map((n,i)=>({label:n,total:sum(units,STK_KEYS[i]),vals:units.map(u=>u[STK_KEYS[i]])}))});
   stackedChart({canvasId:'unitStackChart',legId:'unitStackLeg',selId:'unitStackSort',sortAll:'total',
     items:units.map(u=>({label:u.name,total:u.total,vals:[u.op,u.inv,u.p22,u.p23,u.p15,u.p42]}))});
 }
 function renderComposition(){
   const op=sum(units,'op'),inv=sum(units,'inv'),parts=[['Operasi',op,C.teal],['Investasi',inv,C.navy]];
   $('ppn-legend').innerHTML=parts.map(([n,v,c])=>`<span><i class="dot" style="background:${c}"></i>${n}: <b>${bn(v)}</b> (${pct(v/T.ppn*100)})</span>`).join('<br>');
-  const pasals=[['Pasal 23',expected.p23,C.navy],['Pasal 22',expected.p22,C.gold],['Pasal 4(2)',expected.p42,C.teal],['Pasal 15',expected.p15,C.purple]];
-  draw('pph-split',{
-    tooltip:{...tip,formatter:ps=>`<div class="tip"><strong>${ps[0].name}</strong>${rp(ps[0].value)}<br>${pct(ps[0].value/T.pph*100)} dari PPh</div>`},
-    grid:{left:85,right:65,top:20,bottom:30},
-    xAxis:axis(),
-    yAxis:{type:'category',inverse:true,data:pasals.map(x=>x[0]),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#41526B'}},
-    series:[{name:'PPh',type:'bar',barMaxWidth:30,label:{show:true,position:'right',color:C.navy,formatter:p=>pct(p.value/T.pph*100)},data:pasals.map(([name,value,color])=>({name,value,itemStyle:{color}}))}]
-  });
-  const ranked=[...units].sort((a,b)=>b.total-a.total);
-  $('ranking').innerHTML=ranked.slice(0,5).map((u,i)=>`<div class="rank-row">
-    <div class="rank-no">${i+1}</div>
-    <div><div class="rank-label">${u.name}</div><div class="bar-bg"><div class="bar-fill" style="width:${u.total/T.total*100}%"></div></div></div>
-    <div class="rank-value">${bn(u.total)}<br><span class="small">${pct(u.total/T.total*100)}</span></div>
-  </div>`).join('');
-  const checks=[
-    ['Rekap bulanan vs total sumber',['ppn','pph','total'].every(k=>T[k]===expected[k])],
-    ['Total unit vs total bulanan',['ppn','pph','total'].every(k=>sum(units,k)===T[k])],
-    ['Rincian bulanan PPN dan pasal',available.every(x=>x.op+x.inv===x.ppn&&x.p22+x.p23+x.p15+x.p42===x.pph)],
-    ['Komposisi unit vs total sumber',Object.keys(expected).every(k=>sum(units,k)===expected[k])],
-    ['PPh operasi + investasi per unit',units.every(x=>x.phOp+x.phInv===x.pph)]
-  ];
-  window.auditResults=checks;
-  $('audit').innerHTML=`<div class="callout ${checks.every(x=>x[1])?'teal':'red'}">
-    <b>${checks.every(x=>x[1])?'5 pemeriksaan aritmetika cocok':'Ada selisih: perlu verifikasi'}</b>
-    <ul class="audit-list">${checks.map(([n,ok])=>`<li>${n}: <b>${ok?'cocok':'SELISIH'}</b></li>`).join('')}</ul>
-  </div>`;
   stackedChart({canvasId:'monthStackChart',legId:'monthStackLeg',selId:'monthStackSort',sortAll:'none',
     items:available.map(x=>({label:x.name,total:x.total,vals:[x.op,x.inv,x.p22,x.p23,x.p15,x.p42]}))});
 }
@@ -870,11 +853,11 @@ renderComposition=function(){
     {name:'Pasal 4(2)',value:expected.p42,color:C.teal},
     {name:'Pasal 15',value:expected.p15,color:C.purple}
   ];
-  makeLegend('pph-split','pph-chart-legend',pasals,{kind:'bar-items'});
+  renderPphDonut(pasals);
 };
 
 /* ---------- DONAT PPN (format mengikuti donat Komposisi Nilai AI per Program) ---------- */
-let ppnDonut=null;
+let ppnDonut=null,pphDonut=null;
 const PPN_VEILS=[0,0.06,0.12,0.18,0.24,0.30,0.36,0.42];
 const PPN_BACKDROPS=['#FFFFFF','#E8EEF5','#000000','#20304A',C.teal,C.navy];
 const ppnAlpha=a=>Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
@@ -925,7 +908,8 @@ const ppnCenter={
     const ctx=chart.ctx;
     ctx.save();
     ctx.textAlign='center';ctx.textBaseline='middle';
-    const val='Rp'+fmt(T.ppn/1e9,2)+' M';
+    const cf=chart.options.plugins.ppnCenter||{total:T.ppn,center:'TOTAL PPN YTD'};
+    const val='Rp'+fmt(cf.total/1e9,2)+' M';
     ctx.font='700 100px Arial, Helvetica, sans-serif';
     const fs=Math.floor(100*(el.innerRadius*1.9)/ctx.measureText(val).width);
     ctx.font=`700 ${fs}px Arial, Helvetica, sans-serif`;
@@ -934,7 +918,7 @@ const ppnCenter={
     const fl=Math.max(9,Math.round(fs*0.42));
     ctx.font=`600 ${fl}px Arial, Helvetica, sans-serif`;
     ctx.fillStyle='#6B7280';
-    ctx.fillText('TOTAL PPN YTD',el.x,el.y-fs*0.85);
+    ctx.fillText(cf.center,el.x,el.y-fs*0.85);
     ctx.restore();
   }
 };
@@ -944,7 +928,7 @@ const ppnFx={
     const st=chart._fx;
     if(!st) return;
     const e=args.event;
-    if(e.type==='mouseout'){ppnSetHover(-1,null);return;}
+    if(e.type==='mouseout'){ppnSetHover(-1,null,chart);return;}
     if(e.x==null) return;
     const p={x:e.x,y:e.y};
     let hit=-1;
@@ -963,11 +947,11 @@ const ppnFx={
         chart._pulse=null;chart._dhover=-1;
         chart.toggleDataVisibility(hit);
         chart.update();
-        ppnSyncLegend();
+        ppnSyncLegend(chart);
       }
       return;
     }
-    ppnSetHover(hit,p);
+    ppnSetHover(hit,p,chart);
   },
   afterDraw(chart){
     const arcs=chart.getDatasetMeta(0).data;
@@ -992,42 +976,42 @@ const ppnFx={
     }
   }
 };
-function ppnPulseLoop(){
-  if(ppnDonut._pulseRaf) return;
+function ppnPulseLoop(ch){
+  if(ch._pulseRaf) return;
   const step=()=>{
-    ppnDonut._pulseRaf=null;
-    if(!ppnDonut._pulse){ppnDonut.draw();return;}
-    ppnDonut.draw();
-    ppnDonut._pulseRaf=requestAnimationFrame(step);
+    ch._pulseRaf=null;
+    if(!ch._pulse){ch.draw();return;}
+    ch.draw();
+    ch._pulseRaf=requestAnimationFrame(step);
   };
-  ppnDonut._pulseRaf=requestAnimationFrame(step);
+  ch._pulseRaf=requestAnimationFrame(step);
 }
-function ppnSetHover(hit,p){
-  const st=ppnDonut._fx;
-  const vis=hit>=0&&ppnDonut.getDataVisibility(hit);
+function ppnSetHover(hit,p,ch=ppnDonut){
+  const st=ch._fx;
+  const vis=hit>=0&&ch.getDataVisibility(hit);
   const want=(vis&&st)?hit:-1;
-  ppnDonut.canvas.style.cursor=want>=0?'pointer':'default';
-  if(want===(ppnDonut._dhover??-1)){
+  ch.canvas.style.cursor=want>=0?'pointer':'default';
+  if(want===(ch._dhover??-1)){
     if(want>=0){
-      ppnDonut.setActiveElements([{datasetIndex:0,index:want}]);
-      ppnDonut.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
-      ppnDonut.draw();
+      ch.setActiveElements([{datasetIndex:0,index:want}]);
+      ch.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
+      ch.draw();
     }
     return;
   }
-  ppnDonut._dhover=want;
+  ch._dhover=want;
   if(want>=0){
-    ppnDonut.setActiveElements([{datasetIndex:0,index:want}]);
-    ppnDonut.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
-    ppnDonut._pulse={i:want,color:ppnDonut.data.datasets[0].glowColors[want]};
-    ppnPulseLoop();
+    ch.setActiveElements([{datasetIndex:0,index:want}]);
+    ch.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
+    ch._pulse={i:want,color:ch.data.datasets[0].glowColors[want]};
+    ppnPulseLoop(ch);
   }else{
-    ppnDonut.setActiveElements([]);
-    ppnDonut.tooltip.setActiveElements([],{x:0,y:0});
-    ppnDonut._pulse=null;
+    ch.setActiveElements([]);
+    ch.tooltip.setActiveElements([],{x:0,y:0});
+    ch._pulse=null;
     ppnHidePopup();
   }
-  ppnDonut.update('none');
+  ch.update('none');
 }
 function ppnHidePopup(){
   const box=document.getElementById('ppnPopup');
@@ -1059,7 +1043,8 @@ function ppnExternalTooltip({chart,tooltip}){
   swatch.style.background=skin.swatch;
   swatch.style.boxShadow='inset 0 0 0 1px '+skin.edge;
   const value=document.createElement('span');
-  value.textContent=bn(point.raw)+' ('+pct(point.raw/T.ppn*100)+' dari total PPN YTD)';
+  const cf=chart.options.plugins.ppnCenter||{total:T.ppn,suffix:'dari total PPN YTD'};
+  value.textContent=bn(point.raw)+' ('+pct(point.raw/cf.total*100)+' '+cf.suffix+')';
   row.append(swatch,value);
   box.replaceChildren(title,row);
   box.style.backgroundColor=skin.hue;
@@ -1084,49 +1069,56 @@ function ppnExternalTooltip({chart,tooltip}){
   box.style.left=pos.x+'px';
   box.style.top=pos.y+'px';
 }
-function renderPpnDonut(parts){
-  if(ppnDonut) ppnDonut.destroy();
-  ppnDonut=new Chart(document.getElementById('ppnDonut'),{
+function buildDonut(canvasId,legendId,parts,cfg,old){
+  if(old) old.destroy();
+  const ch=new Chart(document.getElementById(canvasId),{
     type:'doughnut',
     data:{
-      labels:parts.map(p=>p.label),
+      labels:parts.map(p=>p.label||p.name),
       datasets:[{data:parts.map(p=>p.value),backgroundColor:parts.map(p=>p.color),glowColors:parts.map(p=>p.color),borderColor:'#FFFFFF',borderWidth:2,hoverOffset:10}]
     },
     options:{
       responsive:true,maintainAspectRatio:false,animation:false,cutout:'62%',layout:{padding:8},
-      plugins:{legend:{display:false},tooltip:{enabled:false,external:ppnExternalTooltip}}
+      plugins:{legend:{display:false},tooltip:{enabled:false,external:ppnExternalTooltip},ppnCenter:{...cfg,legendId}}
     },
     plugins:[ppnCenter,ppnFx]
   });
-  buildPpnLegend(parts);
+  buildPpnLegend(ch,legendId,parts);
+  return ch;
 }
-function buildPpnLegend(parts){
-  const box=document.getElementById('ppn-donut-legend');
-  box.innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${p.color}"></i><span>${p.label}</span></button>`).join('');
+function renderPpnDonut(parts){
+  ppnDonut=buildDonut('ppnDonut','ppn-donut-legend',parts,{total:T.ppn,center:'TOTAL PPN YTD',suffix:'dari total PPN YTD'},ppnDonut);
+}
+function renderPphDonut(parts){
+  pphDonut=buildDonut('pphDonut','pph-donut-legend',parts,{total:T.pph,center:'TOTAL PPH YTD',suffix:'dari total PPh YTD'},pphDonut);
+}
+function buildPpnLegend(ch,legendId,parts){
+  const box=document.getElementById(legendId);
+  box.innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${p.color}"></i><span>${p.label||p.name}</span></button>`).join('');
   box.onclick=e=>{
     const b=e.target.closest('button[data-i]');
     if(!b) return;
-    ppnSetHover(-1,null);
-    ppnDonut.toggleDataVisibility(+b.dataset.i);
-    ppnDonut.update('none');
-    ppnSyncLegend();
+    ppnSetHover(-1,null,ch);
+    ch.toggleDataVisibility(+b.dataset.i);
+    ch.update('none');
+    ppnSyncLegend(ch);
   };
-  box.onmouseover=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i);};
-  box.onmouseleave=()=>ppnSetHover(-1,null);
-  box.addEventListener('focusin',e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i);});
-  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)) ppnSetHover(-1,null);});
-  ppnSyncLegend();
+  box.onmouseover=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
+  box.onmouseleave=()=>ppnSetHover(-1,null,ch);
+  box.onfocusin=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
+  box.onfocusout=e=>{if(!box.contains(e.relatedTarget)) ppnSetHover(-1,null,ch);};
+  ppnSyncLegend(ch);
 }
-function ppnHighlightSlice(i){
-  const a=ppnDonut.getDatasetMeta(0).data[i];
+function ppnHighlightSlice(i,ch){
+  const a=ch.getDatasetMeta(0).data[i];
   if(!a) return;
   const mid=(a.startAngle+a.endAngle)/2;
-  ppnSetHover(i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
+  ppnSetHover(i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)},ch);
 }
-function ppnSyncLegend(){
-  if(!ppnDonut) return;
-  document.querySelectorAll('#ppn-donut-legend button').forEach(b=>{
-    const v=ppnDonut.getDataVisibility(+b.dataset.i);
+function ppnSyncLegend(ch){
+  if(!ch) return;
+  document.querySelectorAll('#'+ch.options.plugins.ppnCenter.legendId+' button').forEach(b=>{
+    const v=ch.getDataVisibility(+b.dataset.i);
     b.classList.toggle('off',!v);
     b.setAttribute('aria-pressed',String(v));
   });
@@ -1151,7 +1143,7 @@ function stackedPopup(chart,tooltip,st){
     return;
   }
   const point=tooltip.dataPoints[0],item=st.list[point.dataIndex];
-  const skin=popupSkin(STK_COLORS[point.datasetIndex]);
+  const skin=popupSkin(st.colors[point.datasetIndex]);
   box.style.backgroundColor=skin.hue;
   box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
   box.style.color=skin.text;
@@ -1166,9 +1158,9 @@ function stackedPopup(chart,tooltip,st){
     row.className='stack-popup-row';
     const swatch=document.createElement('i');
     swatch.className='popup-swatch';
-    swatch.style.background=STK_COLORS[i];
+    swatch.style.background=st.colors[i];
     const name=document.createElement('span');
-    name.textContent=STK_NAMES[i];
+    name.textContent=st.names[i];
     const value=document.createElement('b');
     value.textContent=bn(item.vals[i]);
     row.append(swatch,name,value);
@@ -1176,9 +1168,9 @@ function stackedPopup(chart,tooltip,st){
   });
   const total=document.createElement('div');
   total.className='stack-popup-total';
-  total.textContent='Total pajak: '+bn(item.total);
+  total.textContent=(st.totalLabel||'Total pajak')+': '+bn(item.total);
   box.append(total);
-  if(indices.length!==STK_KEYS.length){
+  if(indices.length!==st.names.length){
     const visible=document.createElement('div');
     visible.textContent='Total ditampilkan: '+bn(indices.reduce((s,i)=>s+item.vals[i],0));
     box.append(visible);
@@ -1193,19 +1185,25 @@ function stackedPopup(chart,tooltip,st){
   box.style.top=Math.max(8,Math.min(vh-h-8,anchorY-h/2))+'px';
 }
 window.addEventListener('scroll',()=>{const b=$('stackPopup');if(b) b.style.display='none';},true);
+function stackLabelTexts(st){
+  const idx=st.vis.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  const vt=it=>idx.reduce((s,i)=>s+it.vals[i],0);
+  const grand=st.list.reduce((s,it)=>s+vt(it),0);
+  return st.list.map(it=>bn(vt(it))+' ('+pct(grand?vt(it)/grand*100:0)+')');
+}
 const stackedTotalLabels={
   id:'stackedTotalLabels',
   afterDatasetsDraw(chart){
     const st=chart.$stackState;
     if(!st) return;
-    const ctx=chart.ctx;
+    const ctx=chart.ctx,texts=stackLabelTexts(st);
     ctx.save();
     ctx.font='700 11px Arial';ctx.fillStyle=C.navy;ctx.textAlign='left';ctx.textBaseline='middle';
     st.list.forEach((item,row)=>{
       const indices=st.vis.map((v,i)=>v?i:-1).filter(i=>i>=0);
       if(!indices.length) return;
       const visibleTotal=indices.reduce((s,i)=>s+item.vals[i],0);
-      const text=bn(visibleTotal);
+      const text=texts[row];
       let end=chart.scales.x.getPixelForValue(0),y;
       indices.forEach(i=>{
         const bar=chart.getDatasetMeta(i).data[row];
@@ -1218,12 +1216,13 @@ const stackedTotalLabels={
   }
 };
 function stackedChart(cfg){
-  const st={sel:'all',vis:STK_KEYS.map(()=>true),list:[]};
+  const names=cfg.names||STK_NAMES,colors=cfg.colors||STK_COLORS;
+  const st={sel:'all',vis:names.map(()=>true),list:[],names,colors,totalLabel:cfg.totalLabel};
   const chart=new Chart(document.getElementById(cfg.canvasId),{
     type:'bar',
     data:{
       labels:[],
-      datasets:STK_KEYS.map((k,i)=>({label:STK_NAMES[i],data:[],backgroundColor:STK_COLORS[i],borderRadius:0,maxBarThickness:26}))
+      datasets:names.map((n,i)=>({label:n,data:[],backgroundColor:colors[i],borderRadius:0,maxBarThickness:26}))
     },
     options:{
       indexAxis:'y',responsive:true,maintainAspectRatio:false,
@@ -1242,9 +1241,9 @@ function stackedChart(cfg){
   });
   chart.$stackState=st;
   const leg=document.getElementById(cfg.legId);
-  leg.innerHTML=STK_NAMES.map((n,i)=>`<span data-i="${i}"><i style="background:${STK_COLORS[i]}"></i>${n}</span>`).join('');
+  leg.innerHTML=names.map((n,i)=>`<span data-i="${i}"><i style="background:${colors[i]}"></i>${n}</span>`).join('');
   const sel=document.getElementById(cfg.selId);
-  sel.innerHTML='<option value="all" selected>Semua parameter</option>'+STK_NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+  sel.innerHTML=`<option value="all" selected>${cfg.allLabel||'Semua parameter'}</option>`+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
   function apply(){
     const list=[...cfg.items];
     if(st.sel!=='all') list.sort((a,b)=>b.vals[st.sel]-a.vals[st.sel]);
@@ -1255,6 +1254,9 @@ function stackedChart(cfg){
       ds.data=list.map(x=>x.vals[i]/1e9);
       chart.setDatasetVisibility(i,st.vis[i]);
     });
+    const mc=chart.ctx;mc.save();mc.font='700 11px Arial';
+    const wmax=Math.max(0,...stackLabelTexts(st).map(t=>mc.measureText(t).width));mc.restore();
+    chart.options.layout.padding.right=Math.ceil(wmax)+18;
     const popup=$('stackPopup');
     if(popup) popup.style.display='none';
     chart.update();
@@ -1271,7 +1273,7 @@ function stackedChart(cfg){
   sel.addEventListener('change',()=>{
     const v=sel.value;
     st.sel=v==='all'?'all':+v;
-    st.vis=STK_KEYS.map((_,i)=>v==='all'||i===+v);
+    st.vis=names.map((_,i)=>v==='all'||i===+v);
     apply();
   });
   apply();
