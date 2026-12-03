@@ -864,11 +864,27 @@
         flex-wrap: wrap;
       }
 
+      /* KETERANGAN % TERHADAP GABUNGAN (warna mengikuti kartu) */
+      .cfoot.teal {
+        color: var(--teal);
+      }
+      .cfoot.gold {
+        color: #a87f12;
+      }
+      .cfoot.green {
+        color: var(--green);
+      }
+      .cfoot.red {
+        color: var(--red);
+      }
+
       /* RESPONSIVE */
       @media (min-width: 1301px) {
-        .cards.five,
-        .flow {
+        .cards.five {
           grid-template-columns: repeat(5, 1fr);
+        }
+        .flow {
+          grid-template-columns: repeat(6, 1fr);
         }
         .cards.five .card-score,
         .flow .card-score {
@@ -888,9 +904,11 @@
         .cards {
           grid-template-columns: repeat(2, 1fr);
         }
-        .cards.five,
-        .flow {
+        .cards.five {
           grid-template-columns: repeat(2, 1fr);
+        }
+        .flow {
+          grid-template-columns: repeat(3, 1fr);
         }
         .grid-wide {
           grid-template-columns: 1fr;
@@ -938,6 +956,12 @@
         }
         .hero h1 {
           font-size: 25px;
+        }
+        .metabar {
+          gap: 16px;
+        }
+        .metabar strong {
+          font-size: 17px;
         }
         .section {
           padding-top: 26px;
@@ -1075,8 +1099,6 @@
             <div class="chart tall"><canvas id="shareChart"></canvas></div>
             <div class="small" id="shareNote" style="margin-top: 8px"></div>
           </div>
-
-          <div class="cards five" id="kpiStrip"></div>
 
           <div class="box">
             <h3>Komposisi Pendapatan Usaha per UP3 (Rp)</h3>
@@ -1277,7 +1299,7 @@
 
           <div class="grid">
             <div class="box">
-              <h3>Pendapatan (Beban) Lain-lain</h3>
+              <h3>Pendapatan (Beban) Lain-lain (Rp Miliar)</h3>
               <div class="chart small-chart"><canvas id="detailOtherChart"></canvas></div>
             </div>
             <div class="box">
@@ -1608,6 +1630,7 @@
     <div class="label">${o.label}</div>${body}
     ${o.delta ? `<div class="delta ${o.dcls || ""}">${o.delta}</div>` : ""}
     ${o.small ? `<div class="small">${o.small}</div>` : ""}
+    ${o.foot ? `<div class="delta cfoot ${cls}">${o.foot}</div>` : ""}
   </div>`;
       }
 
@@ -2694,7 +2717,6 @@
       }
       function renderSelected() {
         renderFlow();
-        renderStrip();
         renderBubble();
         renderShare();
         renderStack(stackKey);
@@ -2717,8 +2739,12 @@
         const op = financial.operatingProfit[i];
         const oth = financial.other[i];
         const net = financial.netProfit[i];
+        const ratio = ratioOf(i);
         const p = (v) => (rev && hasSales(i) ? percent((v / rev) * 100) : "n/a");
         const ref = rev && hasSales(i) ? rev : 0;
+        /* persentase terhadap nilai GABUNGAN untuk parameter yang sama */
+        const vsG = (v, g) => (g ? percent((v / g) * 100) : "n/a");
+        const ratioVsG = ratio === null || !ratioOf(0) ? "n/a" : percent((ratio / ratioOf(0)) * 100);
         document.getElementById("flowUnitName").textContent = u;
         document.getElementById("flowRow").innerHTML = [
           scoreCard({
@@ -2729,6 +2755,7 @@
             reference: ref,
             basis: "100% dasar",
             small: "5 komponen pendapatan",
+            foot: vsG(rev, financial.revenue[0]) + " dari nilai GABUNGAN",
           }),
           scoreCard({
             label: "2 · Beban Usaha",
@@ -2737,6 +2764,7 @@
             reference: ref,
             basis: "Dari Pendapatan",
             small: `${p(exp)} dari pendapatan`,
+            foot: vsG(exp, financial.expense[0]) + " dari nilai GABUNGAN",
           }),
           scoreCard({
             cls: op < 0 ? "red" : "green",
@@ -2747,6 +2775,7 @@
             reference: ref,
             basis: "Dari Pendapatan",
             small: `Margin ${p(op)}`,
+            foot: vsG(op, financial.operatingProfit[0]) + " dari nilai GABUNGAN",
           }),
           scoreCard({
             cls: oth < 0 ? "red" : "teal",
@@ -2757,6 +2786,7 @@
             reference: ref,
             basis: "Dari Pendapatan",
             small: `${p(oth)} dari pendapatan`,
+            foot: vsG(oth, financial.other[0]) + " dari nilai GABUNGAN",
           }),
           scoreCard({
             cls: net < 0 ? "red" : "green",
@@ -2767,26 +2797,7 @@
             reference: ref,
             basis: "Dari Pendapatan",
             small: `NPM ${p(net)}`,
-          }),
-        ].join("");
-      }
-      function renderStrip() {
-        const u = currentUnit;
-        const i = units.indexOf(u);
-        const rev = financial.revenue[i];
-        const exp = financial.expense[i];
-        const net = financial.netProfit[i];
-        const ratio = ratioOf(i);
-        const npm = npmOf(i);
-        const share = (financial.netProfit[i] / financial.netProfit[0]) * 100;
-        document.getElementById("kpiStrip").innerHTML = [
-          scoreCard({
-            label: "Pendapatan Usaha",
-            value: formatCompact(rev),
-            amount: rev,
-            reference: financial.revenue[0],
-            basis: "Dari GABUNGAN",
-            small: percent((rev / financial.revenue[0]) * 100) + " dari GABUNGAN",
+            foot: vsG(net, financial.netProfit[0]) + " dari nilai GABUNGAN",
           }),
           scoreCard({
             cls: "gold",
@@ -2797,36 +2808,7 @@
             reference: ratio === null ? 0 : rev,
             basis: "Beban ÷ Pendapatan",
             small: "Target &lt; 90%",
-          }),
-          scoreCard({
-            label: "Net Profit Margin",
-            value: npm === null ? "n/a" : percent(npm),
-            vcls: npm !== null && npm < 0 ? "neg" : "",
-            amount: net,
-            reference: npm === null ? 0 : rev,
-            basis: "Laba ÷ Pendapatan",
-            small: "Laba bersih ÷ pendapatan",
-          }),
-          scoreCard({
-            cls: "teal",
-            label: "Kontribusi Laba Bersih",
-            value: percent(share),
-            vcls: share < 0 ? "neg" : "",
-            amount: net,
-            reference: financial.netProfit[0],
-            basis: "Laba GABUNGAN",
-            small: "Terhadap laba bersih GABUNGAN",
-          }),
-          scoreCard({
-            cls: net < 0 ? "red" : "green",
-            label: "Laba (Rugi) Bersih",
-            value: formatCompact(net),
-            vcls: net < 0 ? "neg" : "pos",
-            amount: net,
-            reference: financial.netProfit[0],
-            basis: "Laba GABUNGAN",
-            delta: net < 0 ? "Posisi rugi" : "Posisi laba",
-            dcls: net < 0 ? "neg" : "pos",
+            foot: ratioVsG + " dari rasio GABUNGAN",
           }),
         ].join("");
       }
@@ -3227,7 +3209,10 @@
             ...chartBase,
             indexAxis: "y",
             plugins: { legend: { display: false } },
-            scales: { x: { ticks: { callback: (v) => formatCompact(v) } }, y: { ticks: { font: { size: 10 } } } },
+            scales: {
+              x: { ticks: { callback: (v) => (v / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 0 }) } },
+              y: { ticks: { font: { size: 10 } } },
+            },
           },
         });
         const total = financial.other[i];
