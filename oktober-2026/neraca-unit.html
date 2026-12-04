@@ -1733,94 +1733,61 @@ function makeTableSortable(table){
 }
 
 /* ==========================================================
-   TAB NAVIGATION
-   1. Buka baru / back / jendela ditutup lalu dibuka lagi -> tab paling kiri, posisi paling atas
-   2. Refresh halaman -> tetap di tab aktif, posisi gulir dipertahankan
-   3. Pindah tab -> konten tab baru ditampilkan dari atas
-   (status disimpan di sessionStorage: hanya bertahan saat refresh)
+   TAB & POSISI SCROLL
+   - Buka halaman baru (termasuk setelah window ditutup / tombol back):
+     tab paling kiri, scroll dari atas.
+   - Refresh: tetap di tab aktif dan posisi scroll terakhir.
+   - Pindah tab: tab tujuan tampil dari bagian atas.
+   Disimpan di sessionStorage (hilang saat tab/window browser ditutup).
 ========================================================== */
 const TAB_KEY='neracaUnit.activeTab';
 const SCROLL_KEY='neracaUnit.scrollY';
-const FIRST_TAB=(document.querySelector('.tab')||{dataset:{}}).dataset.tab;
-function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
-function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
-function ssDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+const tabBtns=document.querySelectorAll('.tab[data-tab]');
+
+function storeSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+function storeGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
 
 function activateTab(name){
   const btn=document.querySelector('.tab[data-tab="'+name+'"]');
   const panel=document.getElementById(name);
   if(!btn || !panel) return false;
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  tabBtns.forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
   setTimeout(()=>Object.values(charts).forEach(c=>c && c.resize()),100);
   return true;
 }
 
-/* Gulir ke awal bagian tab aktif (tepat di bawah navbar tab yang sticky) */
-function scrollTabTop(){
-  const nav=document.querySelector('.tabs');
-  const panel=document.querySelector('.panel.active');
-  if(!panel) return;
-  const y=panel.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-4;
-  window.scrollTo({top:Math.max(0,y),behavior:'auto'});
-}
-
-document.querySelectorAll('.tab').forEach(btn=>{
+tabBtns.forEach(btn=>{
   btn.addEventListener('click',function(){
-    if(activateTab(this.dataset.tab)){
-      ssSet(TAB_KEY,this.dataset.tab);
-      ssDel(SCROLL_KEY);
-      scrollTabTop();
-    }
+    activateTab(this.dataset.tab);
+    storeSet(TAB_KEY,this.dataset.tab);
+    storeSet(SCROLL_KEY,'0');
+    window.scrollTo({top:0,behavior:'auto'});
   });
 });
 
-/* Simpan posisi gulir agar bisa dipulihkan saat refresh */
-let _scrollTick=null;
-function saveScroll(){ ssSet(SCROLL_KEY,String(window.scrollY||0)); }
+let saveScrollTimer=null;
 window.addEventListener('scroll',function(){
-  if(_scrollTick) return;
-  _scrollTick=setTimeout(function(){ _scrollTick=null; saveScroll(); },150);
+  clearTimeout(saveScrollTimer);
+  saveScrollTimer=setTimeout(()=>storeSet(SCROLL_KEY,String(Math.round(window.scrollY))),120);
 },{passive:true});
-window.addEventListener('pagehide',saveScroll);
 
-function resetToFirstTab(){
-  if(FIRST_TAB) activateTab(FIRST_TAB);
-  ssDel(TAB_KEY); ssDel(SCROLL_KEY);
-  window.scrollTo(0,0);
-}
-function isReloadNav(){
+(function restoreOnReload(){
+  let isReload=false;
   try{
     const nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if(nav) return nav.type==='reload';
-    if(performance.navigation) return performance.navigation.type===1;
+    if(nav) isReload=nav.type==='reload';
+    else if(performance.navigation) isReload=performance.navigation.type===1;
   }catch(e){}
-  return false;
-}
-
-/* Kendalikan sendiri pemulihan gulir bawaan browser */
-try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
-(function restoreTab(){
-  if(!isReloadNav()){ resetToFirstTab(); return; }
-  const saved=ssGet(TAB_KEY);
-  if(saved && activateTab(saved)){
-    const y=parseFloat(ssGet(SCROLL_KEY));
-    if(!isNaN(y)){
-      const go=()=>window.scrollTo(0,y);
-      go();
-      window.addEventListener('load',()=>{ go(); setTimeout(go,150); });
-    }
-  } else {
-    resetToFirstTab();
-  }
+  if(!isReload) return;
+  const saved=storeGet(TAB_KEY);
+  const y=parseInt(storeGet(SCROLL_KEY)||'0',10)||0;
+  if(saved) activateTab(saved);
+  requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));
+  setTimeout(()=>window.scrollTo({top:y,behavior:'auto'}),250);
 })();
-
-/* Tombol back/forward yang memulihkan halaman dari cache (bfcache) */
-window.addEventListener('pageshow',function(e){
-  if(e.persisted) resetToFirstTab();
-});
 
 /* ==========================================================
    INIT
