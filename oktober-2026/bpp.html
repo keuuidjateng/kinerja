@@ -174,6 +174,14 @@
         color: var(--gold);
         font-size: 14px;
       }
+      .section-head {
+        margin-bottom: 20px;
+      }
+      .section-note {
+        font-size: 12px;
+        color: var(--grey);
+        margin-top: 2px;
+      }
       .rule {
         height: 3px;
         width: 55px;
@@ -1031,9 +1039,11 @@
       <!-- ===================== 03 ANALISIS & REKOMENDASI ===================== -->
       <section id="insight" class="panel">
         <div class="section">
-          <h2 class="section-title"><span class="num">03</span>Analisis &amp; Rekomendasi</h2>
-          <div class="rule"></div>
-          <h3 class="sub-title">Temuan Utama</h3>
+          <div class="section-head">
+            <h2 class="section-title"><span class="num">03</span>Temuan Utama</h2>
+            <div class="section-note">Temuan dari tab Overview dan BPP Per Unit, diturunkan langsung dari data sumber</div>
+            <div class="rule"></div>
+          </div>
           <div class="insight-grid">
             <div class="ins danger">
               <div class="ins-title">Basis Data 2025 Belum Sebanding</div>
@@ -1150,7 +1160,13 @@
               energi memiliki BPP di bawah gabungan, dan sebaliknya.
             </div>
           </div>
-          <h3 class="sub-title">Rekomendasi</h3>
+        </div>
+        <div class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="num">04</span>Rekomendasi</h2>
+            <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+            <div class="rule"></div>
+          </div>
           <div class="reco">
             <div class="reco-card">
               <div class="k">Rekomendasi 1 · Samakan Basis Periode</div>
@@ -1211,75 +1227,6 @@
                 Selisih BPP Full PSA antara PKL (Rp1.474) dan TGL (Rp1.743) sebesar Rp269 per kWh. Bandingkan
                 komposisi biayanya sebagai bahan pembelajaran.
               </p>
-            </div>
-          </div>
-          <h3 class="sub-title">Tindak Lanjut</h3>
-          <div class="box">
-            <div class="table-wrap">
-              <table id="tindakTable">
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th>Tindak Lanjut</th>
-                    <th>Prioritas</th>
-                    <th>Dasar Data</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td class="txt">Samakan periode data 2022–2026 (Jan–Okt atau setahun penuh)</td>
-                    <td>Tinggi</td>
-                    <td class="txt">Grafik Unsur, energi, BPP tahunan</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td class="txt">Rekonsiliasi total biaya 2025 (Rp47,26 T vs Rp57,56 T)</td>
-                    <td>Tinggi</td>
-                    <td class="txt">Rincian lama dan grafik Unsur</td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td class="txt">Konfirmasi basis BPP tahunan 2026 (Rp1.685,25)</td>
-                    <td>Tinggi</td>
-                    <td class="txt">BPP tahunan vs rata-rata bulanan</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td class="txt">Telusuri kenaikan Adm Niaga (+24,79%)</td>
-                    <td>Sedang</td>
-                    <td class="txt">Grafik Unsur 2025–2026</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td class="txt">Pantau BPP bulanan pada zona kuning (Rp1.442–Rp1.762)</td>
-                    <td>Sedang</td>
-                    <td class="txt">BPP bulanan 2026 dan Okt 2025</td>
-                  </tr>
-                  <tr>
-                    <td>6</td>
-                    <td class="txt">Telusuri BPP Non PSA MGL dan PWK</td>
-                    <td>Sedang</td>
-                    <td class="txt">Grafik BPP per Unit dan Energi</td>
-                  </tr>
-                  <tr>
-                    <td>7</td>
-                    <td class="txt">Konfirmasi Beban Pinjaman dan Kepegawaian KANTOR UID; energi UP2D</td>
-                    <td>Sedang</td>
-                    <td class="txt">Grafik Total Biaya per Unit</td>
-                  </tr>
-                  <tr>
-                    <td>8</td>
-                    <td class="txt">Bandingkan komposisi biaya PKL dengan TGL</td>
-                    <td>Rendah</td>
-                    <td class="txt">Grafik Total Biaya dan BPP per Unit</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="table-note">
-              Prioritas Tinggi perlu diselesaikan sebelum angka BPP dan perbandingan tahunan dipaparkan ke
-              eksekutif.
             </div>
           </div>
           <div class="callout red">

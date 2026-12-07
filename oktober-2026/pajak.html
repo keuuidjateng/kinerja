@@ -50,6 +50,9 @@
     .section-title{font-size:23px;color:var(--navy-d);margin:0 0 5px;display:flex;align-items:baseline;gap:11px}
     .num{color:var(--gold);font-size:14px}
     .rule{height:3px;width:55px;background:var(--gold);margin:12px 0 20px}
+    .section-head{margin-bottom:20px}
+    .section-head .rule{margin:12px 0 0}
+    .section-note{font-size:12px;color:var(--grey);margin-top:2px}
     .intro{color:var(--text2);margin-bottom:20px}
 
     /* KARTU */
@@ -397,17 +400,24 @@
   <!-- ===================== ANALISIS & REKOMENDASI ===================== -->
   <div id="analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
     <section class="section">
-      <h2 class="section-title"><span class="num">04</span> Analisis &amp; Rekomendasi</h2>
-      <div class="rule"></div>
-      <p class="intro">Temuan berbasis angka realisasi Januari–Oktober. Rekomendasi berfokus pada pengendalian kas, konsentrasi pembayaran, dan mutu data; tidak menyimpulkan keterlambatan atau pelanggaran tanpa dokumen pendukung.</p>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span> Temuan Utama</h2>
+        <div class="section-note">Temuan berbasis angka realisasi Januari–Oktober, diturunkan langsung dari data sumber</div>
+        <div class="rule"></div>
+      </div>
+      <p class="intro">Rekomendasi berfokus pada pengendalian kas, konsentrasi pembayaran, dan mutu data; tidak menyimpulkan keterlambatan atau pelanggaran tanpa dokumen pendukung.</p>
 
       <div class="strip" id="analysis-metrics"></div>
 
-      <h3 class="section-title" style="font-size:18px;margin:24px 0 16px">Temuan Utama</h3>
       <div class="insight-grid" id="insights"></div>
+    </section>
 
-      <h3 class="section-title" style="font-size:18px;margin-top:26px">Rekomendasi</h3>
-      <div class="rule"></div>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span> Rekomendasi</h2>
+        <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+        <div class="rule"></div>
+      </div>
       <div class="reco" id="recommendations"></div>
     </section>
   </div>
@@ -723,7 +733,23 @@ function renderAnalysis(){
     ['Prioritas menengah · Validasi pasal',`Fokuskan pengujian pada Pasal 23 dan 22 (${pct(phShare)} PPh). Telusuri Pasal 15 di Kudus; konfirmasi arti “4(2)” dan susunan header Agustus terhadap dokumen sumber.`],
     ['Prioritas tinggi · Quality gate data','Otomatiskan kontrol: PPN operasi + investasi = total PPN; jumlah pasal = PPh; total unit = total bulanan. Simpan log perubahan, nama entitas baku, tanggal pemutakhiran, dan status validasi.']
   ];
+  const nonUid=units.filter(x=>x.ba!==5201),
+        invAbove=nonUid.filter(x=>x.inv>x.op).length,
+        mean=avg,
+        sd=Math.sqrt(available.reduce((a,x)=>a+Math.pow(x.total-mean,2),0)/available.length),
+        lowScn=T.total+2*oct.total,
+        midScn=T.total+2*avg;
+  actions.push(
+    ['Prioritas tinggi · Skenario November–Desember',`Siapkan rentang kebutuhan kas akhir tahun dari data historis: jika dua bulan tersisa setara Oktober (${bn(oct.total)}), total setahun menjadi ${bn(lowScn)}; jika setara rata-rata bulanan (${bn(avg)}), menjadi ${bn(midScn)}. Ini skenario indikatif, bukan prediksi.`],
+    ['Prioritas menengah · Benchmark 14 unit lain',`Di luar BA 5201, ${invAbove===nonUid.length?'seluruh '+nonUid.length+' unit':invAbove+' dari '+nonUid.length+' unit'} mencatat PPN investasi lebih besar daripada PPN operasi, berbeda dengan pola BA 5201. Susun benchmark rasio operasi–investasi per unit dan telusuri unit yang menyimpang dengan kontrak serta klasifikasi proyeknya.`],
+    ['Prioritas menengah · Ambang pemantauan bulanan',`Tetapkan ambang kendali berbasis rata-rata ${bn(avg)} dan simpangan baku ${bn(sd)} per bulan. Bulan di luar rentang tersebut (misalnya puncak ${peak.name}) otomatis memicu penelusuran jadwal setor dan faktur, bukan dianggap kesalahan.`]
+  );
   $('recommendations').innerHTML=actions.map(([k,p])=>`<article class="reco-card"><div class="k">${k}</div><p>${p}</p></article>`).join('');
+}
+
+/* ---------- PENOMORAN SECTION (berurutan lintas tab) ---------- */
+function numberSections(){
+  document.querySelectorAll('.section-title .num').forEach((el,i)=>{el.textContent=String(i+1).padStart(2,'0');});
 }
 
 /* ---------- CSV ---------- */
@@ -1396,6 +1422,7 @@ renderMonthly();
 renderUnits();
 renderComposition();
 renderAnalysis();
+numberSections();
 makeTableSortable('monthly-table');
 window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

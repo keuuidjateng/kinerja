@@ -1178,11 +1178,13 @@
           "Klasifikasi Material Slow Moving",
           `<p class="intro">Metrik kelompok umur di bawah hanya mencakup Slow Moving Material MC.9 (basis Rp195.111.957.053). Grafik komposisi di bawahnya juga memuat Material Bursa dan Hapus.</p>${metric(ages.map((x, i) => [x, "Rp" + m(MC9_TOTAL.k[i]) + " Miliar", rp(MC9_TOTAL.k[i]) + " · " + pct((MC9_TOTAL.k[i] / MC9_TOTAL.t) * 100)]))}${chartBox("ageBar", "Komposisi Umur Per Material", "", true)}${chartBox("materialAgeBar", "Komposisi Material Per Umur", "", true)}`,
         ),
-        analysis: section(
-          "06",
-          "Analisis & Rekomendasi",
-          '<div class="ctrl-row"><div class="chart-toolbar"><label for="analysisScope">Tampilkan analisis:</label><select id="analysisScope"><option value="all">Semua topik</option><option value="attb">Penghapusan ATTB</option><option value="pdp">PDP</option><option value="ito">ITO &amp; DOI</option><option value="slowmoving">Material Slow Moving</option><option value="quality">Kualitas data &amp; lintas data</option></select></div></div><div id="analysisGroups"></div>',
-        ),
+        analysis:
+          section("06", "Temuan Utama", '<div id="analysisGroups"></div>') +
+          section(
+            "07",
+            "Rekomendasi",
+            '<div id="crossActions"></div><div class="callout"><strong>Urutan usulan:</strong> konfirmasi periode, populasi, dan mutasi; lengkapi register ATTB; pantau DEKOM dan GRC secara paralel; review pengadaan/Scada; tindak lanjuti material berumur dan PDP utama; tetapkan ambang, PIC, dan jadwal review. PIC, jadwal, serta target nominal ditetapkan setelah validasi, bukan diasumsikan dari data.</div>',
+          ),
       };
       $("main").innerHTML = Object.entries(panels)
         .map(
@@ -1444,69 +1446,84 @@
       $("analysisGroups").innerHTML = Object.entries(findings)
         .map(
           ([key, list]) =>
-            `<section class="analysis-group" data-scope="${key}"><h3>${esc(titles[key] || "Kualitas data & lintas data")}</h3><div class="insight-grid">${list.map((x) => `<article class="ins ${x[3]}"><span class="tag">${esc(x[0])}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></article>`).join("")}</div>${key === "attb" ? '<h3>Usulan support & rencana aksi ATTB</h3><div id="attbActions"></div>' : ""}${key === "quality" ? '<h3>Rekomendasi</h3><div id="crossActions"></div><div class="callout"><strong>Urutan usulan:</strong> konfirmasi periode, populasi, dan mutasi; lengkapi register ATTB; pantau DEKOM dan GRC secara paralel; review pengadaan/Scada; tindak lanjuti material berumur dan PDP utama. PIC, jadwal, serta target nominal ditetapkan setelah validasi, bukan diasumsikan dari data.</div>' : ""}</section>`,
+            `<section class="analysis-group"><h3>${esc(titles[key] || "Kualitas data & lintas data")}</h3><div class="insight-grid">${list.map((x) => `<article class="ins ${x[3]}"><span class="tag">${esc(x[0])}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></article>`).join("")}</div></section>`,
         )
         .join("");
-      table(
-        "attbActions",
-        ["Fokus", "Usulan tindak lanjut", "Usulan support / PIC", "Indikator pemantauan"],
-        [
-          [
-            "Belum Diusulkan · Rp20,97 M",
-            "Pisahkan aset tahun lama dan ditolak SPI; identifikasi per aset, lengkapi bukti, dan ajukan ulang sesuai ketentuan.",
-            "UP3, fungsi aset, SPI untuk klarifikasi temuan.",
-            "Nilai teridentifikasi/diajukan ulang, kelengkapan, aging.",
-          ],
-          [
-            "AE.4 / GRC · Rp27,24 M",
-            "Klarifikasi kelengkapan ulasan GRC dan proses GRC Unit yang masih diperlukan; tutup kekurangan dokumen.",
-            "GRC Unit, pengusul, divisi pembina sesuai kewenangan.",
-            "Status ulasan, daftar dokumen, tanggal serah-terima.",
-          ],
-          [
-            "DEKOM · Rp51,85 M",
-            "Pantau nomor usulan, penerimaan, kelengkapan, dan jadwal pembahasan; tindak lanjuti sesuai otorisasi.",
-            "Pengusul dan penghubung proses persetujuan DEKOM.",
-            "Aging tahap, kelengkapan, keputusan diterima.",
-          ],
-          [
-            "Write off & mutasi",
-            "Rekonsiliasi saldo awal, mutasi tambah/kurang, persetujuan, write off, dan saldo akhir per aset/periode.",
-            "Fungsi aset dan akuntansi; data transaksi.",
-            "Residual rekonsiliasi dan cakupan populasi disepakati.",
-          ],
-        ],
-      );
       const actions = [
         [
-          "01 · Scada",
+          "Rekomendasi 1 · ATTB DEKOM",
+          "Percepat penyelesaian di DEKOM",
+          "Rp51,85 Miliar (51,82%) masih dalam proses persetujuan DEKOM. Pantau nomor usulan, penerimaan, kelengkapan berkas, dan jadwal pembahasan; catat tanggal masuk tahap agar aging dan SLA dapat diukur.",
+        ],
+        [
+          "Rekomendasi 2 · ATTB AE.4 / GRC",
+          "Tuntaskan koordinasi GRC",
+          "Rp27,24 Miliar (27,22%) telah terbit AE.4 dan ulasan GRC, tetapi pihak koordinasi tidak disebutkan lengkap. Klarifikasi pihak koordinasi, kelengkapan ulasan, dan proses GRC Unit; tutup kekurangan dokumen secara paralel dengan DEKOM.",
+        ],
+        [
+          "Rekomendasi 3 · ATTB Belum Diusulkan",
+          "Identifikasi dan ajukan ulang",
+          "Rp20,97 Miliar (20,96%) berisi ATTB tahun lama dan usulan yang ditolak SPI. Pisahkan keduanya, identifikasi per aset bersama UP3, lengkapi bukti, lalu ajukan ulang sesuai ketentuan.",
+        ],
+        [
+          "Rekomendasi 4 · Write Off & Mutasi",
+          "Rekonsiliasi sebelum interpretasi",
+          "Write off Rp81,37 Miliar dan mutasi Rp54,44 Miliar belum dapat dibaca sebagai waterfall terhadap saldo ATTB. Rekonsiliasi saldo awal, mutasi tambah/kurang, persetujuan, dan saldo akhir per aset dan periode bersama fungsi aset dan akuntansi.",
+        ],
+        [
+          "Rekomendasi 5 · Register ATTB",
+          "Lengkapi data pendukung",
+          "Hanya dua tahap berisi isu dan seluruh support kosong. Lengkapi PIC, nilai per aset, aging tahap, dan alasan penolakan SPI, serta konfirmasi bahwa tahap bertanda “–” memang bersaldo nol.",
+        ],
+        [
+          "Rekomendasi 6 · PDP Unit Utama",
+          "Pantau proses, bukan nominal saja",
+          "Semarang, Kudus, dan Tegal memegang Rp326,99 Miliar (50,51%). Minta aging, status pekerjaan, berita acara, dan hambatan kapitalisasi per unit; tetapkan pemilik tindakan serta review berkala.",
+        ],
+        [
+          "Rekomendasi 7 · Scada",
           "Review kebutuhan & perputaran",
           "Periksa rencana pemakaian, saldo Rp5,57 Miliar, tanggal penerimaan Slow Moving Material, dan parameter ITO/DOI; keduanya tidak otomatis tidak konsisten.",
         ],
         [
-          "02 · Pengadaan",
+          "Rekomendasi 8 · Pengadaan",
           "Kendalikan pembelian",
           "Jelaskan selisih pembelian–pemakaian Rp114,49 Miliar serta mutasi lain; usulkan batas stok maksimum berbasis kebutuhan dan lead time.",
         ],
         [
-          "03 · DOI",
+          "Rekomendasi 9 · DOI",
           "Review material terpilih",
           "Fokus Persediaan Umum, Switchgear, Alat Ukur, Menara/Tiang; sepakati ambang monitoring sebelum menjadikannya target.",
         ],
         [
-          "04 · Umur",
+          "Rekomendasi 10 · Umur Material",
           "Telusuri saldo di atas 1 tahun",
           "Review Rp12,30 Miliar, terutama Switchgear Rp8,65 Miliar; tentukan pemanfaatan/redistribusi berdasarkan kondisi dan kebutuhan.",
         ],
         [
-          "05 · Bursa & Hapus",
+          "Rekomendasi 11 · Bursa & Hapus",
           "Tindak lanjuti material berumur",
           "Evaluasi Rp2,61 Miliar berumur >3 tahun untuk pemanfaatan, redistribusi, atau penghapusan sesuai ketentuan dan kewenangan.",
         ],
         [
-          "06 · PDP & data",
-          "Pantau unit utama dan rekonsiliasi",
-          "Review Semarang, Kudus, Tegal beserta aging dan bukti kapitalisasi; rekonsiliasi residual Rp29,04 Miliar, koreksi BBM, dan selisih Rp11.",
+          "Rekomendasi 12 · Rekonsiliasi Persediaan",
+          "Jelaskan residual dan selisih",
+          "Rincikan residual −Rp29,04 Miliar pada saldo awal + pembelian − pemakaian, perbaiki agregat BBM (hitung ulang ITO 6,59 kali dan DOI 46,16 hari, bukan 19,25 dan 27,91), serta beri jejak rekonsiliasi untuk selisih Rp11 antarsumber.",
+        ],
+        [
+          "Rekomendasi 13 · Validasi Tren PDP",
+          "Verifikasi saldo pembanding",
+          "Narasi template menyebut PDP turun Rp29,74 Miliar (4,39%) dari Rp677,14 Miliar, tetapi rincian dan periode saldo pembanding tidak tersedia. Verifikasi sebelum menyatakan tren.",
+        ],
+        [
+          "Rekomendasi 14 · Lintas Data",
+          "Jangan jumlahkan eksposur",
+          "ATTB, PDP, persediaan, dan Bursa & Hapus tidak otomatis saling eksklusif. Petakan hubungan antar-aset dan periode sebelum menyajikan total eksposur.",
+        ],
+        [
+          "Rekomendasi 15 · Tata Kelola Pemantauan",
+          "Tetapkan ambang dan jadwal review",
+          "Sepakati ambang DOI (template memakai 50/60 hari sebagai indikator review, bukan SLA), PIC, dan jadwal review bulanan agar status Perlu review, Pantau, dan Normal dapat ditindaklanjuti.",
         ],
       ];
       $("crossActions").innerHTML =
@@ -1518,11 +1535,6 @@
           )
           .join("") +
         "</div>";
-      $("analysisScope").addEventListener("change", (e) =>
-        document
-          .querySelectorAll("[data-scope]")
-          .forEach((x) => (x.hidden = e.target.value !== "all" && x.dataset.scope !== e.target.value)),
-      );
       if (window.Chart) {
         Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
         Chart.defaults.font.size = 11;

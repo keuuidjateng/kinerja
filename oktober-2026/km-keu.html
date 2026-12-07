@@ -136,6 +136,11 @@ button,select,input{font-family:inherit}
 
 /* INSIGHT */
 .insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.reco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 20px}
+.reco-card{background:var(--navy-d);color:#fff;border-radius:4px;padding:18px}
+.reco-card .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+.reco-card p{font-size:12.5px;color:#DCE4EE;margin:8px 0 0;line-height:1.6}
+.reco-card p b{color:#fff}
 .ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:2px;padding:18px 20px}
 .ins.ok{border-left-color:var(--green)}
 .ins.warn{border-left-color:var(--gold)}
@@ -146,10 +151,6 @@ button,select,input{font-family:inherit}
 .ins.danger .ins-title{color:var(--red)}
 .ins-text{font-size:13.5px;color:var(--navy-d);line-height:1.6}
 .ins-text b{color:var(--navy-d)}
-.reco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
-.reco-card{background:var(--navy-d);color:#fff;border-radius:4px;padding:18px}
-.reco-card .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
-.reco-card p{font-size:12.5px;color:#DCE4EE;margin:8px 0 0}
 
 /* TABLE */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:#fff;margin-bottom:20px}
@@ -248,8 +249,8 @@ button,select,input{font-family:inherit}
 }
 @media(max-width:850px){
   .insight-grid{grid-template-columns:1fr}
-  .hero h1{font-size:28px}
   .reco{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
 }
 @media(max-width:600px){
   .wrap,.hero-inner,.tabbar{padding-left:15px;padding-right:15px}
@@ -628,11 +629,8 @@ button,select,input{font-family:inherit}
 <!-- ===================== ANALISIS & REKOMENDASI ===================== -->
 <section id="analisis" class="panel">
   <div class="section">
-    <h2 class="section-title"><span class="num">05</span>Analisis &amp; Rekomendasi</h2>
+    <h2 class="section-title"><span class="num">05</span>Temuan Utama</h2>
     <div class="rule"></div>
-    <p class="intro">Temuan, koreksi, rekomendasi, dan tindak lanjut.</p>
-
-    <h3 class="sub-title">Temuan Utama</h3>
     <div class="insight-grid">
       <div class="ins danger">
         <div class="ins-title">NAC Melampaui Target Maksimal s.d Oktober</div>
@@ -704,66 +702,43 @@ button,select,input{font-family:inherit}
       </div>
     </div>
 
-    <h3 class="sub-title">Rekomendasi</h3>
-    <div class="insight-grid">
-      <div class="ins danger">
-        <div class="ins-title">Rekomendasi 1 · Batas Laju NAC November–Desember</div>
-        <div class="ins-text">
-          Agar realisasi tidak melewati pagu, laju NAC maksimal <b>Rp9,17 M per bulan</b> (sisa pagu Rp18,34 M dibagi dua bulan).
-          Itu berarti penurunan sekitar <b>74%</b> dari laju Oktober. Tinjau pos NAC dan tunda komitmen yang tidak mendesak.
-        </div>
-      </div>
-      <div class="ins danger">
-        <div class="ins-title">Rekomendasi 2 · Proyeksi Akhir Tahun NAC</div>
-        <div class="ins-text">
-          Susun proyeksi NAC akhir tahun beserta dua opsi: (a) pengendalian ketat sesuai batas laju, atau (b) reviu pagu
-          dan permohonan tambahan pagu yang didukung data realisasi. Sampaikan kepada manajemen sebelum akhir November.
-        </div>
-      </div>
-      <div class="ins warn">
-        <div class="ins-title">Rekomendasi 3 · Percepat Penyelesaian ATTB</div>
-        <div class="ins-text">
-          Sisa ATTB <b>Rp8.477,30 Jt</b> setara sekitar <b>Rp4.238,65 Jt per bulan</b> jika dibagi November dan Desember.
-          Tetapkan daftar usulan penghapusan per bulan yang diverifikasi DIV AKT, dan pantau progres mingguan.
-        </div>
-      </div>
-      <div class="ins warn">
-        <div class="ins-title">Rekomendasi 4 · Early Warning Rentang AKI</div>
-        <div class="ins-text">
-          Pertahankan realisasi AKI dalam rentang 95–105%. Tetapkan ambang peringatan dini di <b>103%</b> agar pergerakan
-          mendekati batas atas terdeteksi sebelum keluar dari rentang.
-        </div>
-      </div>
-      <div class="ins ok">
-        <div class="ins-title">Rekomendasi 5 · Tata Kelola Data Indikator</div>
-        <div class="ins-text">
-          Lengkapi target NAC November yang tercatat 0,00, dan dokumentasikan rumus indikator Range (basis batas bawah)
-          serta polaritas negatif pada NAC.
-        </div>
-      </div>
-      <div class="ins ok">
-        <div class="ins-title">Rekomendasi 6 · Pelaporan Skor Dua Basis</div>
-        <div class="ins-text">
-          Tampilkan skor riil (158,18%) dan skor setelah cap (99,35%) berdampingan, disertai analisis sensitivitas
-          agar pembaca memahami ketergantungan skor pada capping indikator 10_2.
-        </div>
-      </div>
-    </div>
+  </div>
 
-    <h3 class="sub-title">Tindak Lanjut</h3>
-    <div class="table-wrap">
-      <table class="tbl">
-        <thead>
-          <tr><th>No</th><th>Aksi</th><th>Indikator</th><th>Batas Waktu</th><th>Usulan Penanggung Jawab</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>Tetapkan batas laju NAC Rp9,17 M per bulan dan evaluasi pos biaya</td><td>10_3</td><td>Segera (November 2026)</td><td>Unit pengelola NAC</td></tr>
-          <tr><td>2</td><td>Susun proyeksi akhir tahun NAC beserta opsi mitigasi</td><td>10_3</td><td>30 November 2026</td><td>Perencanaan &amp; Keuangan</td></tr>
-          <tr><td>3</td><td>Verifikasi usulan penghapusan ATTB senilai Rp8.477,30 Jt</td><td>10_2</td><td>Bulanan, tuntas Desember 2026</td><td>DIV AKT</td></tr>
-          <tr><td>4</td><td>Konfirmasi target NAC November (tercatat 0,00)</td><td>10_3</td><td>Segera</td><td>Perencanaan</td></tr>
-          <tr><td>5</td><td>Pantau realisasi AKI bulanan dengan ambang peringatan 103%</td><td>10_1</td><td>Bulanan</td><td>Unit pengelola AKI</td></tr>
-        </tbody>
-      </table>
+  <div class="section">
+    <h2 class="section-title"><span class="num">06</span>Rekomendasi</h2>
+    <div class="rule"></div>
+    <p class="intro">Usulan tindak lanjut berdasarkan temuan di atas.</p>
+    <div class="reco">
+      <div class="reco-card">
+        <div class="k">Rekomendasi 1 · Batas Laju NAC November–Desember</div>
+        <p>Agar realisasi tidak melewati pagu, laju NAC maksimal <b>Rp9,17 M per bulan</b> (sisa pagu Rp18,34 M dibagi dua bulan).
+            Itu berarti penurunan sekitar <b>74%</b> dari laju Oktober. Tinjau pos NAC dan tunda komitmen yang tidak mendesak.</p>
+      </div>
+      <div class="reco-card">
+        <div class="k">Rekomendasi 2 · Proyeksi Akhir Tahun NAC</div>
+        <p>Susun proyeksi NAC akhir tahun beserta dua opsi: (a) pengendalian ketat sesuai batas laju, atau (b) reviu pagu
+            dan permohonan tambahan pagu yang didukung data realisasi. Sampaikan kepada manajemen sebelum akhir November.</p>
+      </div>
+      <div class="reco-card">
+        <div class="k">Rekomendasi 3 · Percepat Penyelesaian ATTB</div>
+        <p>Sisa ATTB <b>Rp8.477,30 Jt</b> setara sekitar <b>Rp4.238,65 Jt per bulan</b> jika dibagi November dan Desember.
+            Tetapkan daftar usulan penghapusan per bulan yang diverifikasi DIV AKT, dan pantau progres mingguan.</p>
+      </div>
+      <div class="reco-card">
+        <div class="k">Rekomendasi 4 · Early Warning Rentang AKI</div>
+        <p>Pertahankan realisasi AKI dalam rentang 95–105%. Tetapkan ambang peringatan dini di <b>103%</b> agar pergerakan
+            mendekati batas atas terdeteksi sebelum keluar dari rentang.</p>
+      </div>
+      <div class="reco-card">
+        <div class="k">Rekomendasi 5 · Tata Kelola Data Indikator</div>
+        <p>Lengkapi target NAC November yang tercatat 0,00, dan dokumentasikan rumus indikator Range (basis batas bawah)
+            serta polaritas negatif pada NAC.</p>
+      </div>
+      <div class="reco-card">
+        <div class="k">Rekomendasi 6 · Pelaporan Skor Dua Basis</div>
+        <p>Tampilkan skor riil (158,18%) dan skor setelah cap (99,35%) berdampingan, disertai analisis sensitivitas
+            agar pembaca memahami ketergantungan skor pada capping indikator 10_2.</p>
+      </div>
     </div>
   </div>
 </section>

@@ -174,10 +174,16 @@
       display: flex;
       align-items: baseline;
       gap: 11px;
+      flex-wrap: wrap;
     }
     .num {
       color: var(--gold);
       font-size: 14px;
+    }
+    .section-note {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 2px;
     }
     .rule {
       height: 3px;
@@ -1100,10 +1106,10 @@
     <!-- ============ TAB 3: ANALISIS & REKOMENDASI ============ -->
     <section id="analisis" class="panel">
       <div class="section">
-        <h2 class="section-title"><span class="num">03</span>Analisis &amp; Rekomendasi</h2>
+        <h2 class="section-title"><span class="num">03</span>Temuan Utama</h2>
+        <div class="section-note">Temuan dari tab Laba Rugi dan Neraca, diturunkan langsung dari data sumber</div>
         <div class="rule"></div>
 
-        <h3 class="sub-title">Temuan Utama</h3>
         <div class="callout teal"><b>Pertumbuhan pendapatan jauh lebih cepat daripada beban.</b> Pendapatan Usaha tumbuh 15,22% YoY, sedangkan Beban Usaha hanya 3,29%. Rasio beban terhadap pendapatan membaik dari 98,23% menjadi 88,06%, dan Laba Usaha naik dari Rp849.369 juta menjadi Rp6.619.559 juta.</div>
         <div class="mini">
           <div class="card" data-g="an-mgu">
@@ -1172,7 +1178,13 @@
           </ul>
         </div>
 
-        <h3 class="sub-title">Rekomendasi</h3>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="num">04</span>Rekomendasi</h2>
+        <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+        <div class="rule"></div>
+
         <div class="reco">
           <div class="reco-card">
             <div class="k">Fokus 01 · Kualitas Pendapatan</div>
@@ -1197,6 +1209,30 @@
           <div class="reco-card">
             <div class="k">Fokus 06 · Kecukupan Penyisihan Piutang</div>
             <p>Cakupan penyisihan turun ke sekitar 2,28% dari piutang bruto. Tinjau kecukupan penyisihan sebelum tutup tahun dan pastikan dasar penghapusan piutang terdokumentasi.</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 07 · Rekonsiliasi Saldo Laba &amp; Ekuitas</div>
+            <p>Saldo Laba (Rp4.988.973 juta) identik dengan laba sebelum pajak tahun berjalan. Konfirmasi penutupan saldo laba tahun sebelumnya ke Akun Antar Satuan sebelum kenaikan ekuitas 293,79% dipakai sebagai indikator kinerja.</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 08 · Aset Tetap &amp; Penyusutan</div>
+            <p>Aset Tetap Bruto turun 8,20% dan Akumulasi Penyusutan naik 74,82% (Rp1.002.890 juta), padahal beban penyusutan turun 2,12%. Susun roll-forward aset tetap (penambahan, penghapusan, reklasifikasi, transfer antar unit) dan telusuri PDP Rp647.397 juta yang perlu dikapitalisasi.</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 09 · Proyeksi Arus Kas &amp; Pendanaan</div>
+            <p>Kas hanya Rp2 juta, rasio lancar 0,75x, dan Akun Antar Satuan turun Rp7.982.238 juta (−35,09%). Susun proyeksi arus kas bulanan dan tetapkan mekanisme pendanaan modal kerja, termasuk pengelolaan Uang Jaminan Langganan (Rp1.967.956 juta).</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 10 · Pengendalian Biaya Administrasi</div>
+            <p>Administrasi Niaga naik 24,79% (Rp61.748 juta), jauh di atas pertumbuhan pendapatan 15,22%. Uraikan komponen kenaikannya, kaitkan dengan pertumbuhan pelanggan atau penjualan, dan tetapkan batas anggaran untuk sisa tahun.</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 11 · Struktur Pasokan Tenaga Listrik</div>
+            <p>Pembelian tenaga listrik tumbuh 3,49%, sedikit di atas penjualan tenaga listrik neto (+3,33%). Holding PSA menguasai 99,61% pembelian, sedangkan IPP turun 55,90%. Evaluasi harga, volume, dan bauran pasokan agar margin tidak tertekan.</p>
+          </div>
+          <div class="reco-card">
+            <div class="k">Fokus 12 · Aset Hak Guna &amp; Utang Sewa</div>
+            <p>Aset Hak Guna Neto naik 697,94% menjadi Rp76.373 juta dan Utang Sewa Jangka Panjang menjadi Rp61.243 juta (Okt 2025: Rp2.691 juta). Pastikan kontrak sewa baru tercatat lengkap, serta amortisasi dan beban bunga sewanya sesuai jadwal.</p>
           </div>
         </div>
       </div>

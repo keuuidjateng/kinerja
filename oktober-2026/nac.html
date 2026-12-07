@@ -184,7 +184,6 @@ input {
 
 .panel {
   display: none;
-  counter-reset: sec;
 }
 
 .panel.active {
@@ -213,11 +212,6 @@ section {
 .section-title .num {
   color: var(--gold);
   font-size: 14px;
-  counter-increment: sec;
-}
-
-.section-title .num::before {
-  content: counter(sec, decimal-leading-zero);
 }
 
 .section-note {
@@ -2956,6 +2950,14 @@ table.unit-table td.rank {
       score.insertAdjacentHTML('beforeend', speedometer(lab.textContent, g.amount, g.reference, g.basis, cls, g.color, g.max));
     });
   }
+
+  /* ===================== NOMOR SECTION BERURUTAN (01 s.d. akhir, lintas tab) ===================== */
+  function numberSections(){
+    document.querySelectorAll('.section-title .num').forEach(function(el, i){
+      el.textContent = String(i + 1).padStart(2, '0');
+    });
+  }
+  numberSections();
   initScoreGauges();
 
   /* ===================== TAB SWITCHING =====================
@@ -3085,4 +3087,4 @@ table.unit-table td.rank {
 })();
 </script>
 </body>
-</html>
+</html>

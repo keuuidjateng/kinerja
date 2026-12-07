@@ -1199,7 +1199,6 @@
         </div>
 
         <div class="section">
-          <h2 class="section-title"><span class="num">02</span>Alur Penyerapan Anggaran</h2>
           <div class="rule"></div>
           <div class="grid">
             <div class="box">
@@ -1248,7 +1247,7 @@
       <!-- ===================== PROGRAM & KOMITMEN ===================== -->
       <section id="program" class="panel">
         <div class="section">
-          <h2 class="section-title"><span class="num">03</span>Program &amp; Komitmen — Nilai AO, SKKO, PRK, Komitmen, dan Realisasi Bayar</h2>
+          <h2 class="section-title"><span class="num">02</span>Program &amp; Komitmen — Nilai AO, SKKO, PRK, Komitmen, dan Realisasi Bayar</h2>
           <div class="rule"></div>
           <div class="cards" id="progCards"></div>
 
@@ -1350,7 +1349,7 @@
       <!-- ===================== AO PER UNIT ===================== -->
       <section id="unit" class="panel">
         <div class="section">
-          <h2 class="section-title"><span class="num">04</span>AO Per Unit — SKKO, Komitmen, dan Realisasi Bayar</h2>
+          <h2 class="section-title"><span class="num">03</span>AO Per Unit — SKKO, Komitmen, dan Realisasi Bayar</h2>
           <div class="rule"></div>
           <div class="cards" id="unitCards"></div>
           <div class="note">% Bayar = Realisasi Bayar ÷ Nilai SKKO unit. % Disburse = Realisasi Bayar ÷ Total AKO (<span id="akoLbl"></span>) sesuai definisi lembar sumber. Grafik tidak menyertakan UID agar skala unit UP3/UP2D terbaca; angka UID tersedia di tabel.</div>
@@ -1476,13 +1475,14 @@
       <!-- ===================== ANALISIS & REKOMENDASI ===================== -->
       <section id="insight" class="panel">
         <div class="section">
-          <h2 class="section-title"><span class="num">05</span>Analisis &amp; Rekomendasi</h2>
+          <h2 class="section-title"><span class="num">04</span>Temuan Utama</h2>
           <div class="rule"></div>
-
-          <h3 class="sub-title">Temuan Utama</h3>
           <div class="insight-grid" id="anFindings"></div>
+        </div>
 
-          <h3 class="sub-title" style="margin-top:28px">Rekomendasi</h3>
+        <div class="section">
+          <h2 class="section-title"><span class="num">05</span>Rekomendasi</h2>
+          <div class="rule"></div>
           <div class="reco" id="recGrid"></div>
 
           <div class="callout red" id="dataNotes"></div>
@@ -1713,7 +1713,7 @@
         /* Legend HTML klik: items [{label,color,off}] */
         function setLeg(id, items, onToggle) {
           const el = document.getElementById(id);
-          el.innerHTML = items.map((it, i) => `<span data-i="${i}" class="${it.off ? 'off' : ''}"><i class="${it.dot ? 'dot' : ''}" style="background:${it.color}"></i>${it.label}</span>`).join('');
+          el.innerHTML = items.map((it, i) => `<span data-i="${i}" class="${it.off ? 'off' : ''}"><i class="${it.dot ? 'dot' : ''}" style="background:${it.color};${it.outline ? `border:1.5px solid ${it.outline};` : ''}"></i>${it.label}</span>`).join('');
           el.onclick = e => {
             const s = e.target.closest('span[data-i]');
             if (s) onToggle(+s.dataset.i);
@@ -2852,7 +2852,7 @@
           setLeg('disLeg', [
             { label: 'Nilai SKKO (Rp M)', color: C.pln, off: !v[0] },
             { label: 'Realisasi Bayar (Rp M)', color: '#0B2E4F73', off: !v[1] },
-            { label: '% Realisasi thd SKKO', color: C.red, off: !v[2] }
+            { label: '% Realisasi Bayar thd SKKO', color: '#12406B99', outline: '#12406B', off: !v[2], dot: true }
           ], i => {
             if (togArr(S.dis.vis, i)) renderOvDisburse();
           });

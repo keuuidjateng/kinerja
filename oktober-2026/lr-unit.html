@@ -178,6 +178,11 @@
         color: var(--gold);
         font-size: 14px;
       }
+      .section-note {
+        font-size: 12px;
+        color: var(--grey);
+        margin-top: 2px;
+      }
       .rule {
         height: 3px;
         width: 55px;
@@ -1331,7 +1336,11 @@
 ====================================================== -->
       <section id="analisis" class="panel">
         <div class="section">
-          <h2 class="section-title"><span class="num">04</span>Analisis &amp; Rekomendasi</h2>
+          <h2 class="section-title"><span class="num">04</span>Temuan Utama</h2>
+          <div class="section-note">
+            Temuan dari tab Overview, Laporan Keuangan, dan Rincian Laba Rugi untuk unit yang dipilih, diturunkan
+            langsung dari data sumber
+          </div>
           <div class="rule"></div>
           <p class="intro" id="anSub"></p>
 
@@ -1339,12 +1348,15 @@
 
           <div class="cards" id="anCards"></div>
 
-          <h3 class="sub-title">Temuan Utama</h3>
           <div class="insight-grid" id="anInsights"></div>
 
           <div id="anNote"></div>
+        </div>
 
-          <h3 class="sub-title">Rekomendasi</h3>
+        <div class="section">
+          <h2 class="section-title"><span class="num">05</span>Rekomendasi</h2>
+          <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+          <div class="rule"></div>
           <div class="reco" id="anReco"></div>
         </div>
       </section>
@@ -3382,7 +3394,8 @@
           });
         }
 
-        /* ---------- Rekomendasi ---------- */
+        /* ---------- Rekomendasi ----------
+           Urutan = prioritas. Maksimal 8 rekomendasi + 1 rekomendasi penutup (Pemantauan). */
         if (!has) {
           rec.push({
             k: "Fokus · Pembebanan Biaya",
@@ -3399,6 +3412,24 @@
             p: `Rasio Operasi sudah di bawah 90%. Jadikan praktik beban unit ini sebagai referensi, dan pantau setiap bulan agar tidak bergeser ke zona waspada.`,
           });
         }
+        if (net < 0) {
+          rec.push({
+            k: "Fokus · Pemulihan Laba",
+            p: `Laba bersih negatif sebesar ${formatCompact(net)}. Susun rencana pemulihan dengan target bertahap menuju titik impas, dimulai dari komponen beban terbesar dan pos lain-lain.`,
+          });
+        } else if (!isG && npm !== null && npm < avgN) {
+          rec.push({
+            k: "Fokus · Target Margin",
+            p: `NPM ${percent(npm)} di bawah rata-rata GABUNGAN (${percent(avgN)}). Tetapkan target bertahap minimal setara rata-rata, dengan acuan unit UP3 yang NPM-nya tertinggi.`,
+          });
+        }
+        if (has && ratio >= 90) {
+          const gap = exp - 0.9 * rev;
+          rec.push({
+            k: "Fokus · Gap Menuju Target",
+            p: `Agar Rasio Operasi mencapai 90%, beban usaha perlu turun sekitar ${formatCompact(gap)} (${percent((gap / exp) * 100)} dari beban) atau pendapatan usaha naik sekitar ${formatCompact(gap / 0.9)}. Tentukan komponen beban yang paling mungkin dikendalikan dan susun target per semester.`,
+          });
+        }
         if (beli > 0 && exp > 0 && (beli / exp) * 100 >= 90) {
           rec.push({
             k: "Fokus · Efisiensi Energi",
@@ -3411,11 +3442,62 @@
             p: `Subsidi dan kompensasi ${percent((subKomp / rev) * 100)} pendapatan. Susun skenario laba jika kebijakan berubah; penurunan 10% setara ${formatCompact(subKomp * 0.1)}.`,
           });
         }
+        if (has && komp > 0 && rev > 0 && (komp / rev) * 100 >= 15) {
+          rec.push({
+            k: "Fokus · Realisasi Kompensasi",
+            p: `Pendapatan Kompensasi ${formatCompact(komp)} (${percent((komp / rev) * 100)} dari pendapatan usaha) bergantung pada penetapan dan pencairan oleh pemerintah. Pastikan pengakuannya didukung dokumen penetapan, dan pantau penyelesaiannya agar tidak menumpuk sebagai piutang yang menekan arus kas.`,
+          });
+        }
         if (oth < 0 && negs[0]) {
+          const pos = negs[0].k;
+          const tindak =
+            pos === "Beban Lain-Lain"
+              ? "Telusuri rincian dan sifat beban (berulang atau sekali waktu) serta ketepatan klasifikasinya sebelum menetapkan langkah pengendalian."
+              : pos === "Beban Pensiun"
+                ? "Tinjau asumsi dan proyeksi beban pensiun agar dapat dianggarkan lebih akurat."
+                : "Evaluasi lindung nilai, struktur pendanaan, dan rincian beban agar tidak menggerus laba usaha.";
           rec.push({
             k: "Fokus · Pos Lain-lain",
-            p: `Pos ${negs[0].k} (${formatCompact(negs[0].v)}) menjadi beban di luar operasi terbesar. Evaluasi lindung nilai, struktur pendanaan, dan rincian beban agar tidak menggerus laba usaha.`,
+            p: `Pos ${pos} (${formatCompact(negs[0].v)}) menjadi beban di luar operasi terbesar. ${tindak}`,
           });
+        }
+        const pinj = otherDetail["Beban Pinjaman"][i],
+          kurs = otherDetail["Beban Selisih Kurs"][i];
+        if (pinj + kurs < 0 && negs[0] && !["Beban Pinjaman", "Beban Selisih Kurs"].includes(negs[0].k)) {
+          const bagian = [];
+          if (pinj < 0) bagian.push(`Beban Pinjaman ${formatCompact(pinj)}`);
+          if (kurs < 0) bagian.push(`Beban Selisih Kurs ${formatCompact(kurs)}`);
+          rec.push({
+            k: "Fokus · Pendanaan & Kurs",
+            p: `${bagian.join(" dan ")} (total ${formatCompact(pinj + kurs)}). Kaji komposisi mata uang pinjaman, lindung nilai, dan peluang refinancing untuk menekan beban bunga serta risiko selisih kurs.`,
+          });
+        }
+        if (isG && oth < 0) {
+          const uidOth = financial.other[1];
+          if (uidOth < 0 && (uidOth / oth) * 100 >= 50) {
+            rec.push({
+              k: "Fokus · Beban Luar Usaha di UID",
+              p: `UID menyumbang ${percent((uidOth / oth) * 100)} dari Pendapatan (Beban) Lain-lain GABUNGAN (${formatCompact(uidOth)} dari ${formatCompact(oth)}). Pengendalian beban di luar usaha perlu difokuskan pada pengelolaan pendanaan dan pos non-operasional di level UID.`,
+            });
+          }
+        }
+        if (isG) {
+          const upR = UP3_IDX.map((k) => ({
+            n: units[k].replace("UP3 ", ""),
+            r: ratioOf(k),
+            net: financial.netProfit[k],
+          })).filter((x) => x.r !== null);
+          const warn = upR.filter((x) => x.r >= 90).sort((a, b) => b.r - a.r);
+          const loss = upR.filter((x) => x.net < 0);
+          if (warn.length) {
+            rec.push({
+              k: "Fokus · Unit Prioritas",
+              p: `${warn.length} dari 13 UP3 memiliki Rasio Operasi ≥ 90%, tertinggi ${warn
+                .slice(0, 3)
+                .map((x) => `${x.n} (${percent(x.r)})`)
+                .join(", ")}.${loss.length ? ` ${loss.length} UP3 mencatat rugi bersih: ${loss.map((x) => x.n).join(", ")}.` : ""} Prioritaskan pendampingan telaah beban pada unit-unit tersebut.`,
+            });
+          }
         }
         if (ne.length) {
           const t = ne[0].k;
@@ -3428,21 +3510,49 @@
                 : "Telaah komponen ini terhadap driver usahanya dan tetapkan batas anggaran per bulan.";
           rec.push({ k: "Fokus · " + t, p: `${formatCompact(ne[0].v)} menjadi beban non-energi terbesar. ${txt}` });
         }
-        if (net < 0) {
+        if (up3 && has && rev > 0) {
+          const upRev = UP3_IDX.reduce((s, j) => s + financial.revenue[j], 0);
+          const bench = ["Pemeliharaan", "Kepegawaian", "Penyusutan Aset Tetap", "Lain-Lain"]
+            .map((k) => {
+              const own = (expenseDetail[k][i] / rev) * 100;
+              const avg = (UP3_IDX.reduce((s, j) => s + expenseDetail[k][j], 0) / upRev) * 100;
+              return { k, own, avg, gap: own - avg };
+            })
+            .sort((a, b) => b.gap - a.gap)[0];
+          if (bench.gap >= 0.25 && bench.own >= bench.avg * 1.2) {
+            const best = UP3_IDX.map((j) => ({
+              n: units[j],
+              v: (expenseDetail[bench.k][j] / financial.revenue[j]) * 100,
+            })).sort((a, b) => a.v - b.v)[0];
+            const nama = bench.k === "Lain-Lain" ? "Beban Lain-Lain" : bench.k;
+            rec.push({
+              k: "Fokus · Benchmark " + nama,
+              p: `${nama} setara ${percent(bench.own)} dari pendapatan usaha, ${pp(bench.gap)} poin di atas rata-rata 13 UP3 (${percent(bench.avg)}). Telaah penyebabnya dengan membandingkan praktik ${best.n} yang terendah (${percent(best.v)}).`,
+            });
+          }
+        }
+        const pm = expenseDetail["Pemeliharaan"][i],
+          jb = expenseDetail["Jasa Borongan"][i],
+          mat = expenseDetail["Pemakaian Material"][i];
+        if (pm > 0 && jb / pm >= 0.9 && !(ne.length && ne[0].k === "Pemeliharaan")) {
           rec.push({
-            k: "Fokus · Pemulihan Laba",
-            p: `Laba bersih negatif sebesar ${formatCompact(net)}. Susun rencana pemulihan dengan target bertahap menuju titik impas, dimulai dari komponen beban terbesar dan pos lain-lain.`,
-          });
-        } else if (!isG && npm !== null && npm < avgN) {
-          rec.push({
-            k: "Fokus · Target Margin",
-            p: `NPM ${percent(npm)} di bawah rata-rata GABUNGAN (${percent(avgN)}). Tetapkan target bertahap minimal setara rata-rata, dengan acuan unit UP3 yang NPM-nya tertinggi.`,
+            k: "Fokus · Jasa Borongan",
+            p: `Jasa Borongan ${formatCompact(jb)} merupakan ${percent((jb / pm) * 100)} dari Pemeliharaan (${formatCompact(pm)})${mat > 0 ? `, sedangkan Pemakaian Material hanya ${formatCompact(mat)}` : ""}. Tinjau kewajaran harga satuan, cakupan kontrak, dan prioritas pekerjaan borongan.`,
           });
         }
-        rec.push({
+        if (has && rev > 0) {
+          const nonEnergi = revenueDetail["Penyambungan Pelanggan"][i] + revenueDetail["Lain-lain"][i];
+          if ((nonEnergi / rev) * 100 < 2) {
+            rec.push({
+              k: "Fokus · Pendapatan Non-Energi",
+              p: `Penyambungan Pelanggan dan pendapatan lain-lain hanya ${formatCompact(nonEnergi)} (${percent((nonEnergi / rev) * 100)} dari pendapatan usaha). Pendapatan masih bertumpu pada penjualan tenaga listrik, subsidi, dan kompensasi; susun target penambahan pelanggan baru dan layanan non-energi untuk memperluas basis pendapatan.`,
+            });
+          }
+        }
+        const closing = {
           k: "Fokus · Pemantauan",
           p: `Pantau bulanan Rasio Operasi, NPM, dan porsi subsidi untuk ${u}. Gunakan tab Rincian Laba Rugi untuk menelusuri komponen yang berubah.`,
-        });
+        };
 
         /* Ringkasan & kartu */
         const summary = `<b>Gambaran ${u}:</b> Pendapatan Usaha <b>${formatCompact(rev)}</b>, Beban Usaha <b>${formatCompact(exp)}</b>, Laba (Rugi) Usaha <b>${formatCompact(op)}</b>, dan Laba (Rugi) Bersih <b>${formatCompact(net)}</b>. ${has ? `Rasio Operasi ${percent(ratio)} dan Net Profit Margin ${percent(npm)}.` : "Rasio Operasi dan Net Profit Margin tidak tersedia karena unit tidak memiliki Penjualan Tenaga Listrik."}`;
@@ -3485,7 +3595,7 @@
           }),
         ].join("");
 
-        return { isG, net, summary, cards, ins, rec: rec.slice(0, 6) };
+        return { isG, net, summary, cards, ins, rec: rec.slice(0, 8).concat(closing) };
       }
       function renderAnalysis() {
         const a = analysisFor(currentUnit);

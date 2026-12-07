@@ -56,6 +56,7 @@ button,select,input{font-family:inherit}
 .section{padding:34px 0 5px}
 .section-title{font-family:Arial,sans-serif;font-size:23px;color:var(--navy-d);margin:0 0 5px;display:flex;align-items:baseline;gap:11px}
 .num{color:var(--gold);font-size:14px}
+.section-note{font-size:12px;color:var(--grey);margin-top:2px}
 .rule{height:3px;width:55px;background:var(--gold);margin:12px 0 20px}
 .intro{color:var(--text2);margin-bottom:20px;max-width:1100px}
 .sub-title{font-family:Arial,sans-serif;font-size:17px;color:var(--navy-d);margin:26px 0 14px}
@@ -650,9 +651,6 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
 <!-- ========== TAB 04 ANALISIS & REKOMENDASI ========== -->
 <section id="analisis" class="panel">
   <div class="section">
-    <h2 class="section-title"><span class="num">04</span>Analisis &amp; Rekomendasi</h2>
-    <div class="rule"></div>
-
     <div class="intro">Temuan dan rekomendasi di bawah ini menyesuaikan unit yang dipilih. Ubah pilihan unit di sini atau di tab lain.</div>
     <div class="filter-box">
       <div class="filter-grid">
@@ -662,10 +660,19 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
 
     <div id="calloutAnalisis"></div>
 
-    <h3 class="sub-title" id="findTitle">Temuan Utama</h3>
-    <div class="insight-grid" id="insightGrid"></div>
+  </div>
 
-    <h3 class="sub-title" id="recoTitle">Rekomendasi</h3>
+  <div class="section">
+    <h2 class="section-title"><span class="num">04</span>Temuan Utama</h2>
+    <div class="section-note" id="findNote">Temuan dari tab Ringkasan Eksekutif, Aset, serta Ekuitas &amp; Liabilitas</div>
+    <div class="rule"></div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><span class="num">05</span>Rekomendasi</h2>
+    <div class="section-note" id="recoNote">Usulan tindak lanjut berdasarkan temuan di atas</div>
+    <div class="rule"></div>
     <div class="reco" id="recoGrid"></div>
 
     <div class="grid">
@@ -1391,8 +1398,8 @@ function renderAnalysis(){
   };
   const top3=[...UNITS].sort((a,b)=>data[b].piutangUsaha-data[a].piutangUsaha).slice(0,3).join(", ");
 
-  $("findTitle").textContent=`Temuan Utama: ${nm}`;
-  $("recoTitle").textContent=`Rekomendasi: ${nm}`;
+  $("findNote").textContent=`Temuan dari tab Ringkasan Eksekutif, Aset, serta Ekuitas & Liabilitas untuk ${nm}`;
+  $("recoNote").textContent=`Usulan tindak lanjut berdasarkan temuan di atas untuk ${nm}`;
 
   const parts=[
     {n:"Aset Tetap Netto",v:d.asetTetap},
@@ -1491,13 +1498,46 @@ function renderAnalysis(){
          : `Prioritaskan penagihan Piutang Usaha ${u} ${rp(d.piutangUsaha)} (${pct(d.piutangUsaha,d.asetLancar)} dari Aset Lancar). Telaah umur piutang untuk mengidentifikasi piutang yang berisiko tidak tertagih.`}
     : {t:"Fokus pada Aset Lancar Lain",x:`${nm} tidak mencatat piutang usaha. Pantau piutang lain jangka pendek ${rp(d.piutangLainPendek)} dan persediaan ${rp(d.persediaan)} sebagai sumber likuiditas.`});
 
-  rc.push(uj+pdTot+d.pdp>0
-    ? {t:"Kewajiban Pelanggan & Non-Kas",x:`Uang jaminan langganan ${rp(uj)}${d.liabPendek>0?` (${pct(uj,d.liabPendek)} dari liabilitas jangka pendek)`:""} dan pendapatan ditangguhkan ${rp(pdTot)}. Tinjau mekanisme keduanya${d.pdp>0?`, serta percepat penyelesaian PDP ${rp(d.pdp)} untuk dikapitalisasi ke aset tetap`:""}.`}
+  rc.push(uj+pdTot>0
+    ? {t:"Kewajiban Pelanggan & Non-Kas",x:`Uang jaminan langganan ${rp(uj)}${d.liabPendek>0?` (${pct(uj,d.liabPendek)} dari liabilitas jangka pendek)`:""} dan pendapatan ditangguhkan ${rp(pdTot)}. Cocokkan saldo uang jaminan dengan data pelanggan dan tinjau mekanisme pengakuan pendapatan ditangguhkan.`}
     : {t:"Tidak Ada Kewajiban Pelanggan",x:`${nm} tidak mencatat uang jaminan langganan maupun pendapatan ditangguhkan.`});
 
   rc.push(d.asetTetap>0 && d.asetBruto>0
     ? {t:"Utilisasi Aset Tetap",x:`Aset tetap netto ${rp(d.asetTetap)} dengan akumulasi penyusutan ${pct(-d.akumPenyusutan,d.asetBruto)} dari nilai bruto. Pantau utilisasi aset, terutama yang mendekati akhir umur ekonomis, dan pastikan rencana pemeliharaan tersedia.`}
     : {t:"Pengendalian Aset Tidak Lancar Lain",x:`${nm} tidak memiliki aset tetap netto. Pantau aset tidak lancar lain ${rp(d.asetTidakLancarLain)} dan pastikan penilaiannya sesuai kebijakan.`});
+
+  /* ---- Rekomendasi tambahan berdasarkan analisis data ---- */
+  const ulain=valOf(LIAB_PENDEK[4].v,u), uusaha=valOf(LIAB_PENDEK[0].v,u);
+  const negItems=[...LIAB_PANJANG,...LIAB_PENDEK].filter(o=>valOf(o.v,u)<0).map(o=>o.label);
+  const unitNeg=UNITS.filter(x=>[...LIAB_PANJANG,...LIAB_PENDEK].some(o=>valOf(o.v,x)<0));
+  const unitNol=UNITS.filter(x=>data[x].totalAset===0);
+
+  if(d.antarSatuan>0 && passiva>0 && pctN(d.antarSatuan,passiva)>40)
+    rc.push({t:"Strategi Pendanaan Antar Satuan",x:`Akun antar satuan ${rp(d.antarSatuan)} setara ${pct(d.antarSatuan,passiva)} dari total pasiva${isG?`, melampaui ekuitas ${rp(d.ekuitas)}`:""}. Susun rencana penyelesaian jangka menengah, misalnya penyetoran modal atau konversi saldo, agar ketergantungan pada pendanaan antar satuan menurun.`});
+
+  if(d.pdp>0)
+    rc.push({t:"Percepatan Kapitalisasi PDP",x:`PDP ${rp(d.pdp)} atau ${pct(d.pdp,d.totalAset)} dari Total Aset belum menjadi aset tetap yang disusutkan. Tinjau umur dan status penyelesaian tiap proyek, lalu kapitalisasi proyek yang sudah beroperasi agar penyusutan dan nilai aset tetap tercatat tepat waktu.`});
+
+  if(dtg>0 && d.liabPanjang>0)
+    rc.push({t:"Pengakuan Pendapatan Ditangguhkan",x:`Pendapatan ditangguhkan jangka panjang ${rp(dtg)} atau ${pct(dtg,d.liabPanjang)} dari liabilitas jangka panjang${d.ekuitas<0?"":` dan ${pct(dtg,d.ekuitas)} dari ekuitas`}. Pastikan jadwal amortisasi sejalan dengan umur manfaat aset sambungan dan bagian yang jatuh tempo dalam 12 bulan direklasifikasi ke jangka pendek.`});
+
+  if(d.persediaan>0)
+    rc.push({t:"Pengelolaan Persediaan",x:`Persediaan ${rp(d.persediaan)}${d.asetLancar>0?` atau ${pct(d.persediaan,d.asetLancar)} dari Aset Lancar`:""}. Lakukan stock opname berkala, identifikasi persediaan usang atau bergerak lambat, dan sesuaikan tingkat persediaan dengan kebutuhan operasional${pctN(d.persediaan,d.asetLancar)>=50?", karena persediaan menjadi komponen utama aset lancar":""}.`});
+
+  if(uusaha+ulain>0 && d.liabPendek>0)
+    rc.push({t:"Pengendalian Utang Usaha & Utang Lain-lain",x:`Utang usaha ${rp(uusaha)} dan utang lain-lain ${rp(ulain)} mencakup ${pct(uusaha+ulain,d.liabPendek)} dari liabilitas jangka pendek. Telusuri rincian dan jatuh tempo, terutama utang lain-lain yang bersifat umum, agar kewajiban dapat diklasifikasikan dan dijadwalkan pembayarannya${d.kas===0?", mengingat tidak ada kas tercatat":""}.`});
+
+  if(d.properti>0)
+    rc.push({t:"Pemanfaatan Properti Investasi",x:`Properti investasi ${rp(d.properti)} (${pct(d.properti,d.totalAset)} dari Total Aset). Tinjau status pemanfaatan, pendapatan sewa, dan kewajaran nilai wajarnya, serta tentukan apakah aset yang tidak produktif perlu dialihfungsikan atau dilepas.`});
+
+  if(isG){
+    if(unitNeg.length||unitNol.length)
+      rc.push({t:"Validasi Kualitas Data",x:`${unitNol.length?`${unitNol.join(", ")} tidak mencatat aset meski masih memiliki saldo ekuitas dan antar satuan. `:""}${unitNeg.length?`Saldo negatif pada pos liabilitas ditemukan di ${unitNeg.join(", ")}. `:""}Telusuri apakah ini salah klasifikasi, salah pemetaan antar satuan, atau saldo yang belum direklasifikasi sebelum posisi gabungan dijadikan dasar keputusan.`});
+  }else if(!hasAset && (d.ekuitas!==0 || d.antarSatuan!==0)){
+    rc.push({t:"Validasi Pemetaan Saldo",x:`${nm} tidak mencatat aset, namun memiliki ekuitas ${rp(d.ekuitas)} dan akun antar satuan ${rp(d.antarSatuan)}. Pastikan aset unit ini tidak tercatat di satuan lain dan pemetaan saldo sudah sesuai struktur organisasi.`});
+  }else if(negItems.length){
+    rc.push({t:"Validasi Saldo Negatif",x:`Terdapat saldo negatif pada pos liabilitas ${nm}: ${negItems.join(", ")}. Telusuri apakah ini koreksi yang sah atau salah pencatatan antar satuan, lalu reklasifikasi bila perlu.`});
+  }
 
   $("recoGrid").innerHTML=rc.map((o,i)=>`<div class="reco-card"><div class="k">Rekomendasi ${i+1} · ${o.t}</div><p>${o.x}</p></div>`).join("");
 }
