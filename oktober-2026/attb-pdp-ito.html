@@ -1763,32 +1763,41 @@
         id: "avgLine",
         afterDatasetsDraw(chart) {
           const cfg = chart.options.plugins.avgLine;
-          if (!cfg || cfg.value == null) return;
+          if (!cfg || !cfg.lines) return;
           const {
-              ctx,
-              chartArea: { top, bottom },
-              scales,
-            } = chart,
-            px = scales.x.getPixelForValue(cfg.value);
+            ctx,
+            chartArea: { top, bottom },
+            scales,
+          } = chart;
+          const pos = cfg.lines
+            .map((l) => ({ ...l, px: scales.x.getPixelForValue(l.value) }))
+            .sort((a, b) => a.px - b.px);
           ctx.save();
-          ctx.setLineDash([6, 4]);
-          ctx.strokeStyle = cfg.color || C[0];
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(px, top);
-          ctx.lineTo(px, bottom);
-          ctx.stroke();
-          ctx.setLineDash([]);
           ctx.font = "700 11px Arial, Helvetica, sans-serif";
-          ctx.fillStyle = cfg.color || C[0];
-          ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
-          ctx.fillText("Rata-rata " + f(cfg.value, 2) + " " + cfg.unit, px, top - 4);
+          pos.forEach((l, i) => {
+            ctx.setLineDash([6, 4]);
+            ctx.strokeStyle = l.color;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(l.px, top);
+            ctx.lineTo(l.px, bottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = l.color;
+            if (pos.length === 1) {
+              ctx.textAlign = "center";
+              ctx.fillText(l.text, l.px, top - 4);
+            } else {
+              ctx.textAlign = i === 0 ? "right" : "left";
+              ctx.fillText(l.text, l.px + (i === 0 ? -4 : 4), top - 4);
+            }
+          });
           ctx.restore();
         },
       };
 
-      function bar(id, labels, datasets, unit = "Rp Miliar", stacked = false, avg = null, color = C[0]) {
+      function bar(id, labels, datasets, unit = "Rp Miliar", stacked = false, avg = null) {
         const baseLabels = [...labels],
           baseData = datasets.map((ds) => [...ds.data]),
           baseColors = datasets.map((ds) =>
@@ -1822,7 +1831,7 @@
             interaction: { mode: "nearest", intersect: true },
             plugins: {
               legend: { display: false },
-              avgLine: avg == null ? null : { value: avg, unit, color },
+              avgLine: avg == null ? null : { lines: avg },
               tooltip: { enabled: false, external: ({ chart, tooltip }) => popup(chart, tooltip) },
             },
             scales: {
@@ -2217,7 +2226,20 @@
           );
         }
         if (tab === "ito") {
-          const avgOf = (k) => ITO.reduce((s, x) => s + x[k], 0) / ITO.length;
+          const avgOf = (k, list = ITO) => list.reduce((s, x) => s + x[k], 0) / list.length;
+          const EXCL_BBM = ITO.filter((x) => x.n !== "Minyak Biosolar");
+          const avgLabels = (k, unit, color) => [
+            {
+              value: avgOf(k),
+              text: "Rata-rata " + f(avgOf(k), 2) + " " + unit + " (Incl. BBM)",
+              color: "#b23a2e",
+            },
+            {
+              value: avgOf(k, EXCL_BBM),
+              text: "Rata-rata " + f(avgOf(k, EXCL_BBM), 2) + " " + unit + " (Excl. BBM)",
+              color,
+            },
+          ];
           const byDoi = [...ITO].sort((a, b) => b.doi - a.doi),
             byIto = [...ITO].sort((a, b) => b.ito - a.ito);
           bar(
@@ -2232,8 +2254,7 @@
             ],
             "hari",
             false,
-            avgOf("doi"),
-            C[3],
+            avgLabels("doi", "hari", C[3]),
           );
           bar(
             "itoBar",
@@ -2247,8 +2268,7 @@
             ],
             "kali",
             false,
-            avgOf("ito"),
-            C[1],
+            avgLabels("ito", "kali", C[1]),
           );
         }
         if (tab === "slowmoving") {
