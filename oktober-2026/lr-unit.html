@@ -362,7 +362,7 @@
       }
       .chart-toolbar label {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
         color: var(--grey);
         white-space: nowrap;
       }
@@ -809,34 +809,46 @@
         font-size: 12px;
       }
       .ai-donut-popup .popup-value {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-weight: 700;
+        display: block;
+        font-weight: 400;
       }
-      .ai-donut-popup .popup-swatch {
-        width: 10px;
-        height: 10px;
-        flex: 0 0 10px;
-        border-radius: 1px;
+      /* DONUT: grafik satu kolom; legend yang tercoret tetap di posisinya (hanya diberi gaya .off) */
+      .donut-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
       }
-      .stack-popup {
-        max-width: 310px;
+      .donut-plot {
+        position: relative;
+        min-width: 0;
+        height: 100%;
       }
-      .stack-popup .stack-popup-row {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        margin: 4px 0;
+      /* TOMBOL "TAMPILKAN SEMUA" (donut): muncul hanya saat ada legend yang tercoret */
+      .donut-showall {
+        display: block;
+        margin: 8px auto 2px;
+        padding: 6px 16px;
+        border: 1px solid #0b645e;
+        border-radius: 0;
+        background: #0b645e;
+        color: #fff;
+        font: 400 12px Arial, Helvetica, sans-serif;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
       }
-      .stack-popup .stack-popup-row b {
-        margin-left: auto;
+      /* hover: transparan 70% (opasitas 30%), teks gelap agar kontras */
+      .donut-showall:hover {
+        background: rgba(11, 100, 94, 0.3);
+        color: var(--navy-d);
       }
-      .stack-popup .stack-popup-total {
-        border-top: 1px solid currentColor;
-        margin-top: 7px;
-        padding-top: 6px;
-        font-weight: 700;
+      .donut-showall:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .donut-showall[hidden] {
+        display: none;
       }
 
       /* LEGEND LAMA (peta posisi) */
@@ -1109,7 +1121,7 @@
             <h3>Komposisi Pendapatan Usaha per UP3 (Rp)</h3>
             <div class="ctrl-row">
               <div class="chart-toolbar">
-                <label for="stackSort">Urutkan berdasarkan:</label>
+                <label for="stackSort">Urutkan</label>
                 <select id="stackSort"></select>
               </div>
               <div class="leg-wrap">
@@ -1153,7 +1165,7 @@
               <div class="box-head">
                 <h3 id="rankingTitle">Ranking Pendapatan Usaha Per Unit</h3>
                 <div class="chart-toolbar">
-                  <label for="metricSelect">Urutkan berdasarkan:</label>
+                  <label for="metricSelect">Urutkan</label>
                   <select id="metricSelect">
                     <option value="revenue">Pendapatan Usaha</option>
                     <option value="expense">Beban Usaha</option>
@@ -1246,7 +1258,9 @@
           <div class="grid">
             <div class="box">
               <h3>Komposisi Pendapatan Usaha</h3>
-              <div class="chart small-chart"><canvas id="detailRevenueChart"></canvas></div>
+              <div class="chart small-chart donut-stage">
+                <div class="donut-plot"><canvas id="detailRevenueChart"></canvas></div>
+              </div>
               <div
                 id="donutLeg-detailRevenueChart"
                 class="ai-donut-legend"
@@ -1258,7 +1272,9 @@
             </div>
             <div class="box">
               <h3>Komposisi Beban Usaha</h3>
-              <div class="chart small-chart"><canvas id="detailExpenseChart"></canvas></div>
+              <div class="chart small-chart donut-stage">
+                <div class="donut-plot"><canvas id="detailExpenseChart"></canvas></div>
+              </div>
               <div
                 id="donutLeg-detailExpenseChart"
                 class="ai-donut-legend"
@@ -1655,9 +1671,22 @@
         a[i] = !a[i];
         return true;
       }
+      /* Opsi "Sesuai legend": tampil di isian dropdown saat ada legend yang tercoret, sehingga memilih
+         "Semua parameter" dari daftar yang terbuka selalu menghasilkan perubahan dan grafik kembali tampil semua */
+      function ensureCustomOption(sel) {
+        if (!sel || sel.querySelector('option[value="custom"]')) return;
+        const o = document.createElement("option");
+        o.value = "custom";
+        o.textContent = "Sesuai legend";
+        o.disabled = true;
+        sel.appendChild(o);
+      }
+      function markCustom(sel) {
+        if (sel && sel.value !== "custom") sel.value = "custom";
+      }
       const LEGVIS = {};
-      function defLegend(chartKey, el, series) {
-        LEGDEF[chartKey] = { el, series };
+      function defLegend(chartKey, el, series, sel) {
+        LEGDEF[chartKey] = { el, series, sel };
         if (!LEGVIS[el]) LEGVIS[el] = series.map(() => true);
       }
       function legParam(chartKey, map, val) {
@@ -1687,6 +1716,7 @@
           const t = e.target.closest("span[data-i]");
           if (!t) return;
           if (!togArr(v, +t.dataset.i)) return;
+          if (d.sel) markCustom(document.getElementById(d.sel));
           legSet(chartKey);
         };
         v.forEach((on, i) => c.setDatasetVisibility(i, on));
@@ -1728,6 +1758,23 @@
 
       function donutLegendEl(chart) {
         return document.getElementById("donutLeg-" + chart.canvas.id);
+      }
+      /* Legend donut: semua item tetap di kisi di bawah grafik pada posisinya masing-masing;
+         item yang disembunyikan hanya diberi gaya tercoret (.off) */
+      function syncDonutLegend(chart) {
+        const d = chart._donut;
+        if (!d) return;
+        const key = d.buttons.map((b) => (chart.getDataVisibility(+b.dataset.i) ? "1" : "0")).join("");
+        if (key === d.key) return;
+        d.key = key;
+        let anyHidden = false;
+        d.buttons.forEach((button) => {
+          const visible = chart.getDataVisibility(+button.dataset.i);
+          anyHidden = anyHidden || !visible;
+          button.classList.toggle("off", !visible);
+          button.setAttribute("aria-pressed", String(visible));
+        });
+        d.showAll.hidden = !anyHidden;
       }
       function hideDonutPopup(chart) {
         const box = document.getElementById("donutPopup-" + chart.canvas.id);
@@ -1885,13 +1932,7 @@
             R: a0.outerRadius,
             inner: a0.innerRadius,
           };
-          const leg = donutLegendEl(chart);
-          if (leg)
-            leg.querySelectorAll("button").forEach((button) => {
-              const visible = chart.getDataVisibility(+button.dataset.i);
-              button.classList.toggle("off", !visible);
-              button.setAttribute("aria-pressed", String(visible));
-            });
+          syncDonutLegend(chart);
           const ctx = chart.ctx;
           ctx.save();
           drawDonutGlow(chart, ctx, arcs);
@@ -2006,13 +2047,7 @@
         title.textContent = tip.title;
         const row = document.createElement("div");
         row.className = "popup-value";
-        const swatch = document.createElement("i");
-        swatch.className = "popup-swatch";
-        const value = document.createElement("span");
-        value.textContent = tip.value;
-        swatch.style.background = skin.swatch;
-        swatch.style.boxShadow = "inset 0 0 0 1px " + skin.edge;
-        row.append(swatch, value);
+        row.textContent = tip.value;
         box.replaceChildren(title, row);
         box.style.backgroundColor = skin.hue;
         box.style.backgroundImage = skin.veil ? "linear-gradient(" + skin.veil + "," + skin.veil + ")" : "none";
@@ -2076,15 +2111,13 @@
           plugins: [centerTextPlugin, donutFx],
         });
         chart._donutTip = (point) => ({
-          title: cfg.unitLabel ? point.label + " — " + cfg.unitLabel : point.label,
+          title: cfg.unitLabel || point.label,
           value: ada
-            ? cfg.seriesLabel +
+            ? point.label +
               ": " +
               formatCompact(point.raw) +
               " (" +
               fmtPct(pct(point.raw, cfg.total)) +
-              " dari " +
-              cfg.totalLabel +
               ")"
             : "Tidak ada komponen dengan nilai positif",
         });
@@ -2097,7 +2130,31 @@
               )
               .join("")
           : `<div class="small" style="grid-column:1/-1">Tidak ada komponen ${cfg.totalLabel.toLowerCase()} dengan nilai positif untuk unit ini.</div>`;
-        legend.onclick = (e) => {
+        /* tombol "Tampilkan Semua": di bawah teks "(Klik legend ...)", hanya muncul saat ada legend yang tercoret */
+        const hint = legend.nextElementSibling;
+        let showAll = hint ? hint.nextElementSibling : null;
+        if (!showAll || !showAll.classList.contains("donut-showall")) {
+          showAll = document.createElement("button");
+          showAll.type = "button";
+          showAll.className = "donut-showall";
+          showAll.textContent = "Tampilkan Semua";
+          showAll.hidden = true;
+          (hint && hint.classList.contains("leg-hint") ? hint : legend).after(showAll);
+        }
+        showAll.onclick = () => {
+          setDonutHover(chart, -1, null);
+          chart._donut.buttons.forEach((b) => {
+            const i = +b.dataset.i;
+            if (!chart.getDataVisibility(i)) chart.toggleDataVisibility(i);
+          });
+          chart.update("none");
+        };
+        chart._donut = {
+          buttons: [...legend.querySelectorAll("button")],
+          showAll,
+          key: "",
+        };
+        const onClick = (e) => {
           const button = e.target.closest("button[data-i]");
           if (!button) return;
           setDonutHover(chart, -1, null);
@@ -2113,122 +2170,57 @@
           const mid = (a.startAngle + a.endAngle) / 2;
           setDonutHover(chart, i, { x: a.x + a.outerRadius * Math.cos(mid), y: a.y + a.outerRadius * Math.sin(mid) });
         };
-        legend.onmouseover = highlight;
-        legend.onmouseleave = () => setDonutHover(chart, -1, null);
-        legend.addEventListener("focusin", highlight);
-        legend.addEventListener("focusout", (e) => {
-          if (!legend.contains(e.relatedTarget)) setDonutHover(chart, -1, null);
+        [legend].forEach((box) => {
+          box.onclick = onClick;
+          box.onmouseover = highlight;
+          box.onmouseleave = () => setDonutHover(chart, -1, null);
+          box.addEventListener("focusin", highlight);
+          box.addEventListener("focusout", (e) => {
+            if (!box.contains(e.relatedTarget)) setDonutHover(chart, -1, null);
+          });
         });
         return chart;
       }
 
-      /* ============================================================
-   POPUP GRAFIK BATANG BERTUMPUK (format "Rekap Unit" pada pajak.html)
-   ============================================================ */
       let stackCtx = { order: [], keys: [] };
-      function externalStackTooltip({ chart, tooltip }) {
-        let box = document.getElementById("stackPopup");
-        if (!box) {
-          box = document.createElement("div");
-          box.id = "stackPopup";
-          box.className = "ai-donut-popup stack-popup";
-          box.setAttribute("role", "tooltip");
-          document.body.appendChild(box);
-          window.addEventListener(
-            "scroll",
-            () => {
-              box.style.display = "none";
-            },
-            true,
-          );
-        }
-        if (
-          !tooltip.opacity ||
-          !tooltip.dataPoints ||
-          !tooltip.dataPoints.length ||
-          chart.canvas.offsetParent === null
-        ) {
-          box.style.display = "none";
-          box.setAttribute("aria-hidden", "true");
-          return;
-        }
-        const point = tooltip.dataPoints[0];
-        const idx = stackCtx.order[point.dataIndex];
-        const j = point.datasetIndex;
-        const skin = popupSkin(STACK_PALETTE[j], STACK_PALETTE);
-        box.style.backgroundColor = skin.hue;
-        box.style.backgroundImage = skin.veil ? "linear-gradient(" + skin.veil + "," + skin.veil + ")" : "none";
-        box.style.color = skin.text;
-        box.style.borderColor = skin.edge;
-        box.replaceChildren();
-        const title = document.createElement("strong");
-        title.textContent = units[idx];
-        box.append(title);
-        const vis = stackCtx.keys.map((k, i) => (chart.isDatasetVisible(i) ? i : -1)).filter((i) => i >= 0);
-        vis.forEach((i) => {
-          const row = document.createElement("div");
-          row.className = "stack-popup-row";
-          const sw = document.createElement("i");
-          sw.className = "popup-swatch";
-          sw.style.background = STACK_PALETTE[i];
-          const name = document.createElement("span");
-          name.textContent = stackCtx.keys[i];
-          const val = document.createElement("b");
-          val.textContent = formatCompact(revenueDetail[stackCtx.keys[i]][idx]);
-          row.append(sw, name, val);
-          box.append(row);
-        });
-        const sumVis = vis.reduce((s, i) => s + revenueDetail[stackCtx.keys[i]][idx], 0);
-        const total = document.createElement("div");
-        total.className = "stack-popup-total";
-        total.textContent =
-          vis.length === stackCtx.keys.length
-            ? "Total Pendapatan Usaha: " + formatCompact(financial.revenue[idx])
-            : "Total ditampilkan: " + formatCompact(sumVis);
-        box.append(total);
-        box.style.display = "block";
-        box.setAttribute("aria-hidden", "false");
-        const r = chart.canvas.getBoundingClientRect(),
-          vw = document.documentElement.clientWidth,
-          vh = window.innerHeight;
-        box.style.maxWidth = Math.min(310, vw - 16) + "px";
-        const w = box.offsetWidth,
-          h = box.offsetHeight;
-        const anchorX = r.left + tooltip.caretX,
-          anchorY = r.top + tooltip.caretY;
-        box.style.left = Math.max(8, Math.min(vw - w - 8, anchorX + 12)) + "px";
-        box.style.top = Math.max(8, Math.min(vh - h - 8, anchorY - h / 2)) + "px";
-      }
 
       /* ============================================================
    LABEL DATA DI UJUNG BATANG (format "Rekap Unit" pada pajak.html)
    ============================================================ */
+      /* total tampil per baris (unit) dan total seluruh baris yang tampil */
+      function stackRowTotals(chart) {
+        const rows = chart.data.labels.map((_, row) =>
+          chart.data.datasets.reduce((s, ds, j) => (chart.isDatasetVisible(j) ? s + (ds.data[row] || 0) : s), 0),
+        );
+        return { rows, grand: rows.reduce((a, b) => a + b, 0) };
+      }
       const stackTotals = {
         id: "stackTotals",
         afterDatasetsDraw(chart) {
           if (chart.canvas.id !== "stackChart") return;
           const ctx = chart.ctx;
           ctx.save();
-          ctx.font = "700 11px Arial, Helvetica, sans-serif";
+          ctx.font = "400 11px Arial, Helvetica, sans-serif";
           ctx.fillStyle = C.pln;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
-          chart.data.labels.forEach((lab, row) => {
-            let total = 0,
-              end = null,
+          const { rows, grand } = stackRowTotals(chart);
+          chart.data.labels.forEach((_, row) => {
+            let end = null,
               y = null;
             chart.data.datasets.forEach((ds, j) => {
               if (!chart.isDatasetVisible(j)) return;
               const v = ds.data[row] || 0;
-              total += v;
               const el = chart.getDatasetMeta(j).data[row];
               if (el && v > 0) {
                 end = end === null ? el.x : Math.max(end, el.x);
                 y = el.y;
               }
             });
+            const total = rows[row];
             if (!total || end === null) return;
-            ctx.fillText(formatCompact(total), end + 7, y);
+            const share = grand ? (total / grand) * 100 : 0;
+            ctx.fillText(formatCompact(total) + " (" + percent(share) + ")", end + 7, y);
           });
           ctx.restore();
         },
@@ -2351,7 +2343,7 @@
                 backgroundColor: o.colors.map((c, i) => (hi[i] ? c + "38" : c)),
                 borderColor: o.colors,
                 borderWidth: hi.map((h) => (h ? 1 : 0)),
-                borderRadius: 3,
+                borderRadius: 0,
                 maxBarThickness: 24,
               },
             ],
@@ -2380,7 +2372,7 @@
               y: {
                 grid: { display: false },
                 ticks: {
-                  font: (c) => ({ size: 10, weight: c.chart.data.labels[c.index] === o.sel ? "bold" : "normal" }),
+                  font: { size: 10, weight: "normal" },
                   color: (c) => o.colors[c.index] || C.text2,
                 },
               },
@@ -2718,7 +2710,9 @@
         "stack",
         "stackLeg",
         Object.keys(revenueDetail).map((k, j) => ({ label: k, color: STACK_PALETTE[j] })),
+        "stackSort",
       );
+      ensureCustomOption(document.getElementById("stackSort"));
 
       function setUnit(u) {
         currentUnit = u;
@@ -2731,7 +2725,7 @@
         renderFlow();
         renderBubble();
         renderShare();
-        renderStack(stackKey);
+        renderStack(stackKey, true);
         renderRanking();
         renderRatio();
         renderNPM();
@@ -2923,12 +2917,12 @@
             .map((r) => r.unit.replace("UP3 ", ""))
             .join(", ")}) menyumbang <b>${percent((top3 / total) * 100)}</b>.`;
       }
-      function renderStack(key) {
+      function renderStack(key, keepLegend) {
         stackKey = key;
         const keys = Object.keys(revenueDetail);
         const map = { all: -1 };
         keys.forEach((k, j) => (map[k] = j));
-        legParam("stack", map, key);
+        if (!keepLegend) legParam("stack", map, key);
         const v = legVis("stack");
         const valOf = (i) => (key === "all" ? financial.revenue[i] : revenueDetail[key][i]);
         const order = [...UP3_IDX].sort((a, b) => valOf(b) - valOf(a));
@@ -2948,7 +2942,7 @@
                 backgroundColor: hi.map((h) => (h ? base + "38" : base)),
                 borderColor: hi.map(() => base),
                 borderWidth: hi.map((h) => (h ? 1 : 0)),
-                borderRadius: 2,
+                borderRadius: 0,
                 hidden: !v[j],
               };
             }),
@@ -2957,11 +2951,28 @@
             responsive: true,
             maintainAspectRatio: false,
             indexAxis: "y",
-            layout: { padding: { right: 95 } },
-            interaction: { mode: "nearest", intersect: true },
+            layout: { padding: { right: 190 } },
+            interaction: { mode: "index", axis: "y", intersect: false },
             plugins: {
               legend: { display: false },
-              tooltip: { enabled: false, external: externalStackTooltip },
+              tooltip: {
+                callbacks: {
+                  title: (items) => units[stackCtx.order[items[0].dataIndex]],
+                  label: (c) => {
+                    const total = stackRowTotals(c.chart).rows[c.dataIndex];
+                    const porsi = total ? (c.raw / total) * 100 : 0;
+                    return c.dataset.label + ": " + formatCompact(c.raw) + " (" + percent(porsi) + ")";
+                  },
+                  footer: (items) => {
+                    const chart = items[0].chart,
+                      row = items[0].dataIndex;
+                    const allVisible = stackCtx.keys.every((_, j) => chart.isDatasetVisible(j));
+                    return allVisible
+                      ? "Total Pendapatan Usaha: " + formatCompact(financial.revenue[stackCtx.order[row]]) + " (100%)"
+                      : "Total ditampilkan: " + formatCompact(stackRowTotals(chart).rows[row]);
+                  },
+                },
+              },
               stackGlow: { sel: currentUnit },
             },
             scales: {
@@ -2974,7 +2985,7 @@
                 stacked: true,
                 grid: { display: false },
                 ticks: {
-                  font: (c) => ({ size: 10, weight: c.chart.data.labels[c.index] === currentUnit ? "bold" : "normal" }),
+                  font: { weight: "normal" },
                 },
               },
             },
@@ -3213,7 +3224,7 @@
                 label: "Nilai",
                 data: oth.values,
                 backgroundColor: oth.values.map((v) => (v < 0 ? "#B23A2E" : "#0E7C7B")),
-                borderRadius: 3,
+                borderRadius: 0,
               },
             ],
           },

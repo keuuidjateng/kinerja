@@ -558,7 +558,7 @@
       }
       .chart-toolbar label {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
         color: var(--grey);
         white-space: nowrap;
       }
@@ -567,6 +567,7 @@
         min-width: 200px;
         padding: 7px 10px;
         font-size: 12.5px;
+        font-weight: 400;
       }
       .ctrl-row {
         display: flex;
@@ -654,6 +655,27 @@
       .ai-donut-legend button.off {
         opacity: 0.4;
         text-decoration: line-through;
+      }
+      .show-all-btn {
+        display: block;
+        margin: 8px auto 0;
+        font: 400 12px Arial, Helvetica, sans-serif;
+        color: #ffffff;
+        background: #0b6e6e;
+        border: 1px solid #0b6e6e;
+        border-radius: 4px;
+        padding: 6px 14px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .show-all-btn:hover {
+        background: rgba(11, 110, 110, 0.3);
+        color: #081e36;
+      }
+      .show-all-btn[hidden] {
+        display: none;
       }
       .chart.donut-chart {
         height: 340px;
@@ -1127,7 +1149,7 @@
       const metric = (items, cls = "") =>
         `<div class="cards ${cls}">${items.map((x, i) => `<div class="card ${["", "teal", "gold", "green"][i % 4]}"><div class="label">${esc(x[0])}</div><div class="value">${esc(x[1])}</div><div class="small">${esc(x[2] || "")}</div></div>`).join("")}</div>`;
       const chartBox = (id, title, note, tall = false, legend = false, extra = "") =>
-        `<div class="box"><h3>${esc(title)}</h3>${note ? `<div class="small">${esc(note)}</div>` : ""}${legend || ["attbBar", "pdpBar", "itoBar", "doiBar"].includes(id) ? "" : `<div class="ctrl-row"><div class="chart-toolbar"><label for="${id}Sort">Urutkan berdasarkan:</label><select id="${id}Sort"></select></div>${["itoBar", "doiBar"].includes(id) ? "" : `<div class="leg-wrap"><div class="leg" id="${id}Legend"></div><div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div></div>`}</div>`}<div class="chart ${legend ? "donut-chart" : id === "ageBar" || id === "attbBar" ? "xtall" : tall ? "tall" : ""}"><canvas id="${id}" role="img" aria-label="${esc(title)}. Nilai lengkap tersedia ${["pdpBar", "ageBar", "materialAgeBar"].includes(id) ? "pada tooltip grafik" : "di tabel pada tab ini"}."></canvas></div>${legend ? `<div class="ai-donut-legend" id="${id}Legend"></div><div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>${extra}` : ""}</div>`;
+        `<div class="box"><h3>${esc(title)}</h3>${note ? `<div class="small">${esc(note)}</div>` : ""}${legend || ["attbBar", "pdpBar", "itoBar", "doiBar"].includes(id) ? "" : `<div class="ctrl-row"><div class="chart-toolbar"><label for="${id}Sort">Urutkan</label><select id="${id}Sort"></select></div>${["itoBar", "doiBar"].includes(id) ? "" : `<div class="leg-wrap"><div class="leg" id="${id}Legend"></div><div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div></div>`}</div>`}<div class="chart ${legend ? "donut-chart" : id === "ageBar" || id === "attbBar" ? "xtall" : tall ? "tall" : ""}"><canvas id="${id}" role="img" aria-label="${esc(title)}. Nilai lengkap tersedia ${["pdpBar", "ageBar", "materialAgeBar"].includes(id) ? "pada tooltip grafik" : "di tabel pada tab ini"}."></canvas></div>${legend ? `<div class="ai-donut-legend" id="${id}Legend"></div><div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div><button type="button" class="show-all-btn" id="${id}ShowAll" hidden>Tampilkan Semua</button>${extra}` : ""}</div>`;
       const top3 = PDP.slice(0, 3).reduce((s, x) => s + x[1], 0);
       const panels = {
         attb:
@@ -1679,7 +1701,10 @@
           box.append(d);
         };
         if (chart.$stacked) {
-          const rowTotal = chart.data.datasets.reduce((s, ds) => s + (ds.data[p.dataIndex] || 0), 0);
+          const rowTotal = chart.data.datasets.reduce(
+            (s, ds, i) => s + (chart.isDatasetVisible(i) ? ds.data[p.dataIndex] || 0 : 0),
+            0,
+          );
           chart.data.datasets.forEach((ds, i) => {
             const v = ds.data[p.dataIndex] || 0;
             if (!chart.isDatasetVisible(i) || !v) return;
@@ -1735,6 +1760,12 @@
         id: "stackedLabels",
         afterDatasetsDraw(chart) {
           if (!chart.$stacked) return;
+          const visTotal = (row) =>
+            chart.data.datasets.reduce(
+              (s, ds, i) => s + (chart.isDatasetVisible(i) ? ds.data[row] || 0 : 0),
+              0,
+            );
+          const grand = chart.data.labels.reduce((s, _, row) => s + visTotal(row), 0);
           const ctx = chart.ctx;
           ctx.save();
           ctx.font = "700 11px Arial";
@@ -1754,7 +1785,7 @@
                 y = b.y;
               }
             });
-            if (y !== undefined) ctx.fillText("Rp" + f(total, 2) + " M", end + 7, y);
+            if (y !== undefined) ctx.fillText("Rp" + f(total, 2) + " M (" + pct((total / grand) * 100) + ")", end + 7, y);
           });
           ctx.restore();
         },
@@ -1808,7 +1839,7 @@
           ds.maxBarThickness = 18;
           ds.categoryPercentage = 0.8;
           ds.barPercentage = 0.7;
-          if (stacked) ds.borderRadius = 0;
+          ds.borderRadius = 0;
         });
         $(id).parentElement.style.height = labels.length * 32 + 70 + "px";
         const chart = new Chart($(id), {
@@ -1839,14 +1870,15 @@
                 beginAtZero: true,
                 stacked,
                 grid: { color: "#E7E9EC" },
-                title: { display: true, text: unit },
+                ticks: { font: { weight: "400" } },
+                title: { display: true, text: unit, font: { weight: "400" } },
               },
               y: {
                 stacked,
                 grid: { display: false },
                 ticks: {
                   autoSkip: false,
-                  font: { size: 11 },
+                  font: { size: 11, weight: "400" },
                   callback: function (v) {
                     const s = this.getLabelForValue(v);
                     return this.chart.width < 500 && s.length > 18
@@ -1869,7 +1901,8 @@
         if (sel)
           sel.innerHTML = stacked
             ? '<option value="all">Semua parameter</option>' +
-              datasets.map((d, i) => `<option value="${i}">${esc(d.label)}</option>`).join("")
+              datasets.map((d, i) => `<option value="${i}">${esc(d.label)}</option>`).join("") +
+              '<option value="custom" disabled>Sesuai legend</option>'
             : '<option value="desc">' +
               esc(datasets[0].label) +
               ' (terbesar)</option><option value="asc">' +
@@ -1891,7 +1924,7 @@
           });
         }
         function apply() {
-          const v = sel ? sel.value : "source",
+          const v = sel ? (sel.value === "custom" ? "all" : sel.value) : "source",
             order = baseLabels.map((_, i) => i);
           if (v === "name") order.sort((a, b) => baseLabels[a].localeCompare(baseLabels[b], "id"));
           else if (v !== "source")
@@ -1928,10 +1961,25 @@
               const on = chart.isDatasetVisible(i);
               if (on && datasets.filter((_, j) => chart.isDatasetVisible(j)).length === 1) return;
               chart.setDatasetVisibility(i, !on);
+              if (sel) sel.value = "custom";
               chart.update("none");
               sync();
             }),
           );
+        if (sel) {
+          sel.addEventListener("mousedown", () => {
+            if (sel.dataset.open) return;
+            sel.dataset.open = "1";
+            sel.dataset.selPrev = sel.selectedIndex;
+            sel.selectedIndex = -1;
+          });
+          sel.addEventListener("change", () => delete sel.dataset.open);
+          sel.addEventListener("blur", () => {
+            delete sel.dataset.open;
+            if (sel.selectedIndex === -1 && sel.dataset.selPrev !== undefined)
+              sel.selectedIndex = Number(sel.dataset.selPrev);
+          });
+        }
         apply();
       }
       const mod2 = (a) => {
@@ -2157,19 +2205,33 @@
             clear();
             chart.toggleDataVisibility(i);
             chart.update("none");
+            syncShowAll();
           });
           b.addEventListener("mouseenter", () => highlight(i));
           b.addEventListener("focus", () => highlight(i));
           b.addEventListener("blur", clear);
         });
         legend.addEventListener("mouseleave", clear);
+        const showAll = $(id + "ShowAll");
+        const syncShowAll = () => {
+          showAll.hidden = labels.every((_, i) => chart.getDataVisibility(i));
+        };
+        showAll.addEventListener("click", () => {
+          clear();
+          labels.forEach((_, i) => {
+            if (!chart.getDataVisibility(i)) chart.toggleDataVisibility(i);
+          });
+          chart.update("none");
+          syncShowAll();
+        });
+        syncShowAll();
         chart.update("none");
       }
       const ds = (label, data, color) => ({
           label,
           data,
           backgroundColor: color,
-          borderRadius: 3,
+          borderRadius: 0,
           barPercentage: 0.7,
         }),
         rendered = new Set();
@@ -2226,17 +2288,15 @@
           );
         }
         if (tab === "ito") {
-          const avgOf = (k, list = ITO) => list.reduce((s, x) => s + x[k], 0) / list.length;
-          const EXCL_BBM = ITO.filter((x) => x.n !== "Minyak Biosolar");
           const avgLabels = (k, unit, color) => [
             {
-              value: avgOf(k),
-              text: "Rata-rata " + f(avgOf(k), 2) + " " + unit + " (Incl. BBM)",
+              value: ITO_BBM[k],
+              text: "Rata-rata " + f(ITO_BBM[k], 2) + " " + unit + " (Incl. BBM)",
               color: "#b23a2e",
             },
             {
-              value: avgOf(k, EXCL_BBM),
-              text: "Rata-rata " + f(avgOf(k, EXCL_BBM), 2) + " " + unit + " (Excl. BBM)",
+              value: ITO_TOTAL[k],
+              text: "Rata-rata " + f(ITO_TOTAL[k], 2) + " " + unit + " (Excl. BBM)",
               color,
             },
           ];

@@ -148,6 +148,12 @@
     .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
     #ppn-donut-legend,#pph-donut-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px}
     #ppn-donut-legend button,#pph-donut-legend button{justify-content:center}
+    #ppn-donut-legend,#pph-donut-legend{min-height:24px}
+    /* tombol "Tampilkan Semua" (donut): muncul hanya saat ada legend yang tercoret */
+    .donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+    .donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+    .donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    .donut-showall[hidden]{display:none}
     .leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
     .leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
     .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
@@ -156,8 +162,9 @@
     .leg i{width:11px;height:10px;border-radius:2px;display:inline-block}
     #cumLeg i{width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid var(--teal);background:#fff}
     .chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
-    .chart-toolbar label{font-size:12px;font-weight:700;color:var(--grey);white-space:nowrap}
-    .chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;border:1px solid #CCD3DB;background:#fff;border-radius:4px;color:var(--navy-d)}
+    .chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
+    .chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;border:1px solid #CCD3DB;background:#fff;border-radius:4px;color:var(--navy-d);font-weight:400}
+    .chart-toolbar select option{font-weight:400}
     .box-head .chart-toolbar{margin:0;margin-left:auto}
     .trend-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin:12px 0 6px}
     #trend-legend{display:flex;gap:12px;margin:0;flex:0 0 auto}
@@ -166,13 +173,8 @@
 
     /* POP-UP GRAFIK */
     .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
-    .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
-    .popup-value{display:flex;align-items:center;gap:7px;font-weight:700}
-    .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
-    .stack-popup{max-width:310px}
-    .stack-popup .stack-popup-row{display:flex;align-items:center;gap:7px;margin:4px 0}
-    .stack-popup .stack-popup-row b{margin-left:auto}
-    .stack-popup .stack-popup-total{border-top:1px solid currentColor;margin-top:7px;padding-top:6px;font-weight:700}
+    .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px;font-weight:400}
+    .popup-value{display:block;font-weight:400}
 
     /* RESPONSIVE */
     @media(max-width:1050px){
@@ -259,12 +261,18 @@
         <div class="box">
           <h3>Tren Pembayaran Bulanan</h3>
           <div class="small">Batang bertumpuk · satuan Miliar rupiah</div>
+          <div class="box-head">
+            <div class="chart-toolbar">
+              <label for="trendSort">Urutkan</label>
+              <select id="trendSort"></select>
+            </div>
+          </div>
           <div class="chart" id="trend" role="img" aria-label="Grafik pembayaran PPN dan PPh bulanan; angka lengkap tersedia pada tabel bulanan."></div>
           <div id="trend-legend-row">
             <div id="trend-legend"></div>
             <div id="trend-average" class="small"></div>
           </div>
-          <div class="chart-note">Klik legenda untuk menyembunyikan seri. Garis putus-putus menunjukkan rata-rata seri yang dipilih pada bulan tersedia.</div>
+          <div class="chart-note">Klik legenda untuk menyembunyikan seri. Garis putus-putus menunjukkan rata-rata seri yang tampil pada bulan tersedia.</div>
         </div>
 
         <div class="box">
@@ -322,7 +330,7 @@
       <div class="box">
         <div class="box-head">
           <div class="chart-toolbar">
-            <label for="unitStackSort">Urutkan berdasarkan:</label>
+            <label for="unitStackSort">Urutkan</label>
             <select id="unitStackSort"></select>
           </div>
         </div>
@@ -337,7 +345,7 @@
       <div class="box">
         <div class="box-head">
           <div class="chart-toolbar">
-            <label for="unitCompSort">Urutkan berdasarkan:</label>
+            <label for="unitCompSort">Urutkan</label>
             <select id="unitCompSort"></select>
           </div>
         </div>
@@ -352,7 +360,7 @@
       <div class="box">
         <div class="box-head">
           <div class="chart-toolbar">
-            <label for="unitMonthSort">Urutkan berdasarkan:</label>
+            <label for="unitMonthSort">Urutkan</label>
             <select id="unitMonthSort"></select>
           </div>
         </div>
@@ -367,7 +375,7 @@
       <div class="box">
         <div class="box-head">
           <div class="chart-toolbar">
-            <label for="monthStackSort">Urutkan berdasarkan:</label>
+            <label for="monthStackSort">Urutkan</label>
             <select id="monthStackSort"></select>
           </div>
         </div>
@@ -481,10 +489,16 @@ function card(label,value,note,color=''){
   return `<div class="card ${color}"><div class="label">${label}</div><div class="value">${value}</div><div class="small">${note}</div></div>`;
 }
 function tooltip(ps){
-  const a=Array.isArray(ps)?ps:[ps];
-  return `<div class="tip"><strong>${a[0].axisValueLabel||a[0].name}</strong>${a.filter(x=>x.value!==null).map(x=>`<span class="tip-key" style="background:${x.color}"></span>${x.seriesName}: <b>${bn(Array.isArray(x.value)?x.value[1]:x.value)}</b>`).join('<br>')}</div>`;
+  const a=(Array.isArray(ps)?ps:[ps]).filter(x=>x.seriesName!==TREND_GHOST&&x.value!==null&&x.value!==undefined);
+  if(!a.length) return '';
+  const val=x=>Array.isArray(x.value)?x.value[1]:x.value,
+        tot=a.reduce((s,x)=>s+val(x),0),
+        full=a.length===2,
+        key=c=>`<span class="tip-key" style="background:${c};border:1px solid #fff"></span>`;
+  return `<div style="color:#fff;font:12px/1.5 Arial,sans-serif"><b>${a[0].axisValueLabel||a[0].name}</b><br>${a.map(x=>`${key(x.color)}${x.seriesName}: ${bn(val(x))} (${pct(tot?val(x)/tot*100:0)})`).join('<br>')}<br><b>${full?'Total pajak: '+bn(tot)+' (100,00%)':'Total ditampilkan: '+bn(tot)}</b></div>`;
 }
-const tip={trigger:'axis',backgroundColor:'#fff',borderColor:'#D7DBE1',textStyle:{fontFamily:'Arial',color:'#20304A'},confine:true,formatter:tooltip};
+const TREND_GHOST='_total',TREND_HIDDEN=new Set();
+const tip={trigger:'axis',backgroundColor:'rgba(0,0,0,0.8)',borderWidth:0,padding:10,extraCssText:'border-radius:6px',textStyle:{fontFamily:'Arial',color:'#fff'},confine:true,formatter:tooltip};
 function draw(id,options){
   if(!window.echarts){
     $(id).innerHTML='<div class="fallback">Grafik tidak dapat dimuat. Angka tetap tersedia pada tabel.</div>';
@@ -495,7 +509,7 @@ function draw(id,options){
   c.setOption({textStyle:{fontFamily:'Arial, Helvetica, sans-serif'},animation:!matchMedia('(prefers-reduced-motion: reduce)').matches,...options},true);
 }
 function axis(){
-  return {type:'value',axisLabel:{color:'#6B7280',formatter:v=>'Rp'+fmt(v/1e9,0)},splitLine:{lineStyle:{color:'#E7E9EC',type:'dashed'}}};
+  return {type:'value',axisLabel:{color:'#6B7280',fontWeight:'normal',formatter:v=>'Rp'+fmt(v/1e9,0)},splitLine:{lineStyle:{color:'#E7E9EC',type:'dashed'}}};
 }
 
 /* ---------- AKUMULASI PEMBAYARAN (Chart.js, format mengikuti grafik Tren Bulanan AKI vs Realisasi di anggaran-investasi.html) ---------- */
@@ -585,21 +599,7 @@ function renderMonthly(){
     card('Pembayaran PPN',valid.length?bn(ppn):'—',`Porsi ${total?pct(ppn/total*100):'—'} dari total periode`,'teal')+
     card('Pembayaran PPh',valid.length?bn(pph):'—',`Porsi ${total?pct(pph/total*100):'—'} dari total periode`,'gold')+
     card('Bulan tertinggi',peak?peak.name:'—',peak?bn(peak.total):'Tidak ada angka tersedia','green');
-  const keys=opts.metric==='all'?['ppn','pph']:[opts.metric],
-        avg=valid.length?valid.reduce((s,x)=>s+keys.reduce((t,k)=>t+x[k],0),0)/valid.length:0;
-  draw('trend',{
-    tooltip:tip,
-    legend:{top:8,textStyle:{color:'#41526B'}},
-    grid:{left:52,right:20,top:55,bottom:45},
-    xAxis:{type:'category',data:selected.map(x=>x.name),axisTick:{show:false},axisLabel:{color:'#6B7280',interval:0}},
-    yAxis:axis(),
-    series:keys.map((k,i)=>({
-      name:k==='ppn'?'PPN':'PPh',type:'bar',stack:'pajak',barMaxWidth:38,
-      itemStyle:{color:k==='ppn'?C.navy:C.gold},
-      data:selected.map(x=>x[k]),
-      ...(i===0&&valid.length?{markLine:{silent:true,symbol:'none',lineStyle:{color:C.teal,type:'dashed'},label:{show:false},data:[{yAxis:avg}]}}:{})
-    }))
-  });
+  renderTrend(selected,valid);
   renderCumulative(selected);
   $('monthly-body').innerHTML=selected.map(x=>{
     const prev=months[x.i-1],
@@ -623,6 +623,83 @@ function renderMonthly(){
     <td>${valid.length} bulan</td>
   </tr>`;
 }
+
+/* ---------- TREN BULANAN: urutan, drop menu, legend ---------- */
+const TREND={sel:'all',selected:null,valid:null};
+const TREND_KEYS=[['ppn','PPN',()=>C.navy],['pph','PPh',()=>C.gold]];
+function renderTrend(selected,valid){
+  if(selected){TREND.selected=selected;TREND.valid=valid;} else {selected=TREND.selected;valid=TREND.valid;}
+  const vis=TREND_KEYS.filter(k=>!TREND_HIDDEN.has(k[1])),
+        vt=x=>x.total===null?0:vis.reduce((s,k)=>s+(x[k[0]]||0),0);
+  /* urutan tetap mengikuti bulan, apa pun parameter yang dipilih */
+  const list=[...selected];
+  const grand=list.reduce((s,x)=>s+vt(x),0),
+        avg=valid.length?valid.reduce((s,x)=>s+vt(x),0)/valid.length:0;
+  draw('trend',{
+    tooltip:tip,
+    legend:{show:false},
+    grid:{left:52,right:20,top:62,bottom:45},
+    xAxis:{type:'category',data:list.map(x=>x.name),axisTick:{show:false},axisLabel:{color:'#6B7280',fontWeight:'normal',interval:0}},
+    yAxis:axis(),
+    series:vis.map((k,i)=>({
+      name:k[1],type:'bar',stack:'pajak',barMaxWidth:38,
+      itemStyle:{color:k[2](),borderRadius:0},
+      data:list.map(x=>x[k[0]]),
+      ...(i===0&&valid.length?{markLine:{silent:true,symbol:'none',lineStyle:{color:C.teal,type:'dashed'},label:{show:false},data:[{yAxis:avg}]}}:{})
+    })).concat([{
+      /* seri bayangan: label luar di ujung atas tumpukan = total batang yang tampil dan % terhadap total seluruh batang */
+      name:TREND_GHOST,type:'bar',stack:'pajak',silent:true,data:list.map(()=>0),
+      itemStyle:{color:'transparent',borderRadius:0},tooltip:{show:false},
+      label:{show:true,position:'top',color:C.navy,fontSize:10,fontWeight:'normal',lineHeight:13,
+        formatter:p=>{
+          const x=list[p.dataIndex];
+          if(!x||x.total===null) return '';
+          const t=vt(x);
+          if(!t) return '';
+          const ch=charts.get('trend'),room=ch&&ch.getWidth?ch.getWidth()/list.length:99,
+                txt=room>=82?bn(t):fmt(t/1e9,2);
+          return txt+'\n('+pct(grand?t/grand*100:0)+')';
+        }}
+    }])
+  });
+  /* legend */
+  const leg=$('trend-legend');
+  leg.className='ai-donut-legend';
+  leg.innerHTML=TREND_KEYS.map(k=>`<button type="button" class="${TREND_HIDDEN.has(k[1])?'off':''}" data-n="${k[1]}" aria-pressed="${!TREND_HIDDEN.has(k[1])}"><i style="background:${k[2]()}"></i><span>${k[1]}</span></button>`).join('');
+  leg.onclick=e=>{
+    const b=e.target.closest('button[data-n]');
+    if(!b) return;
+    const n=b.dataset.n;
+    if(TREND_HIDDEN.has(n)) TREND_HIDDEN.delete(n);
+    else if(TREND_HIDDEN.size<TREND_KEYS.length-1) TREND_HIDDEN.add(n);
+    else return;
+    syncTrendSel();
+    renderTrend();
+  };
+  let hint=$('trend-legend-row').nextElementSibling;
+  if(!hint||!hint.classList.contains('leg-hint')){hint=document.createElement('div');hint.className='leg-hint';$('trend-legend-row').after(hint);}
+  hint.style.textAlign='center';
+  hint.textContent='(Klik legend untuk menampilkan atau menyembunyikan grafik)';
+  $('trend-average').innerHTML=`<span class="average-dash" aria-hidden="true"></span>Rata-rata: <b>${valid.length?bn(avg):'Belum tersedia'}</b>`;
+}
+function syncTrendSel(){
+  const sel=$('trendSort'),on=TREND_KEYS.filter(k=>!TREND_HIDDEN.has(k[1]));
+  if(on.length===TREND_KEYS.length&&TREND.sel==='all') sel.value='all';
+  else if(on.length===1&&TREND.sel===on[0][0]) sel.value=on[0][0];
+  else sel.value='custom';
+}
+(function(){
+  const sel=$('trendSort');
+  sel.innerHTML='<option value="all" selected>Semua parameter</option>'+TREND_KEYS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')+'<option value="custom" disabled>Sesuai legend</option>';
+  sel.addEventListener('change',()=>{
+    const v=sel.value;
+    if(v==='custom') return;
+    TREND.sel=v;
+    TREND_HIDDEN.clear();
+    if(v!=='all') TREND_KEYS.forEach(k=>{if(k[0]!==v) TREND_HIDDEN.add(k[1]);});
+    renderTrend();
+  });
+})();
 
 /* ---------- KOMPOSISI ---------- */
 const UNIT_COMP_COLORS=['#0F6E8C','#1B3A63','#D9A21B','#2877A8','#7A4FA3','#8D9AAC','#2E9E6B','#D9534F','#E08A3C','#4FB3BF','#9C6B30','#5B6ABF','#B5527A','#6E8B3D','#3E4C63'];
@@ -673,7 +750,7 @@ function renderUnits(){
   stackedChart({canvasId:'unitCompChart',legId:'unitCompLeg',selId:'unitCompSort',sortAll:'total',
     names:units.map(u=>UNIT_SHORT[u.ba]),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total semua unit',
     items:STK_NAMES.map((n,i)=>({label:n,total:sum(units,STK_KEYS[i]),vals:units.map(u=>u[STK_KEYS[i]])}))});
-  stackedChart({canvasId:'unitMonthChart',legId:'unitMonthLeg',selId:'unitMonthSort',sortAll:'none',
+  stackedChart({canvasId:'unitMonthChart',legId:'unitMonthLeg',selId:'unitMonthSort',sortAll:'none',fixedOrder:true,
     names:UNIT_ORDER.map(ba=>UNIT_SHORT[ba]),colors:UNIT_COMP_COLORS,allLabel:'Semua unit',totalLabel:'Total pajak bulan ini',
     items:unitMonthItems()});
   stackedChart({canvasId:'unitStackChart',legId:'unitStackLeg',selId:'unitStackSort',sortAll:'total',
@@ -682,7 +759,7 @@ function renderUnits(){
 function renderComposition(){
   const op=sum(units,'op'),inv=sum(units,'inv'),parts=[['Operasi',op,C.teal],['Investasi',inv,C.navy]];
   $('ppn-legend').innerHTML=parts.map(([n,v,c])=>`<span><i class="dot" style="background:${c}"></i>${n}: <b>${bn(v)}</b> (${pct(v/T.ppn*100)})</span>`).join('<br>');
-  stackedChart({canvasId:'monthStackChart',legId:'monthStackLeg',selId:'monthStackSort',sortAll:'none',
+  stackedChart({canvasId:'monthStackChart',legId:'monthStackLeg',selId:'monthStackSort',sortAll:'none',fixedOrder:true,
     items:available.map(x=>({label:x.name,total:x.total,vals:[x.op,x.inv,x.p22,x.p23,x.p15,x.p42]}))});
 }
 
@@ -875,13 +952,6 @@ renderMonthly=function(){
     score.append(value);
     score.insertAdjacentHTML('beforeend',speedometer(el.querySelector('.label').textContent,...gauges[i]));
   });
-  const series=opts.metric==='all'?['PPN','PPh']:[opts.metric==='ppn'?'PPN':'PPh'];
-  const chart=charts.get('trend');
-  if(chart) chart.setOption({legend:{show:false}});
-  makeLegend('trend','trend-legend',series.map(name=>({name,color:name==='PPN'?C.navy:C.gold})),{kind:'series'});
-  const selectedKeys=opts.metric==='all'?['ppn','pph']:[opts.metric];
-  const selectedAverage=valid.length?valid.reduce((s,x)=>s+selectedKeys.reduce((v,k)=>v+x[k],0),0)/valid.length:null;
-  $('trend-average').innerHTML=`<span class="average-dash" aria-hidden="true"></span>Rata-rata: <b>${selectedAverage===null?'Belum tersedia':bn(selectedAverage)}</b>`;
 };
 
 /* ---------- LEGENDA ECHARTS ---------- */
@@ -897,6 +967,7 @@ function makeLegend(chartId,legendId,parts,settings={}){
   hint.style.textAlign='center';
   hint.textContent='(Klik legend untuk menampilkan atau menyembunyikan grafik)';
   const chart=charts.get(chartId),hidden=new Set();
+  if(chartId==='trend') TREND_HIDDEN.clear();
   function sync(){
     el.querySelectorAll('button').forEach((b,i)=>{
       const visible=!hidden.has(i);
@@ -907,6 +978,7 @@ function makeLegend(chartId,legendId,parts,settings={}){
   function click(i){
     if(!chart) return;
     if(hidden.has(i)) hidden.delete(i); else hidden.add(i);
+    if(chartId==='trend'){TREND_HIDDEN.clear();hidden.forEach(j=>TREND_HIDDEN.add(parts[j].name));}
     if(settings.kind==='bar-items'){
       const show=parts.filter((p,j)=>!hidden.has(j));
       chart.setOption({yAxis:{data:show.map(p=>p.name)},series:[{data:show.map(p=>({name:p.name,value:p.value,itemStyle:{color:p.color}}))}]});
@@ -1138,14 +1210,8 @@ function ppnExternalTooltip({chart,tooltip}){
   title.textContent=point.label;
   const row=document.createElement('div');
   row.className='popup-value';
-  const swatch=document.createElement('i');
-  swatch.className='popup-swatch';
-  swatch.style.background=skin.swatch;
-  swatch.style.boxShadow='inset 0 0 0 1px '+skin.edge;
-  const value=document.createElement('span');
   const cf=chart.options.plugins.ppnCenter||{total:T.ppn,suffix:'dari total PPN YTD'};
-  value.textContent=bn(point.raw)+' ('+pct(point.raw/cf.total*100)+' '+cf.suffix+')';
-  row.append(swatch,value);
+  row.textContent=bn(point.raw)+' ('+pct(point.raw/cf.total*100)+' '+cf.suffix+')';
   box.replaceChildren(title,row);
   box.style.backgroundColor=skin.hue;
   box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
@@ -1195,7 +1261,22 @@ function renderPphDonut(parts){
 function buildPpnLegend(ch,legendId,parts){
   const box=document.getElementById(legendId);
   box.innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${p.color}"></i><span>${p.label||p.name}</span></button>`).join('');
-  box.onclick=e=>{
+  /* tombol "Tampilkan Semua": di bawah teks "(Klik legend ...)", hanya muncul saat ada legend yang tercoret */
+  const hint=box.nextElementSibling;
+  let showAll=hint?hint.nextElementSibling:null;
+  if(!showAll||!showAll.classList.contains('donut-showall')){
+    showAll=document.createElement('button');
+    showAll.type='button';showAll.className='donut-showall';showAll.textContent='Tampilkan Semua';showAll.hidden=true;
+    (hint&&hint.classList.contains('leg-hint')?hint:box).after(showAll);
+  }
+  showAll.onclick=()=>{
+    ppnSetHover(-1,null,ch);
+    parts.forEach((p,i)=>{if(!ch.getDataVisibility(i)) ch.toggleDataVisibility(i);});
+    ch.update('none');
+    ppnSyncLegend(ch);
+  };
+  ch._ldg={box,showAll,buttons:[...box.querySelectorAll('button')]};
+  const onClick=e=>{
     const b=e.target.closest('button[data-i]');
     if(!b) return;
     ppnSetHover(-1,null,ch);
@@ -1203,10 +1284,13 @@ function buildPpnLegend(ch,legendId,parts){
     ch.update('none');
     ppnSyncLegend(ch);
   };
-  box.onmouseover=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
-  box.onmouseleave=()=>ppnSetHover(-1,null,ch);
-  box.onfocusin=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
-  box.onfocusout=e=>{if(!box.contains(e.relatedTarget)) ppnSetHover(-1,null,ch);};
+  [box].forEach(c=>{
+    c.onclick=onClick;
+    c.onmouseover=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
+    c.onmouseleave=()=>ppnSetHover(-1,null,ch);
+    c.onfocusin=e=>{const b=e.target.closest('button[data-i]');if(b) ppnHighlightSlice(+b.dataset.i,ch);};
+    c.onfocusout=e=>{if(!c.contains(e.relatedTarget)) ppnSetHover(-1,null,ch);};
+  });
   ppnSyncLegend(ch);
 }
 function ppnHighlightSlice(i,ch){
@@ -1216,75 +1300,20 @@ function ppnHighlightSlice(i,ch){
   ppnSetHover(i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)},ch);
 }
 function ppnSyncLegend(ch){
-  if(!ch) return;
-  document.querySelectorAll('#'+ch.options.plugins.ppnCenter.legendId+' button').forEach(b=>{
-    const v=ch.getDataVisibility(+b.dataset.i);
+  const d=ch&&ch._ldg;
+  if(!d) return;
+  d.buttons.forEach((b,i)=>{
+    const v=ch.getDataVisibility(i);
     b.classList.toggle('off',!v);
     b.setAttribute('aria-pressed',String(v));
   });
+  d.showAll.hidden=!d.buttons.some((b,i)=>!ch.getDataVisibility(i));
 }
 
 /* ---------- BAR BERTUMPUK MENDATAR (format mengikuti grafik Total Biaya pada bpp.html) ---------- */
 const STK_KEYS=['op','inv','p22','p23','p15','p42'];
 const STK_NAMES=['PPN Operasi','PPN Investasi','PPh 22','PPh 23','PPh 15','PPh 4(2)'];
 const STK_COLORS=[C.teal,C.navy,C.gold,'#2877A8',C.purple,'#8D9AAC'];
-function stackedPopup(chart,tooltip,st){
-  let box=$('stackPopup');
-  if(!box){
-    box=document.createElement('div');
-    box.id='stackPopup';
-    box.className='ai-donut-popup stack-popup';
-    box.setAttribute('role','tooltip');
-    document.body.append(box);
-  }
-  if(!tooltip.opacity||!tooltip.dataPoints?.length||chart.canvas.offsetParent===null){
-    box.style.display='none';
-    box.setAttribute('aria-hidden','true');
-    return;
-  }
-  const point=tooltip.dataPoints[0],item=st.list[point.dataIndex];
-  const skin=popupSkin(st.colors[point.datasetIndex]);
-  box.style.backgroundColor=skin.hue;
-  box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
-  box.style.color=skin.text;
-  box.style.borderColor=skin.edge;
-  box.replaceChildren();
-  const title=document.createElement('strong');
-  title.textContent=item.label;
-  box.append(title);
-  const indices=st.vis.map((v,i)=>v?i:-1).filter(i=>i>=0);
-  indices.forEach(i=>{
-    const row=document.createElement('div');
-    row.className='stack-popup-row';
-    const swatch=document.createElement('i');
-    swatch.className='popup-swatch';
-    swatch.style.background=st.colors[i];
-    const name=document.createElement('span');
-    name.textContent=st.names[i];
-    const value=document.createElement('b');
-    value.textContent=bn(item.vals[i]);
-    row.append(swatch,name,value);
-    box.append(row);
-  });
-  const total=document.createElement('div');
-  total.className='stack-popup-total';
-  total.textContent=(st.totalLabel||'Total pajak')+': '+bn(item.total);
-  box.append(total);
-  if(indices.length!==st.names.length){
-    const visible=document.createElement('div');
-    visible.textContent='Total ditampilkan: '+bn(indices.reduce((s,i)=>s+item.vals[i],0));
-    box.append(visible);
-  }
-  box.style.display='block';
-  box.setAttribute('aria-hidden','false');
-  const r=chart.canvas.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight;
-  box.style.maxWidth=Math.min(310,vw-16)+'px';
-  const w=box.offsetWidth,h=box.offsetHeight;
-  const anchorX=r.left+tooltip.caretX,anchorY=r.top+tooltip.caretY;
-  box.style.left=Math.max(8,Math.min(vw-w-8,anchorX+12))+'px';
-  box.style.top=Math.max(8,Math.min(vh-h-8,anchorY-h/2))+'px';
-}
-window.addEventListener('scroll',()=>{const b=$('stackPopup');if(b) b.style.display='none';},true);
 function stackLabelTexts(st){
   const idx=st.vis.map((v,i)=>v?i:-1).filter(i=>i>=0);
   const vt=it=>idx.reduce((s,i)=>s+it.vals[i],0);
@@ -1322,19 +1351,32 @@ function stackedChart(cfg){
     type:'bar',
     data:{
       labels:[],
-      datasets:names.map((n,i)=>({label:n,data:[],backgroundColor:colors[i],borderRadius:0,maxBarThickness:26}))
+      datasets:names.map((n,i)=>({label:n,data:[],backgroundColor:colors[i],borderRadius:0,borderSkipped:false,maxBarThickness:26}))
     },
     options:{
       indexAxis:'y',responsive:true,maintainAspectRatio:false,
       layout:{padding:{right:155}},
-      interaction:{mode:'nearest',intersect:true},
+      interaction:{mode:'index',axis:'y',intersect:false},
       plugins:{
         legend:{display:false},
-        tooltip:{enabled:false,external:({chart,tooltip})=>stackedPopup(chart,tooltip,st)}
+        tooltip:{callbacks:{
+          title:items=>st.list[items[0].dataIndex].label,
+          label:c=>{
+            const item=st.list[c.dataIndex],
+                  total=st.vis.reduce((s,v,i)=>v?s+item.vals[i]:s,0);
+            return c.dataset.label+': '+bn(item.vals[c.datasetIndex])+' ('+pct(total?item.vals[c.datasetIndex]/total*100:0)+')';
+          },
+          footer:items=>{
+            const item=st.list[items[0].dataIndex],
+                  all=st.vis.every(Boolean),
+                  shown=st.vis.reduce((s,v,i)=>v?s+item.vals[i]:s,0);
+            return all?(st.totalLabel||'Total pajak')+': '+bn(item.total)+' (100,00%)':'Total ditampilkan: '+bn(shown);
+          }
+        }}
       },
       scales:{
-        x:{stacked:true,grid:{color:C.grid||'#E7E9EC'},title:{display:true,text:'Rp Miliar'}},
-        y:{stacked:true,grid:{display:false}}
+        x:{stacked:true,grid:{color:C.grid||'#E7E9EC'},ticks:{font:{weight:'normal'}},title:{display:true,text:'Rp Miliar',font:{weight:'normal'}}},
+        y:{stacked:true,grid:{display:false},ticks:{font:{weight:'normal'}}}
       }
     },
     plugins:[stackedTotalLabels]
@@ -1343,11 +1385,21 @@ function stackedChart(cfg){
   const leg=document.getElementById(cfg.legId);
   leg.innerHTML=names.map((n,i)=>`<span data-i="${i}"><i style="background:${colors[i]}"></i>${n}</span>`).join('');
   const sel=document.getElementById(cfg.selId);
-  sel.innerHTML=`<option value="all" selected>${cfg.allLabel||'Semua parameter'}</option>`+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+  sel.innerHTML=`<option value="all" selected>${cfg.allLabel||'Semua parameter'}</option>`+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')+'<option value="custom" disabled>Sesuai legend</option>';
+  /* isian drop menu menyesuaikan kondisi legend; "Semua parameter" dari daftar yang terbuka selalu memicu perubahan dan menampilkan semua batang */
+  function syncSel(){
+    const on=st.vis.filter(Boolean).length,only=st.vis.indexOf(true);
+    if(on===names.length&&st.sel==='all') sel.value='all';
+    else if(on===1&&st.sel===only) sel.value=String(only);
+    else sel.value='custom';
+  }
   function apply(){
-    const list=[...cfg.items];
-    if(st.sel!=='all') list.sort((a,b)=>b.vals[st.sel]-a.vals[st.sel]);
-    else if(cfg.sortAll==='total') list.sort((a,b)=>b.total-a.total);
+    const list=[...cfg.items],
+          vt=it=>st.vis.reduce((s,v,i)=>v?s+it.vals[i]:s,0);
+    /* urutan: nilai parameter terpilih (bila tampil); selain itu total parameter yang tampil */
+    if(cfg.fixedOrder){/* urutan tetap mengikuti bulan */}
+    else if(st.sel!=='all'&&st.vis[st.sel]) list.sort((a,b)=>b.vals[st.sel]-a.vals[st.sel]);
+    else if(cfg.sortAll==='total') list.sort((a,b)=>vt(b)-vt(a));
     st.list=list;
     chart.data.labels=list.map(x=>x.label);
     chart.data.datasets.forEach((ds,i)=>{
@@ -1357,8 +1409,6 @@ function stackedChart(cfg){
     const mc=chart.ctx;mc.save();mc.font='700 11px Arial';
     const wmax=Math.max(0,...stackLabelTexts(st).map(t=>mc.measureText(t).width));mc.restore();
     chart.options.layout.padding.right=Math.ceil(wmax)+18;
-    const popup=$('stackPopup');
-    if(popup) popup.style.display='none';
     chart.update();
     leg.querySelectorAll('span').forEach((s,i)=>s.classList.toggle('off',!st.vis[i]));
   }
@@ -1369,9 +1419,11 @@ function stackedChart(cfg){
     if(st.vis[i]&&st.vis.filter(Boolean).length===1) return;
     st.vis[i]=!st.vis[i];
     apply();
+    syncSel();
   };
   sel.addEventListener('change',()=>{
     const v=sel.value;
+    if(v==='custom') return;
     st.sel=v==='all'?'all':+v;
     st.vis=names.map((_,i)=>v==='all'||i===+v);
     apply();
@@ -1380,7 +1432,7 @@ function stackedChart(cfg){
   return chart;
 }
 
-document.querySelectorAll('.chart-toolbar label').forEach(label=>{label.textContent='Urutkan berdasarkan:';});
+document.querySelectorAll('.chart-toolbar label').forEach(label=>{label.textContent='Urutkan';});
 
 /* ---------- TABEL BULANAN: URUT KOLOM ---------- */
 function makeTableSortable(tableId){

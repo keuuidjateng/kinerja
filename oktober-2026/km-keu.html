@@ -93,9 +93,11 @@ button,select,input{font-family:inherit}
 /* CONTROL, DROPDOWN, LEGEND */
 .ctrl-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
 .chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
-.chart-toolbar label{font-size:12px;font-weight:700;color:var(--grey);white-space:nowrap}
+.chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
 .chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;border:1px solid #CCD3DB;background:#fff;border-radius:4px;color:var(--navy-d);outline:none}
 .chart-toolbar select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
+.box-head .chart-toolbar{margin:0}
+.ctrl-row .chart-toolbar{margin:0}
 .leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
 .leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;transition:opacity .2s}
@@ -119,10 +121,26 @@ button,select,input{font-family:inherit}
 .ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
 .ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
 .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.donut-stage{display:flex;align-items:center;gap:10px}
+.donut-stage .chart.donut{flex:1 1 auto;min-width:0}
+.donut-side{display:flex;flex-direction:column;justify-content:center;gap:7px;flex:0 0 auto;max-width:42%}
+.donut-side:empty{display:none}
+.donut-side-l{align-items:flex-start}
+.donut-side-r{align-items:flex-end}
+.donut-side button{display:flex;align-items:center;gap:7px;border:0;background:none;padding:3px;font:400 10px Arial,sans-serif;color:var(--text2);cursor:pointer;max-width:100%;text-align:left}
+.donut-side button span{min-width:0;overflow-wrap:anywhere}
+.donut-side i{width:10px;height:10px;flex:0 0 10px;border-radius:2px}
+.donut-side button.off{opacity:.4;text-decoration:line-through}
+.donut-side button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* TOMBOL "TAMPILKAN SEMUA" (donut): muncul hanya saat ada legend yang tercoret */
+.donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+/* hover: transparan 70% (opasitas 30%), teks gelap agar kontras */
+.donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+.donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.donut-showall[hidden]{display:none}
 .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
 .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
-.ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:700}
-.ai-donut-popup .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
+.ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:400}
 
 /* CALLOUT */
 .callout{padding:15px 18px;background:#F4F0DF;border-left:4px solid var(--gold);border-radius:2px;margin:18px 0;color:#4A3E14;font-size:13px;line-height:1.6}
@@ -505,16 +523,16 @@ button,select,input{font-family:inherit}
       <div class="chart-sub">Indikator a (Range) belum memiliki capaian tahunan karena kolom realisasi tahun 2026 belum terisi.</div>
       <div class="ctrl-row">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="mode-toggle">
-            <button class="toggle-btn active" data-mode="raw">Nilai Riil</button>
-            <button class="toggle-btn" data-mode="capped">Setelah Cap 110%</button>
-          </div>
-          <div class="chart-toolbar"><label for="cmpSort">Urutkan berdasarkan:</label>
+          <div class="chart-toolbar"><label for="cmpSort">Urutkan</label>
             <select id="cmpSort">
               <option value="all" selected>Semua parameter</option>
               <option value="sep">% thd Target s.d Oktober</option>
               <option value="annual">% thd Target Tahunan</option>
             </select></div>
+          <div class="mode-toggle">
+            <button class="toggle-btn active" data-mode="raw">Nilai Riil</button>
+            <button class="toggle-btn" data-mode="capped">Setelah Cap 110%</button>
+          </div>
         </div>
         <div class="leg-wrap">
           <div class="leg" id="cmpLeg"></div>
@@ -530,7 +548,7 @@ button,select,input{font-family:inherit}
         <h3>% Capaian s.d Oktober</h3>
         <div class="chart-sub">Persentase capaian per indikator dihitung tergantung polaritas KPI. Untuk KPI 10_1 Pengendalian AKI (polaritas range) dan KPI 10_2 Usulan Penghapusan ATTB (polaritas positif), % capaian dihitung <b>realisasi &divide target</b>. Untuk KPI 10_3 Pengendalian NAC (polaritas negatif), % capaian dihitung <b>target &divide realisasi</b>.</div>
         <div class="ctrl-row">
-          <div class="chart-toolbar"><label for="trendSort">Urutkan berdasarkan:</label>
+          <div class="chart-toolbar"><label for="trendSort">Urutkan</label>
             <select id="trendSort">
               <option value="all" selected>Semua parameter</option>
               <option value="sep">% Capaian s.d Oktober</option>
@@ -545,9 +563,14 @@ button,select,input{font-family:inherit}
       <div class="box">
         <h3>Komposisi Capaian Skor per Indikator</h3>
         <div class="chart-sub">Porsi setiap indikator dalam total capaian setelah cap 110%</div>
-        <div class="chart donut"><canvas id="donutChart"></canvas></div>
+        <div class="donut-stage">
+          <div id="donutSideL" class="donut-side donut-side-l" aria-label="Legend tercoret sisi kiri"></div>
+          <div class="chart donut"><canvas id="donutChart"></canvas></div>
+          <div id="donutSideR" class="donut-side donut-side-r" aria-label="Legend tercoret sisi kanan"></div>
+        </div>
         <div id="donutLegend" class="ai-donut-legend" aria-label="Legend komposisi capaian skor per indikator"></div>
         <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+        <button type="button" id="donutShowAll" class="donut-showall" hidden>Tampilkan Semua</button>
       </div>
     </div>
 
@@ -592,7 +615,7 @@ button,select,input{font-family:inherit}
           capaian &gt;100% menunjukkan realisasi biaya masih di bawah pagu tahunan.
         </div>
         <div class="ctrl-row">
-          <div class="chart-toolbar"><label for="annualSort">Urutkan berdasarkan:</label>
+          <div class="chart-toolbar"><label for="annualSort">Urutkan</label>
             <select id="annualSort">
               <option value="all" selected>Semua parameter</option>
               <option value="ann">% thd Target Tahunan</option>
@@ -610,7 +633,7 @@ button,select,input{font-family:inherit}
           Capaian ketiga KPI terhadap target penuh 2026; garis putus menunjukkan 10 dari 12 bulan (83%). Capaian tahunan AKI belum tersedia dan ditampilkan sebagai kategori tanpa batang.
         </div>
         <div class="ctrl-row">
-          <div class="chart-toolbar"><label for="paceSort">Urutkan berdasarkan:</label>
+          <div class="chart-toolbar"><label for="paceSort">Urutkan</label>
             <select id="paceSort">
               <option value="all" selected>Semua parameter</option>
               <option value="ser">% thd Target Tahunan</option>
@@ -887,11 +910,11 @@ button,select,input{font-family:inherit}
 
   var yPctScale = {
     grid:{ color:C.grid },
-    ticks:{ color:C.ink2, font:{family:chartFont, size:11}, callback:function(v){ return v + '%'; } }
+    ticks:{ color:C.ink2, font:{family:chartFont, size:11, weight:'400'}, callback:function(v){ return v + '%'; } }
   };
   var xLabelScale = {
     grid:{ display:false },
-    ticks:{ color:C.pln, font:{family:chartFont, size:12, weight:'600'} }
+    ticks:{ color:C.pln, font:{family:chartFont, size:12, weight:'400'} }
   };
   function barOpts(){
     return {
@@ -913,8 +936,9 @@ button,select,input{font-family:inherit}
     LEGDEF[key] = {el:el, series:series};
     if(!LEGVIS[el]) LEGVIS[el] = series.map(function(){ return true; });
   }
+  var LEGCUSTOM = {};                       // legend diklik manual -> dropdown menampilkan "Sesuai legend"
   function legParam(key, map, val){
-    var d = LEGDEF[key]; if(!d) return;
+    var d = LEGDEF[key]; if(!d || LEGCUSTOM[key]) return;
     var only = map[val];
     LEGVIS[d.el] = d.series.map(function(x,i){
       return only === -1 || only.indexOf(i) > -1;
@@ -938,6 +962,7 @@ button,select,input{font-family:inherit}
     el.onclick = function(e){
       var t = e.target.closest('span[data-i]'); if(!t) return;
       if(!togArr(v, +t.dataset.i)) return;
+      markLegCustom(key);
       legSet(key);
     };
     v.forEach(function(on,i){ c.setDatasetVisibility(i,on); });
@@ -971,6 +996,21 @@ button,select,input{font-family:inherit}
     {label:'Batas atas 105%', color:C.amber},
     {label:'Batas bawah 95%', color:C.turmericLight}
   ]);
+
+  /* ---------- DROPDOWN: "Sesuai legend" saat legend diatur manual ---------- */
+  var LEG_SORT = {cmp:'cmpSort', trend:'trendSort', pace:'paceSort', annual:'annualSort'};
+  function markLegCustom(key){
+    var id = LEG_SORT[key]; if(!id) return;
+    LEGCUSTOM[key] = true;
+    var sel = document.getElementById(id);
+    if(sel && sel.value !== 'custom'){ sel.value = 'custom'; }
+  }
+  Object.keys(LEG_SORT).forEach(function(k){
+    var sel = document.getElementById(LEG_SORT[k]);
+    if(!sel || sel.querySelector('option[value="custom"]')) return;
+    var o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+    sel.appendChild(o);
+  });
 
   /* ---------- GENERIC BAR DRAWER (urutan + visibilitas seri) ---------- */
   function drawBar(key, canvasId, cfg){
@@ -1018,8 +1058,8 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: s==='sep' ? sep : (s==='annual' ? ann : null),
       datasets:[
-        {type:'bar', label:'% thd Target s.d Oktober 2026', data:sep, backgroundColor:C.pln, borderRadius:2, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
-        {type:'bar', label:'% thd Target Tahunan 2026', data:ann, backgroundColor:C.gold, borderRadius:2, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
+        {type:'bar', label:'% thd Target s.d Oktober 2026', data:sep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
+        {type:'bar', label:'% thd Target Tahunan 2026', data:ann, backgroundColor:C.gold, borderRadius:0, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
         {type:'line', edgeReference:true, label:'Target 100%', data:[100,100,100], borderColor:C.red, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
       options: barOpts()
@@ -1037,7 +1077,7 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: s==='sep' ? DATA.capaianSep : null,
       datasets:[
-        {type:'bar', label:'% Capaian s.d Oktober', data:DATA.capaianSep, backgroundColor:C.pln, borderRadius:2, maxBarThickness:44},
+        {type:'bar', label:'% Capaian s.d Oktober', data:DATA.capaianSep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:44},
         {type:'line', edgeReference:true, label:'Target 100%', data:[100,100,100], borderColor:C.red, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
       options: barOpts()
@@ -1052,7 +1092,7 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: s==='ser' ? vals : null,
       datasets:[
-        {type:'bar', label:'% thd Target Tahunan', data:vals, backgroundColor:C.gold, borderRadius:2, maxBarThickness:56},
+        {type:'bar', label:'% thd Target Tahunan', data:vals, backgroundColor:C.gold, borderRadius:0, maxBarThickness:56},
         {type:'line', edgeReference:true, label:'Waktu berjalan (10/12 bulan)', data:[83,83,83], borderColor:C.pln, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
       options: barOpts()
@@ -1066,7 +1106,7 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: s==='ann' ? DATA.capaianTahun : null,
       datasets:[
-        {type:'bar', label:'% thd Target Tahunan 2026', data:DATA.capaianTahun, backgroundColor:C.gold, borderRadius:2, maxBarThickness:50},
+        {type:'bar', label:'% thd Target Tahunan 2026', data:DATA.capaianTahun, backgroundColor:C.gold, borderRadius:0, maxBarThickness:50},
         {type:'line', edgeReference:true, label:'Target 100% (Tanpa Capping)', data:[100,100,100], borderColor:C.red, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false},
         {type:'line', edgeReference:true, label:'Cap KM 110%', data:[110,110,110], borderColor:C.amber, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
@@ -1097,10 +1137,10 @@ button,select,input{font-family:inherit}
 
   var trendPointStyle = {
     tension:.3, borderWidth:2.5, fill:false,
-    pointStyle:'circle', pointRadius:7, pointHoverRadius:0,
+    pointStyle:'circle', pointRadius:3.5, pointHoverRadius:0,
     pointHitRadius:12, pointBackgroundColor:trendPointFill,
-    pointHoverBackgroundColor:trendPointFill, pointBorderWidth:3,
-    pointHoverBorderWidth:3
+    pointHoverBackgroundColor:trendPointFill, pointBorderWidth:1,
+    pointHoverBorderWidth:1
   };
 
   /* Area antara garis target dan realisasi NAC:
@@ -1435,8 +1475,7 @@ button,select,input{font-family:inherit}
           chart.setActiveElements([]);
           chart.tooltip.setActiveElements([],{x:0,y:0});
           chart._pulse = null; chart._dhover = -1;
-          chart.toggleDataVisibility(hit);
-          chart.update();
+          donutToggle(hit);
         }
         return;
       }
@@ -1516,13 +1555,10 @@ button,select,input{font-family:inherit}
     /* judul pop-up mengikuti nama pada legend */
     title.textContent = DONUT[point.dataIndex].name;
     var row = document.createElement('div'); row.className = 'popup-value';
-    var swatch = document.createElement('i'); swatch.className = 'popup-swatch';
     var value = document.createElement('span');
     /* format label: nilai data (%) */
     value.textContent = 'Capaian: ' + fmtPct(point.raw,2) + ' (' + fmtN1(pctOf(point.raw, DONUT_TOTAL)) + '%)';
-    swatch.style.background = skin.swatch;
-    swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-    row.append(swatch, value); box.replaceChildren(title, row);
+    row.append(value); box.replaceChildren(title, row);
     box.style.backgroundColor = skin.hue;
     box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
     box.style.color = skin.text;
@@ -1567,15 +1603,27 @@ button,select,input{font-family:inherit}
   });
 
   var donutLegend = document.getElementById('donutLegend');
-  donutLegend.innerHTML = DONUT.map(function(p,i){
-    return '<button type="button" data-i="'+i+'" aria-pressed="true"><i style="background:'+p.color+'"></i><span>'+p.name+'</span></button>';
-  }).join('');
-  donutLegend.onclick = function(e){
-    var button = e.target.closest('button[data-i]'); if(!button) return;
-    setDonutHover(charts.donut,-1,null);
-    charts.donut.toggleDataVisibility(+button.dataset.i);
-    charts.donut.update('none');
-  };
+  var donutSideL = document.getElementById('donutSideL');
+  var donutSideR = document.getElementById('donutSideR');
+  var donutShowAll = document.getElementById('donutShowAll');
+  function donutBtn(i, off){
+    var p = DONUT[i];
+    return '<button type="button" data-i="'+i+'" aria-pressed="'+(off ? 'false' : 'true')+'"'+(off ? ' class="off"' : '')+'><i style="background:'+p.color+'"></i><span>'+p.name+'</span></button>';
+  }
+  function renderDonutLegend(){            // legend tercoret tetap di posisinya semula
+    var c = charts.donut;
+    donutLegend.innerHTML = DONUT.map(function(p,i){ return donutBtn(i, !c.getDataVisibility(i)); }).join('');
+    donutSideL.innerHTML = '';
+    donutSideR.innerHTML = '';
+    donutShowAll.hidden = !DONUT.some(function(p,i){ return !c.getDataVisibility(i); });
+  }
+  function donutToggle(i){
+    var c = charts.donut;
+    setDonutHover(c,-1,null);
+    c.toggleDataVisibility(i);
+    c.update('none');
+    renderDonutLegend();
+  }
   var donutHighlight = function(e){
     var button = e.target.closest('button[data-i]'); if(!button) return;
     var i = +button.dataset.i, a = charts.donut.getDatasetMeta(0).data[i];
@@ -1583,10 +1631,24 @@ button,select,input{font-family:inherit}
     var mid = (a.startAngle+a.endAngle)/2;
     setDonutHover(charts.donut,i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
   };
-  donutLegend.onmouseover = donutHighlight;
-  donutLegend.onmouseleave = function(){ setDonutHover(charts.donut,-1,null); };
-  donutLegend.addEventListener('focusin', donutHighlight);
-  donutLegend.addEventListener('focusout', function(e){ if(!donutLegend.contains(e.relatedTarget)) setDonutHover(charts.donut,-1,null); });
+  [donutLegend, donutSideL, donutSideR].forEach(function(box){
+    box.onclick = function(e){
+      var button = e.target.closest('button[data-i]'); if(!button) return;
+      donutToggle(+button.dataset.i);
+    };
+    box.onmouseover = donutHighlight;
+    box.onmouseleave = function(){ setDonutHover(charts.donut,-1,null); };
+    box.addEventListener('focusin', donutHighlight);
+    box.addEventListener('focusout', function(e){ if(!box.contains(e.relatedTarget)) setDonutHover(charts.donut,-1,null); });
+  });
+  donutShowAll.addEventListener('click', function(){
+    var c = charts.donut;
+    setDonutHover(c,-1,null);
+    DONUT.forEach(function(_,i){ if(!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+    c.update('none');
+    renderDonutLegend();
+  });
+  renderDonutLegend();
 
   /* ---------- INIT ---------- */
   renderCompare();
@@ -1603,10 +1665,11 @@ button,select,input{font-family:inherit}
       renderCompare();
     });
   });
-  document.getElementById('cmpSort').addEventListener('change', function(){ ST.cmp.sort = this.value; renderCompare(); });
-  document.getElementById('trendSort').addEventListener('change', function(){ ST.trend.sort = this.value; renderTrend(); });
-  document.getElementById('paceSort').addEventListener('change', function(){ ST.pace.sort = this.value; renderPace(); });
-  document.getElementById('annualSort').addEventListener('change', function(){ ST.annual.sort = this.value; renderAnnual(); });
+  document.getElementById('cmpSort').addEventListener('change', function(){ LEGCUSTOM.cmp = false; ST.cmp.sort = this.value; renderCompare(); });
+  document.getElementById('trendSort').addEventListener('change', function(){ LEGCUSTOM.trend = false; ST.trend.sort = this.value; renderTrend(); });
+  document.getElementById('paceSort').addEventListener('change', function(){ LEGCUSTOM.pace = false; ST.pace.sort = this.value; renderPace(); });
+  document.getElementById('annualSort').addEventListener('change', function(){ LEGCUSTOM.annual = false; ST.annual.sort = this.value; renderAnnual(); });
+
 
   /* ---------- TAB & POSISI SCROLL ----------
      - Buka halaman baru (termasuk setelah window ditutup / tombol back): tab paling kiri, scroll dari atas.

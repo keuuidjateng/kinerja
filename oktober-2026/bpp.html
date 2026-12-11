@@ -356,9 +356,12 @@
       }
       .chart-toolbar label {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
         color: var(--grey);
         white-space: nowrap;
+      }
+      .chart-toolbar label, .chart-toolbar label * {
+        font-weight: 400 !important;
       }
       .chart-toolbar select {
         width: auto;
@@ -833,18 +836,22 @@
               <div class="box-head">
                 <h3>Komposisi Unsur Biaya per Tahun (Rp Miliar)</h3>
                 <div class="chart-toolbar">
-                  <label for="unsurYear">Tahun</label>
-                  <select id="unsurYear">
-                    <option value="2026">2026</option>
-                    <option value="2025">2025</option>
-                    <option value="2024">2024</option>
-                    <option value="2023">2023</option>
-                    <option value="2022">2022</option>
-                  </select>
+                  <label for="komStkSort">Urutkan</label>
+                  <select id="komStkSort"></select>
+                </div>
+              </div>
+              <div class="ctrl-row">
+                <div class="leg-wrap">
+                  <div class="leg" id="komStkLeg"></div>
+                  <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
                 </div>
               </div>
               <div class="chart">
-                <canvas id="unsurChart"></canvas>
+                <canvas id="komStkChart"></canvas>
+              </div>
+              <div class="legend-row">
+                Angka di ujung batang adalah total unsur tahun tersebut. Pop-up saat batang disorot menampilkan
+                nilai komponen dan persentasenya terhadap total tumpukan batang tahun itu.
               </div>
             </div>
           </div>
@@ -874,7 +881,7 @@
             <div class="box-head">
               <h3>Unsur Biaya Operasi (Rp Miliar &amp; % dari Total) (Tanpa Beban Pinjaman)</h3>
               <div class="chart-toolbar">
-                <label for="unsurStkSort">Urutkan berdasarkan:</label>
+                <label for="unsurStkSort">Urutkan</label>
                 <select id="unsurStkSort"></select>
               </div>
             </div>
@@ -890,15 +897,15 @@
             <div class="legend-row">
               Urutan tumpukan mengikuti kolom Keterangan. Pembelian TL (PTL) adalah jumlah PSA, IP, dan IPP.
               Total unsur belum termasuk Beban Pinjaman. Angka di ujung batang adalah total unsur tahun
-              tersebut. Pop-up saat batang disorot menampilkan nilai per komponen dan persentase terhadap
-              total unsur tahun itu.
+              tersebut. Pop-up saat batang disorot menampilkan nilai komponen dan persentasenya terhadap
+              total tumpukan batang tahun itu.
             </div>
           </div>
           <div class="box">
             <div class="box-head">
               <h3>Pembelian TL (Rp Miliar &amp; % dari Total Unsur)</h3>
               <div class="chart-toolbar">
-                <label for="ptlStkSort">Urutkan berdasarkan:</label>
+                <label for="ptlStkSort">Urutkan</label>
                 <select id="ptlStkSort"></select>
               </div>
             </div>
@@ -913,15 +920,7 @@
             </div>
             <div class="legend-row">
               Angka di ujung batang adalah total Pembelian TL tahun tersebut. Pop-up saat batang disorot
-              menampilkan nilai per komponen, persentase terhadap total unsur tahun itu, dan total PTL beserta
-              porsinya terhadap total unsur.
-            </div>
-          </div>
-          <div class="box">
-            <h3>Pertumbuhan Biaya per Tahun</h3>
-            <div class="legend-row">
-              Nilai dan persentase lengkap tersedia pada tooltip grafik di atas. Tahun 2026 dibandingkan
-              dengan 2025 pada kartu skor.
+              menampilkan nilai komponen dan persentasenya terhadap total tumpukan batang tahun itu.
             </div>
           </div>
         </div>
@@ -958,7 +957,7 @@
             <div class="box-head">
               <h3>Total Biaya (Rp Miliar)</h3>
               <div class="chart-toolbar">
-                <label for="bppTotSort">Urutkan berdasarkan:</label>
+                <label for="bppTotSort">Urutkan</label>
                 <select id="bppTotSort"></select>
               </div>
             </div>
@@ -975,9 +974,9 @@
               Urutan tumpukan mengikuti kolom Keterangan. Pemeliharaan dan Administrasi ditampilkan melalui
               komponen penyusunnya agar tidak terhitung dua kali. GABUNGAN tidak ditampilkan karena merupakan
               jumlah seluruh unit. Sumbu dimulai dari nol; nilai negatif Pembelian TL IPP SKA (Rp-3,19 M)
-              tidak ditampilkan. Angka di ujung batang adalah total biaya unit; pop-up saat batang disorot
-              menampilkan nilai per komponen, porsi terhadap total unit, dan porsi total unit terhadap biaya
-              gabungan.
+              tidak ditampilkan. Angka di ujung batang adalah total biaya unit beserta persentasenya terhadap
+              jumlah total seluruh unit; pop-up saat batang disorot menampilkan nilai komponen dan
+              persentasenya terhadap total tumpukan batang unit itu.
             </div>
           </div>
           <div class="grid">
@@ -989,6 +988,10 @@
               </div>
               <div class="chart tall">
                 <canvas id="bppPorsiChart"></canvas>
+              </div>
+              <div class="legend-row">
+                Angka di ujung batang adalah porsi total biaya unit terhadap jumlah total seluruh unit. Pop-up saat
+                batang disorot menampilkan nilai komponen dan persentasenya terhadap total tumpukan batang unit itu.
               </div>
             </div>
             <div class="box">
@@ -1254,6 +1257,8 @@
       Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
       Chart.defaults.color = C.text2;
       Chart.defaults.font.size = 11;
+      /* Label dan judul sumbu (tegak maupun mendatar) dicetak biasa, tidak bold */
+      Chart.defaults.set('scale', { ticks: { font: { weight: 'normal' } }, title: { font: { weight: 'normal' } } });
 
       const fN = (v, dg = 0) => (v == null || isNaN(v)) ? '–' : v.toLocaleString('id-ID', { minimumFractionDigits: dg, maximumFractionDigits: dg });
       const fS = (v, dg = 2) => (v > 0 ? '+' : '') + fN(v, dg) + '%';
@@ -1279,6 +1284,13 @@
         const only = map[val];
         LEGVIS[d.el] = d.series.map((x, i) => only === -1 ? true : i === only);
       }
+      /* Legend dicoret -> dropdown terkait menampilkan "Sesuai legend", sehingga memilih "Semua parameter"
+         dari daftar selalu memicu reset (grafik kembali tampil semua) */
+      const LEG_SORT = { komStkLeg: 'komStkSort', unsurStkLeg: 'unsurStkSort', ptlStkLeg: 'ptlStkSort', bppTotLeg: 'bppTotSort' };
+      function markLegCustom(legId) {
+        const sel = LEG_SORT[legId] && document.getElementById(LEG_SORT[legId]);
+        if (sel && sel.querySelector('option[value="custom"]')) sel.value = 'custom';
+      }
       function legSet(chartKey) {
         const d = LEGDEF[chartKey]; if (!d) return;
         const c = charts[chartKey]; if (!c) return;
@@ -1288,6 +1300,7 @@
         box.onclick = e => {
           const t = e.target.closest('span[data-i]'); if (!t) return;
           if (!togArr(v, +t.dataset.i)) return;
+          markLegCustom(d.el);
           legSet(chartKey);
         };
         v.forEach((on, i) => c.setDatasetVisibility(i, on));
@@ -1299,11 +1312,19 @@
       function rowFull(ch, i) { let s = 0; ch.data.datasets.forEach(d => { const v = +d.data[i]; if (!isNaN(v)) s += v; }); return s; }
       function rowEnd(ch, i) { let e = 0; ch.data.datasets.forEach((d, j) => { if (!ch.isDatasetVisible(j)) return; const v = +d.data[i]; if (!isNaN(v) && v > 0) e += v; }); return e; }
 
+      /* Jumlah seluruh batang/tumpukan (yang tampil) untuk dasar persentase */
+      function sumTot(ch) { let s = 0; ch.data.labels.forEach((_, i) => { s += rowTot(ch, i); }); return s; }
+
+      /* Label di ujung batang: total tumpukan (+ persentase terhadap jumlah seluruh tumpukan bila diminta).
+         opts.fmt(total, persen, indeks); opts.weight(chart, i) opsional sebagai dasar persentase. */
       const totalLabelPlugin = {
         id: 'totalLabel',
         afterDatasetsDraw(chart, args, opts) {
           if (!opts || !opts.fmt) return;
           const { ctx } = chart, x = chart.scales.x;
+          const n = chart.data.labels.length, wgt = [];
+          let sum = 0;
+          for (let i = 0; i < n; i++) { wgt[i] = opts.weight ? opts.weight(chart, i) : rowTot(chart, i); sum += wgt[i]; }
           ctx.save();
           ctx.font = '700 10.5px Arial, Helvetica, sans-serif';
           ctx.textBaseline = 'middle';
@@ -1315,7 +1336,7 @@
               if (e) py = e.y;
             }
             if (py === null) return;
-            const txt = opts.fmt(rowTot(chart, i));
+            const txt = opts.fmt(rowTot(chart, i), sum ? wgt[i] / sum * 100 : 0, i);
             const w = ctx.measureText(txt).width;
             const px = Math.min(x.getPixelForValue(rowEnd(chart, i)) + 7, chart.width - w - 2);
             ctx.fillStyle = C.pln; ctx.textAlign = 'left';
@@ -1332,6 +1353,15 @@
         boxWidth: 10, boxHeight: 10, boxPadding: 4,
         titleFont: { size: 12, weight: '700' }, bodyFont: { size: 11.5 }, footerFont: { size: 11.5, weight: '700' }
       };
+
+      /* Pop-up batang stack mengikuti anggaran-investasi.html: hanya batang yang ditunjuk,
+         ujung lancip pop-up menempel pada ujung segmen batang tersebut */
+      Chart.Tooltip.positioners.stackOutside = function (items) {
+        if (!items.length) return false;
+        const e = items[0].element;
+        return { x: e.x, y: e.y };
+      };
+      const STK_TIP = { ...TIP, position: 'stackOutside', xAlign: 'left', yAlign: 'center' };
 
       /* ---------- EFEK TITIK LINGKARAN BERDENYUT (sama dengan grafik % Realisasi Bayar) ---------- */
       const alphaHex = a => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
@@ -1495,7 +1525,7 @@
         data: {
           labels: YRS,
           datasets: [
-            { type: 'bar', order: 1, label: 'Total Unsur Biaya Operasi (Rp T)', data: TOT_UNS.map(v => +(v / 1e12).toFixed(3)), backgroundColor: C.pln, borderRadius: 3, yAxisID: 'y', maxBarThickness: 48 },
+            { type: 'bar', order: 1, label: 'Total Unsur Biaya Operasi (Rp T)', data: TOT_UNS.map(v => +(v / 1e12).toFixed(3)), backgroundColor: C.pln, borderRadius: 0, yAxisID: 'y', maxBarThickness: 48 },
             {
               type: 'line', order: 0, label: 'PTL (% dari total)', data: PTL_SH.map(v => +v.toFixed(2)),
               borderColor: C.gold, backgroundColor: C.gold + '22', yAxisID: 'y1', tension: .3, borderWidth: 2,
@@ -1528,30 +1558,6 @@
       });
       legSet('trend');
 
-      /* ---------- OVERVIEW: KOMPOSISI PER TAHUN (sortable, desc) ---------- */
-      function renderUnsur(y) {
-        const i = YRS.indexOf(String(y));
-        const list = [...UNS_KEYS].sort((a, b) => UNS[b][i] - UNS[a][i]);
-        resetC('unsur');
-        charts.unsur = new Chart(el('unsurChart'), {
-          type: 'bar',
-          data: {
-            labels: list.map(k => UNS_LABEL[k]), datasets: [{
-              label: 'Rp Miliar ' + y,
-              data: list.map(k => +(UNS[k][i] / 1e9).toFixed(2)),
-              backgroundColor: C.pln, borderRadius: 3, maxBarThickness: 22
-            }]
-          },
-          options: {
-            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Rp' + fN(c.raw, 2) + ' Miliar' } } },
-            scales: { x: { grid: { color: C.grid }, min: 0, title: { display: true, text: 'Rp Miliar' } }, y: { grid: { display: false } } }
-          }
-        });
-      }
-      el('unsurYear').addEventListener('change', e => renderUnsur(e.target.value));
-      renderUnsur(el('unsurYear').value);
-
       /* ---------- OVERVIEW: PERTUMBUHAN 2026 vs 2025 (sorted desc) ---------- */
       (function () {
         const list = UNS_KEYS.map(k => ({ k, p: dif(UNS[k][4], UNS[k][3]) })).sort((a, b) => b.p - a.p);
@@ -1561,7 +1567,7 @@
           data: {
             labels: list.map(x => UNS_LABEL[x.k]), datasets: [{
               label: 'Pertumbuhan 2026 vs 2025 (%)', data: vals,
-              backgroundColor: vals.map(v => v > 0 ? C.red : C.greenL), borderRadius: 3, maxBarThickness: 22
+              backgroundColor: vals.map(v => v > 0 ? C.red : C.greenL), borderRadius: 0, maxBarThickness: 22
             }]
           },
           options: {
@@ -1703,22 +1709,18 @@
           data: { labels: [], datasets: cfg.series.map(s => ({ label: s.n, data: [], backgroundColor: s.c, stack: 's', borderRadius: 0, maxBarThickness: 30 })) },
           options: {
             indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            layout: { padding: { right: 88 } },
+            layout: { padding: { right: 100 } },
             plugins: {
               legend: { display: false },
+              /* sumbu berupa tahun: label ujung batang hanya total, tanpa % */
               totalLabel: { fmt: v => 'Rp' + fN(v, 2) + ' M' },
               tooltip: {
-                ...TIP, callbacks: {
+                ...STK_TIP, callbacks: {
+                  /* % pop-up = nilai batang / total tumpukan batang tahun itu */
                   label: c => {
                     const i = order[c.dataIndex];
                     const v = cfg.series[c.datasetIndex].vals[i];
-                    return `${c.dataset.label}: Rp ${fN(v / 1e9, 2)} M (${fN(pc(v, cfg.base[i]), 2)}%)`;
-                  },
-                  footer: items => {
-                    const p = items[0].dataIndex;      // posisi pada sumbu (sudah diurutkan)
-                    const i = order[p];                 // indeks tahun aslinya
-                    const t = rowTot(charts[key], p);
-                    return 'Total: Rp' + fN(t, 2) + ' M' + (cfg.shareText ? ' — ' + fN(pc(t, cfg.base[i] / 1e9), 2) + '% ' + cfg.shareText : '');
+                    return `${c.dataset.label}: Rp ${fN(v / 1e9, 2)} M (${fN(pc(c.raw, rowTot(charts[key], c.dataIndex)), 2)}%)`;
                   }
                 }
               }
@@ -1734,7 +1736,7 @@
           const val = i => k === 'all' ? cfg.total[i] : cfg.series.find(s => s.k === k).vals[i];
           order = YRS.map((_, i) => i).sort((a, b) => val(b) - val(a));
           const ch = charts[key];
-          ch.data.labels = order.map(i => `${YRS[i]}  (Rp${fN(cfg.total[i] / 1e12, 2)} T)`);
+          ch.data.labels = order.map(i => YRS[i]);
           cfg.series.forEach((s, j) => { ch.data.datasets[j].data = order.map(i => +(s.vals[i] / 1e9).toFixed(2)); });
           legSet(key);
         }
@@ -1743,13 +1745,18 @@
       }
 
       buildStack({
+        key: 'komStk', canvasId: 'komStkChart', legId: 'komStkLeg', selId: 'komStkSort',
+        total: TOT_UNS,
+        series: UNS_KEYS.map(k => ({ k, n: UNS_LABEL[k], c: STK_COL[k], vals: UNS[k] }))
+      });
+      buildStack({
         key: 'unsurStk', canvasId: 'unsurStkChart', legId: 'unsurStkLeg', selId: 'unsurStkSort',
-        total: TOT_UNS, base: TOT_UNS, shareText: null,
+        total: TOT_UNS,
         series: UNS_KEYS.map(k => ({ k, n: UNS_LABEL[k], c: STK_COL[k], vals: UNS[k] }))
       });
       buildStack({
         key: 'ptlStk', canvasId: 'ptlStkChart', legId: 'ptlStkLeg', selId: 'ptlStkSort',
-        total: PTL, base: TOT_UNS, shareText: 'dari total unsur',
+        total: PTL,
         series: ['psa', 'ip', 'ipp'].map(k => ({ k, n: UNS_LABEL[k], c: STK_COL[k], vals: UNS[k] }))
       });
 
@@ -1825,17 +1832,15 @@
         },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          layout: { padding: { right: 92 } },
+          layout: { padding: { right: 150 } },
           plugins: {
             legend: { display: false },
-            totalLabel: { fmt: v => 'Rp' + fN(v, 2) + ' M' },
+            /* % label ujung batang = total unit / jumlah total seluruh unit */
+            totalLabel: { fmt: (v, p) => 'Rp' + fN(v, 2) + ' M (' + fN(p, 2) + '%)' },
             tooltip: {
-              ...TIP, callbacks: {
-                label: c => c.dataset.label + ': Rp' + fN(c.raw, 2) + ' M (' + fN(pc(c.raw, rowFull(charts.bppTot, c.dataIndex)), 2) + '%)',
-                footer: items => {
-                  const t = rowTot(charts.bppTot, items[0].dataIndex);
-                  return 'Total: Rp' + fN(t, 2) + ' M — ' + fN(pc(t, G.total), 2) + '% dari total biaya gabungan';
-                }
+              ...STK_TIP, callbacks: {
+                /* % pop-up = nilai batang / total tumpukan batang unit itu */
+                label: c => c.dataset.label + ': Rp' + fN(c.raw, 2) + ' M (' + fN(pc(c.raw, rowTot(charts.bppTot, c.dataIndex)), 2) + '%)'
               }
             }
           },
@@ -1846,7 +1851,7 @@
         }
       });
 
-      /* Dropdown "Urutkan berdasarkan:" */
+      /* Dropdown "Urutkan" */
       const TOT_MAP = { all: -1 };
       LEAF.forEach((l, j) => { TOT_MAP[l.k] = j; });
       const totSortEl = el('bppTotSort');
@@ -1867,8 +1872,11 @@
 
       /* ---------- UNIT: PORSI 100% (Keterangan order, sama dengan Total Biaya) ---------- */
       defLegend('bppPorsi', 'bppPorsiLeg', LEAF.map(l => ({ label: l.n, color: l.c })));
+      /* dasar % label ujung batang: total biaya unit (Rp) sebesar bagian komponen yang tampil */
+      const porsiWeight = (ch, i) => U[i].total * rowTot(ch, i) / 100;
       charts.bppPorsi = new Chart(el('bppPorsiChart'), {
         type: 'bar',
+        plugins: [totalLabelPlugin],
         data: {
           labels: U.map(u => u.name),
           datasets: LEAF.map(l => ({
@@ -1879,7 +1887,18 @@
         },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fN(c.raw, 2) + '%' } } },
+          layout: { padding: { right: 56 } },
+          plugins: {
+            legend: { display: false },
+            /* % label ujung batang = total biaya unit / jumlah total biaya seluruh unit */
+            totalLabel: { fmt: (v, p) => fN(p, 2) + '%', weight: porsiWeight },
+            tooltip: {
+              ...STK_TIP, callbacks: {
+                /* % pop-up = nilai batang / total tumpukan batang unit itu */
+                label: c => c.dataset.label + ': Rp' + fN(U[c.dataIndex][LKEYS[c.datasetIndex]], 2) + ' M (' + fN(pc(c.raw, rowTot(charts.bppPorsi, c.dataIndex)), 2) + '%)'
+              }
+            }
+          },
           scales: {
             x: { stacked: true, min: 0, max: 100, grid: { color: C.grid }, ticks: { callback: v => v + '%' } },
             y: { stacked: true, grid: { display: false } }
@@ -1901,7 +1920,7 @@
               label: key === 'bppN' ? 'BPP Non PSA (Rp/kWh)' : 'BPP Full PSA (Rp/kWh)',
               data: list.map(u => u[key]),
               backgroundColor: list.map(u => u[key] > base ? C.gold : C.teal),
-              borderRadius: 3, maxBarThickness: 22
+              borderRadius: 0, maxBarThickness: 22
             }]
           },
           options: {
@@ -1921,7 +1940,7 @@
           type: 'bar',
           data: {
             labels: list.map(u => u.name), datasets: [{
-              label: 'Energi (GWh)', data: list.map(u => +u.kwh.toFixed(2)), backgroundColor: C.greenL, borderRadius: 3, maxBarThickness: 22
+              label: 'Energi (GWh)', data: list.map(u => +u.kwh.toFixed(2)), backgroundColor: C.greenL, borderRadius: 0, maxBarThickness: 22
             }]
           },
           options: {
@@ -1943,8 +1962,8 @@
           type: 'bar',
           data: {
             labels: list.map(u => u.name), datasets: [
-              { label: 'Porsi Energi (%)', data: list.map(u => +pc(u.kwh, G.kwh).toFixed(2)), backgroundColor: C.greenL, borderRadius: 3, maxBarThickness: 14 },
-              { label: 'Porsi Biaya (%)', data: list.map(u => +pc(u.total, G.total).toFixed(2)), backgroundColor: C.pln, borderRadius: 3, maxBarThickness: 14 }
+              { label: 'Porsi Energi (%)', data: list.map(u => +pc(u.kwh, G.kwh).toFixed(2)), backgroundColor: C.greenL, borderRadius: 0, maxBarThickness: 14 },
+              { label: 'Porsi Biaya (%)', data: list.map(u => +pc(u.total, G.total).toFixed(2)), backgroundColor: C.pln, borderRadius: 0, maxBarThickness: 14 }
             ]
           },
           options: {
@@ -1955,6 +1974,32 @@
         });
         legSet('shareKwh');
       })();
+
+      /* Dropdown "Urutkan": opsi "Sesuai legend" muncul saat legend dicoret (seperti anggaran-investasi.html) */
+      Object.values(LEG_SORT).forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel && !sel.querySelector('option[value="custom"]')) {
+          const o = document.createElement('option');
+          o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+          sel.appendChild(o);
+        }
+      });
+      /* Membuka lalu memilih "Semua parameter" yang sudah terpilih tetap memicu perubahan
+         (grafik kembali tampil semua): pilihan dikosongkan saat dibuka, dipulihkan bila ditutup tanpa memilih */
+      document.querySelectorAll('select').forEach(sel => {
+        if (!sel.querySelector('option[value="all"]')) return;
+        sel.addEventListener('mousedown', () => {
+          if (sel.dataset.open) return;
+          sel.dataset.open = '1';
+          sel.dataset.selPrev = sel.selectedIndex;
+          sel.selectedIndex = -1;
+        });
+        sel.addEventListener('change', () => { delete sel.dataset.open; });
+        sel.addEventListener('blur', () => {
+          delete sel.dataset.open;
+          if (sel.selectedIndex === -1 && sel.dataset.selPrev !== undefined) sel.selectedIndex = +sel.dataset.selPrev;
+        });
+      });
 
       /* ---------- SPEEDOMETER KARTU SKOR ---------- */
       const fPct = v => fN(v, 2) + '%';

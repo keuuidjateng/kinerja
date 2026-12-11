@@ -475,7 +475,7 @@
 
     .chart-toolbar label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       color: var(--grey);
       white-space: nowrap;
     }
@@ -619,14 +619,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-weight: 700;
-    }
-
-    .ai-donut-popup .popup-swatch {
-      width: 10px;
-      height: 10px;
-      flex: 0 0 10px;
-      border-radius: 1px;
+      font-weight: 400;
     }
 
     /* TABLE */
@@ -867,6 +860,42 @@
       }
     }
 
+    /* Ukuran grafik donut dibuat tetap agar kedua donut identik */
+    .chart.fill.donut-fixed {
+      height: 300px;
+      min-height: 0;
+      flex: 0 0 300px;
+    }
+
+    /* Tombol "Tampilkan Semua" (muncul hanya saat ada legend tercoret) */
+    .show-all-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 36px;
+      margin-top: 6px;
+    }
+
+    .show-all-btn {
+      font: 400 12px Arial, Helvetica, sans-serif;
+      color: #FFFFFF;
+      background: #0B6E6E;
+      border: 1px solid #0B6E6E;
+      border-radius: 4px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .show-all-btn:hover {
+      background: rgba(11, 110, 110, .3);
+      color: #081E36;
+    }
+
+    .show-all-btn[hidden] {
+      display: none;
+    }
+
     @media (max-width:850px) {
       .grid,
       .reco,
@@ -1010,7 +1039,7 @@
               <div class="box-head">
                 <h3>Sebaran Piutang — 12 UP3</h3>
                 <div class="chart-toolbar">
-                  <label for="piBarSort">Urutkan berdasarkan:</label>
+                  <label for="piBarSort">Urutkan</label>
                   <select id="piBarSort">
                     <option value="all" selected>Semua parameter</option>
                     <option value="sap">Piutang SAP</option>
@@ -1043,11 +1072,12 @@
             </div>
             <div class="box">
               <h3>Komposisi Top 5 vs Lainnya</h3>
-              <div class="chart fill"><canvas id="piutangDonut"></canvas></div>
+              <div class="chart fill donut-fixed"><canvas id="piutangDonut"></canvas></div>
               <div id="piutangLegend" class="ai-donut-legend" aria-label="Legend komposisi piutang per UP3"></div>
               <div class="leg-hint" style="text-align:center">
                 (Klik legend untuk menampilkan atau menyembunyikan grafik)
               </div>
+              <div class="show-all-slot"><button type="button" id="piutangShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
             </div>
           </div>
         </div>
@@ -1110,7 +1140,7 @@
               <div class="box-head">
                 <h3>Sebaran PRR SAP — 12 UP3</h3>
                 <div class="chart-toolbar">
-                  <label for="prrBarSort">Urutkan berdasarkan:</label>
+                  <label for="prrBarSort">Urutkan</label>
                   <select id="prrBarSort">
                     <option value="all" selected>Semua parameter</option>
                     <option value="ap2t">PRR AP2T</option>
@@ -1150,11 +1180,12 @@
             </div>
             <div class="box">
               <h3>Komposisi Top 5 vs Lainnya</h3>
-              <div class="chart fill"><canvas id="prrDonut"></canvas></div>
+              <div class="chart fill donut-fixed"><canvas id="prrDonut"></canvas></div>
               <div id="prrLegend" class="ai-donut-legend" aria-label="Legend komposisi PRR per UP3"></div>
               <div class="leg-hint" style="text-align:center">
                 (Klik legend untuk menampilkan atau menyembunyikan grafik)
               </div>
+              <div class="show-all-slot"><button type="button" id="prrShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
             </div>
           </div>
         </div>
@@ -1195,7 +1226,7 @@
             <div class="box-head">
               <h3>Kontribusi Piutang vs Kontribusi PRR per UP3 (%)</h3>
               <div class="chart-toolbar">
-                <label for="shareSort">Urutkan berdasarkan:</label>
+                <label for="shareSort">Urutkan</label>
                 <select id="shareSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="pi">% Kontribusi Piutang</option>
@@ -1408,6 +1439,8 @@
     Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
     Chart.defaults.color = C.text2;
     Chart.defaults.font.size = 11;
+    Chart.defaults.font.weight = 'normal';
+    Chart.defaults.scale.ticks.font = {weight:'normal'};
 
     const M = v => v/1e9;
     const pct = (a,b) => b>0 ? (a/b*100) : 0;
@@ -1440,6 +1473,20 @@
       const d = LEGDEF[chartKey];
       return (d && LEGVIS[d.el]) || [];
     }
+    /* Legend dicoret -> dropdown terkait menampilkan "Sesuai legend", sehingga memilih "Semua parameter"
+       dari daftar selalu memicu reset meski opsi itu sebelumnya sudah terpilih */
+    const LEG_SORT = {prrBarLeg:'prrBarSort', shareLeg:'shareSort'};
+    function markLegCustom(legId){
+      const sel = document.getElementById(LEG_SORT[legId]); if(!sel) return;
+      if(sel.value !== 'custom'){ sel.dataset.prev = sel.value; sel.value = 'custom'; }
+    }
+    Object.values(LEG_SORT).forEach(id=>{
+      const sel = document.getElementById(id);
+      if(sel && !sel.querySelector('option[value="custom"]')){
+        const o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+        sel.appendChild(o);
+      }
+    });
     function legSet(chartKey){
       const d = LEGDEF[chartKey]; if(!d) return;
       const c = charts[chartKey]; if(!c) return;
@@ -1451,6 +1498,7 @@
       el.onclick = e=>{
         const t = e.target.closest('span[data-i]'); if(!t) return;
         if(!togArr(v, +t.dataset.i)) return;
+        markLegCustom(d.el);
         legSet(chartKey);
       };
       v.forEach((on,i)=>c.setDatasetVisibility(i,on));
@@ -1611,9 +1659,16 @@
     }
 
     const DMAP = {
-      piutangDonut:{legend:'piutangLegend', popup:'piutangDonutPopup', info:null},
-      prrDonut:{legend:'prrLegend', popup:'prrDonutPopup', info:null}
+      piutangDonut:{legend:'piutangLegend', popup:'piutangDonutPopup', info:null, showAll:'piutangShowAll'},
+      prrDonut:{legend:'prrLegend', popup:'prrDonutPopup', info:null, showAll:'prrShowAll'}
     };
+    function syncShowAll(chart){
+      const m = DMAP[chart.canvas.id]; if(!m) return;
+      const b = document.getElementById(m.showAll); if(!b) return;
+      let hid = false;
+      for(let i=0;i<chart.data.labels.length;i++) if(!chart.getDataVisibility(i)) hid = true;
+      b.hidden = !hid;
+    }
 
     function hideDonutPopup(chart){
       const m = DMAP[chart.canvas.id]; if(!m) return;
@@ -1745,6 +1800,7 @@
           const visible = chart.getDataVisibility(+button.dataset.i);
           button.classList.toggle('off',!visible); button.setAttribute('aria-pressed',String(visible));
         });
+        syncShowAll(chart);
         const ctx = chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
       }
     };
@@ -1818,12 +1874,9 @@
       const title = document.createElement('strong');
       title.textContent = info.label;
       const row = document.createElement('div'); row.className = 'popup-value';
-      const swatch = document.createElement('i'); swatch.className = 'popup-swatch';
       const value = document.createElement('span');
       value.textContent = info.text;
-      swatch.style.background = skin.swatch;
-      swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-      row.append(swatch, value); box.replaceChildren(title, row);
+      row.append(value); box.replaceChildren(title, row);
       box.style.backgroundColor = skin.hue;
       box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
       box.style.color = skin.text;
@@ -1857,7 +1910,7 @@
       const colors = [...PALETTE, OTHER_COLOR];
       DMAP[canvasId].info = items.map(it=>({
         label:it.label,
-        text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+' dari '+cfg.basis+')'
+        text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+')'
       }));
       const cv = document.getElementById(canvasId);
       cv.dataset.center = fmtMiliar(total);
@@ -1882,7 +1935,7 @@
       charts[canvasId] = chart;
       const legendEl = document.getElementById(DMAP[canvasId].legend);
       legendEl.innerHTML = items.map((it,i)=>
-        `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${colors[i]}"></i><span>${it.label} — ${fmtPct(it.pctv)}</span></button>`
+        `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${colors[i]}"></i><span>${it.label}</span></button>`
       ).join('');
       legendEl.onclick = e=>{
         const button = e.target.closest('button[data-i]'); if(!button) return;
@@ -1897,6 +1950,12 @@
         const mid = (a.startAngle+a.endAngle)/2;
         setDonutHover(chart,i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
       };
+      const showAllBtn = document.getElementById(DMAP[canvasId].showAll);
+      showAllBtn.addEventListener('click', ()=>{
+        items.forEach((_,i)=>{ if(!chart.getDataVisibility(i)) chart.toggleDataVisibility(i); });
+        setDonutHover(chart,-1,null);
+        chart.update('none');
+      });
       legendEl.onmouseover = highlight;
       legendEl.onmouseleave = ()=>setDonutHover(chart,-1,null);
       legendEl.addEventListener('focusin', highlight);
@@ -1922,7 +1981,7 @@
             label:'Piutang SAP',
             data: list.map(x=>+M(x.sap).toFixed(2)),
             backgroundColor: list.map(x=> PI_TOP5.has(x.up3) ? C.navy : C.light),
-            borderRadius:3, maxBarThickness:18
+            borderRadius:0, maxBarThickness:18
           }]
         },
         options:{
@@ -1986,11 +2045,11 @@
             {
               label:'PRR AP2T', data:list.map(x=>+M(x.ap2t).toFixed(2)),
               backgroundColor:list.map(x=>x.up3===prrSorted[0].up3?C.navy:C.blue),
-              borderRadius:3, maxBarThickness:18, stack:'s', hidden:!v[0]
+              borderRadius:0, maxBarThickness:18, stack:'s', hidden:!v[0]
             },
             {
               label:'Selisih SAP–AP2T', data:list.map(x=>+M(x.sap-x.ap2t).toFixed(2)),
-              backgroundColor:C.red, borderRadius:3, maxBarThickness:18, stack:'s', hidden:!v[1]
+              backgroundColor:C.red, borderRadius:0, maxBarThickness:18, stack:'s', hidden:!v[1]
             }
           ]
         },
@@ -2100,7 +2159,7 @@
           label:'PRR SAP thd Piutang SAP (%)',
           data: ratioRows.map(r=>+r.ratio.toFixed(2)),
           backgroundColor: ratioRows.map(r=> r.ratio>avgRatio ? C.red : C.navy),
-          borderRadius:3, maxBarThickness:22
+          borderRadius:0, maxBarThickness:22
         }]
       },
       options:{
@@ -2135,11 +2194,11 @@
           datasets:[
             {
               label:'% Kontribusi Piutang', data:list.map(r=>+r.piShare.toFixed(2)),
-              backgroundColor:C.navy, borderRadius:3, maxBarThickness:14, hidden:!v[0]
+              backgroundColor:C.navy, borderRadius:0, maxBarThickness:14, hidden:!v[0]
             },
             {
               label:'% Kontribusi PRR', data:list.map(r=>+r.prrShare.toFixed(2)),
-              backgroundColor:C.gold, borderRadius:3, maxBarThickness:14, hidden:!v[1]
+              backgroundColor:C.gold, borderRadius:0, maxBarThickness:14, hidden:!v[1]
             }
           ]
         },
@@ -2154,6 +2213,21 @@
     const shareSortEl = document.getElementById('shareSort');
     shareSortEl.addEventListener('change',()=>renderShare(shareSortEl.value));
     renderShare(shareSortEl.value);
+
+    /* Memilih "Semua parameter" yang sudah terpilih tetap memicu perubahan (grafik kembali tampil semua) */
+    document.querySelectorAll('.chart-toolbar select').forEach(sel=>{
+      sel.addEventListener('mousedown', ()=>{
+        if(sel.dataset.open) return;
+        sel.dataset.prev = sel.selectedIndex;
+        sel.dataset.open = '1';
+        sel.selectedIndex = -1;
+      });
+      sel.addEventListener('change', ()=>{ delete sel.dataset.open; });
+      sel.addEventListener('blur', ()=>{
+        delete sel.dataset.open;
+        if(sel.selectedIndex === -1 && sel.dataset.prev !== undefined) sel.selectedIndex = +sel.dataset.prev;
+      });
+    });
 
     /* ---------- SPEEDOMETER KARTU SKOR ---------- */
     function speedometer(label, amount, reference, basis, cls){

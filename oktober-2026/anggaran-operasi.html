@@ -338,6 +338,100 @@
         outline-offset: 2px;
       }
 
+      .chart:has(#donutChart) {
+        position: relative;
+      }
+
+      .ao-off-stack {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        z-index: 2;
+        max-width: 150px;
+        background: rgba(255, 255, 255, .88);
+        border-radius: 4px;
+      }
+
+      .ao-off-stack[hidden] {
+        display: none;
+      }
+
+      .ao-off-stack.left {
+        left: 0;
+        align-items: flex-start;
+      }
+
+      .ao-off-stack.right {
+        right: 0;
+        align-items: flex-end;
+      }
+
+      .ao-off-stack button {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        border: 0;
+        background: none;
+        padding: 3px;
+        font: 400 10px Arial, sans-serif;
+        color: var(--text2);
+        cursor: pointer;
+        opacity: .4;
+        text-decoration: line-through;
+      }
+
+      .ao-off-stack.left button {
+        text-align: left;
+      }
+
+      .ao-off-stack.right button {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+
+      .ao-off-stack button i {
+        width: 10px;
+        height: 10px;
+        flex: 0 0 10px;
+        margin-top: 1px;
+        border-radius: 2px;
+      }
+
+      .ao-off-stack button span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .btn-show-all {
+        display: block;
+        margin: 8px auto 2px;
+        padding: 6px 16px;
+        border: 1px solid #0b645e;
+        border-radius: 0;
+        background: #0b645e;
+        color: #fff;
+        font: 400 12px Arial, Helvetica, sans-serif;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      .btn-show-all:hover {
+        background: rgba(11, 100, 94, 0.3);
+        color: var(--navy-d);
+      }
+
+      .btn-show-all:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+
+      .btn-show-all[hidden] {
+        display: none;
+      }
+
       .ao-donut-popup {
         position: fixed;
         z-index: 10000;
@@ -364,7 +458,7 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        font-weight: 700;
+        font-weight: 400;
       }
 
       .ao-donut-popup .popup-swatch {
@@ -521,7 +615,7 @@
 
       .chart-toolbar label {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 400;
         color: var(--grey);
         white-space: nowrap;
       }
@@ -723,6 +817,23 @@
         height: 12px;
         border-radius: 2px;
         display: inline-block;
+      }
+
+      .show-all-toggle {
+        font-size: 12px;
+        color: var(--text2);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .show-all-toggle[hidden] {
+        display: none;
+      }
+
+      .sl-neg {
+        color: #000000;
       }
 
       .sl-good {
@@ -1210,18 +1321,20 @@
               <div class="chart small-chart"><canvas id="donutChart"></canvas></div>
               <div id="aoDonutLegend" class="ao-donut-legend" aria-label="Legend komposisi nilai AO per program"></div>
               <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              <div style="text-align:center"><button type="button" id="aoDonutShowAll" class="btn-show-all" hidden>Tampilkan Semua</button></div>
             </div>
           </div>
           <div class="box">
             <div class="box-head">
               <h3>% Realisasi Bayar terhadap SKKO per Program</h3>
               <div class="chart-toolbar">
-                <label for="disSort">Urutkan berdasarkan:</label>
+                <label for="disSort">Urutkan</label>
                 <select id="disSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="skko">Nilai SKKO</option>
                   <option value="real">Realisasi Bayar</option>
                   <option value="disb">% Realisasi thd SKKO</option>
+                  <option value="custom" disabled>Sesuai legend</option>
                 </select>
               </div>
             </div>
@@ -1255,7 +1368,7 @@
             <div class="box-head">
               <h3>Komparasi Nilai Antar Program (Rp Miliar)</h3>
               <div class="chart-toolbar">
-                <label for="progSort">Urutkan berdasarkan:</label>
+                <label for="progSort">Urutkan</label>
                 <select id="progSort">
                   <option value="total" selected>Semua parameter</option>
                   <option value="ao">Nilai AO</option>
@@ -1263,6 +1376,7 @@
                   <option value="req">Permintaan Bayar</option>
                   <option value="real">Realisasi Bayar</option>
                   <option value="disb">% Realisasi thd SKKO</option>
+                  <option value="custom" disabled>Sesuai legend</option>
                 </select>
               </div>
             </div>
@@ -1277,15 +1391,16 @@
           </div>
 
           <div class="box">
-            <h3>Komposisi Nilai SKKO per Program: Nota Dinas, Terkontrak, dan Sisa (Rp Juta)</h3>
+            <h3>Komposisi Nilai SKKO per Program: Nota Dinas, Terkontrak, dan Sisa (Rp Milyar)</h3>
             <div class="ctrl-row">
               <div class="chart-toolbar">
-                <label for="stkSort">Urutkan berdasarkan:</label>
+                <label for="stkSort">Urutkan</label>
                 <select id="stkSort">
                   <option value="total" selected>Semua parameter</option>
                   <option value="nota">Nota Dinas</option>
                   <option value="terk">Terkontrak (SPK)</option>
                   <option value="sisa">Sisa SKKO</option>
+                  <option value="custom" disabled>Sesuai legend</option>
                 </select>
               </div>
               <div class="leg-wrap">
@@ -1352,39 +1467,52 @@
           <h2 class="section-title"><span class="num">03</span>AO Per Unit — SKKO, Komitmen, dan Realisasi Bayar</h2>
           <div class="rule"></div>
           <div class="cards" id="unitCards"></div>
+
+          <div class="box">
+            <h3>Komposisi Realisasi Bayar per Unit</h3>
+            <div class="chart donut-big"><canvas id="unitDonutChart"></canvas></div>
+            <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            <div style="text-align:center"><button type="button" id="unitDonutShowAll" class="btn-show-all" hidden>Tampilkan Semua</button></div>
+          </div>
+
           <div class="note">% Bayar = Realisasi Bayar ÷ Nilai SKKO unit. % Disburse = Realisasi Bayar ÷ Total AKO (<span id="akoLbl"></span>) sesuai definisi lembar sumber. Grafik tidak menyertakan UID agar skala unit UP3/UP2D terbaca; angka UID tersedia di tabel.</div>
         </div>
 
         <div class="section">
+          <div class="box">
+            <h3>SKKO vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (Rp Miliar)</h3>
+            <div class="ctrl-row">
+              <div class="chart-toolbar"><label for="unitBarSort">Urutkan</label>
+                <select id="unitBarSort">
+                  <option value="all" selected>Semua parameter</option>
+                  <option value="skko">Nilai SKKO</option>
+                  <option value="terk">Total Terkontrak</option>
+                  <option value="sisaKon">Sisa Belum Terkontrak</option>
+                  <option value="real">Realisasi Bayar</option>
+                  <option value="sisa">Sisa Belum Terbayar</option>
+                  <option value="custom" disabled>Sesuai legend</option>
+                </select>
+              </div>
+              <div class="leg-wrap">
+                <div class="leg" id="ubarLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+            </div>
+            <div class="chart tall"><canvas id="unitBarChart"></canvas></div>
+            <div class="note">Batang Terkontrak dan Sisa Belum Terkontrak ditumpuk, sehingga tingginya sama dengan batang SKKO (Sisa Belum Terkontrak = Nilai SKKO − Total Terkontrak). Batang Realisasi Bayar dan Sisa Belum Terbayar ditumpuk, sehingga tingginya sama dengan batang Terkontrak (Sisa Belum Terbayar = Total Terkontrak − Realisasi Bayar).</div>
+          </div>
+
           <div class="grid">
             <div class="box">
               <div class="box-head">
-                <h3>SKKO vs Komitmen vs Realisasi per Unit (Rp Miliar)</h3>
-                <div class="chart-toolbar">
-                  <label for="unitBarSort">Urutkan</label>
-                  <select id="unitBarSort">
-                    <option value="skko">Nilai SKKO</option>
-                    <option value="commit">Total Komitmen</option>
-                    <option value="real">Realisasi Bayar</option>
-                  </select>
-                </div>
-              </div>
-              <div class="ctrl-row">
-                <div class="leg-wrap">
-                  <div class="leg" id="ubarLeg"></div>
-                  <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
-                </div>
-              </div>
-              <div class="chart tall"><canvas id="unitBarChart"></canvas></div>
-            </div>
-            <div class="box">
-              <div class="box-head">
-                <h3>% Komitmen vs % Realisasi per Unit (thd SKKO)</h3>
+                <h3>% Terkontrak vs % Realisasi per Unit (thd SKKO)</h3>
                 <div class="chart-toolbar">
                   <label for="unitPctSort">Urutkan</label>
                   <select id="unitPctSort">
-                    <option value="pctKon">% Komitmen</option>
+                    <option value="all" selected>Semua parameter</option>
+                    <option value="pctKon">% Terkontrak</option>
                     <option value="pctRb">% Realisasi Bayar</option>
+                    <option value="custom" disabled>Sesuai legend</option>
                   </select>
                 </div>
               </div>
@@ -1396,44 +1524,17 @@
               </div>
               <div class="chart tall"><canvas id="unitPctChart"></canvas></div>
             </div>
-          </div>
-
-          <div class="grid">
             <div class="box">
-              <h3>Permintaan Bayar vs Realisasi Bayar vs Sisa Belum Terbayar thd Terkontrak (Rp Miliar)</h3>
-              <div class="ctrl-row">
-                <div class="chart-toolbar">
-                  <label for="ureqSort">Urutkan berdasarkan:</label>
-                  <select id="ureqSort">
-                    <option value="all">Semua parameter</option>
-                    <option value="req">Permintaan Bayar</option>
-                    <option value="real">Realisasi Bayar</option>
-                    <option value="sisa">Sisa Belum Terbayar</option>
-                  </select>
-                </div>
-                <div class="leg-wrap">
-                  <div class="leg" id="ureqLeg"></div>
-                  <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
-                </div>
-              </div>
-              <div class="chart tall"><canvas id="unitReqChart"></canvas></div>
-              <div class="note">Sisa Belum Terbayar = Nilai Terkontrak − Realisasi Bayar per unit.</div>
-            </div>
-            <div class="box">
-              <h3>Sisa SKKO Belum Masuk Komitmen per Unit (Rp Miliar)</h3>
+              <h3>Sisa SKKO Belum Terkontrak per Unit (Rp Miliar)</h3>
               <div class="status-legend" style="margin:0 0 12px">
-                <span class="sl-bad"><i style="background:#B23A2E"></i>≥ Rp2,0 M</span>
-                <span class="sl-warn"><i style="background:#C9A227"></i>Rp1,0 – 2,0 M</span>
-                <span class="sl-good"><i style="background:#159A98"></i>&lt; Rp1,0 M</span>
+                <span class="sl-bad"><i style="background:#B23A2E"></i>≥ Rp5,0 M</span>
+                <span class="sl-warn"><i style="background:#C9A227"></i>Rp1,0 – 5,0 M</span>
+                <span class="sl-good"><i style="background:#159A98"></i>Rp0,0 – 1,0 M</span>
+                <span class="sl-neg"><i style="background:#000000"></i>&lt; Rp0,0 M (Kontrak &gt; SKKO)</span>
               </div>
+              <div class="note">Sisa SKKO = Nilai SKKO − Total Terkontrak per unit.</div>
               <div class="chart tall"><canvas id="unitSisaChart"></canvas></div>
             </div>
-          </div>
-
-          <div class="box">
-            <h3>Komposisi Realisasi Bayar per Unit</h3>
-            <div class="chart donut-big"><canvas id="unitDonutChart"></canvas></div>
-            <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
           </div>
 
           <div class="box">
@@ -1688,12 +1789,29 @@
           grp: { vis: [true, true, true, true] },
           stk: { vis: [true, true, true] },
           cmp: { vis: { ao: true, skko: true, commit: true, req: true, real: true, disb: true } },
-          ubar: { vis: [true, true, true] },
-          upct: { vis: [true, true] },
-          ureq: { vis: [true, true, true] }
+          ubar: { vis: [true, true, true, true, true] },
+          upct: { vis: [true, true] }
         };
 
         /* Toggle elemen array; tidak boleh mematikan semua seri */
+        /* Legend dicoret -> dropdown terkait menampilkan "Sesuai legend", sehingga memilih "Semua parameter"
+           dari daftar selalu memicu reset meski sebelumnya opsi itu sudah terpilih. */
+        const LEG_SEL = { disLeg: ['disSort', 'all'], cmpLeg: ['progSort', 'total'], stkLeg: ['stkSort', 'total'], ubarLeg: ['unitBarSort', 'all'], upctLeg: ['unitPctSort', 'all'] };
+        let legClickId = null;
+        function selVal(id, allVal) {
+          const sel = document.getElementById(id);
+          return sel.value === 'custom' ? (sel.dataset.prevVal || allVal) : sel.value;
+        }
+        function markLegCustom(legId, anyOff) {
+          const m = LEG_SEL[legId];
+          if (!m) return;
+          const sel = document.getElementById(m[0]);
+          if (sel.value !== 'custom') {
+            if (anyOff) { sel.dataset.prevVal = sel.value; sel.value = 'custom'; }
+          } else if (!anyOff && sel.dataset.prevVal === m[1]) {
+            sel.value = m[1];
+          }
+        }
         function togArr(a, i) {
           if (a[i] && a.filter(Boolean).length === 1) return false;
           a[i] = !a[i];
@@ -1716,8 +1834,11 @@
           el.innerHTML = items.map((it, i) => `<span data-i="${i}" class="${it.off ? 'off' : ''}"><i class="${it.dot ? 'dot' : ''}" style="background:${it.color};${it.outline ? `border:1.5px solid ${it.outline};` : ''}"></i>${it.label}</span>`).join('');
           el.onclick = e => {
             const s = e.target.closest('span[data-i]');
-            if (s) onToggle(+s.dataset.i);
+            if (!s) return;
+            legClickId = id;
+            try { onToggle(+s.dataset.i); } finally { legClickId = null; }
           };
+          if (legClickId === id) markLegCustom(id, items.some(it => it.off));
         }
 
         /* Pita zona warna */
@@ -1842,8 +1963,8 @@
             ctx.font = '700 11px Arial, Helvetica, sans-serif';
             ctx.fillStyle = C.pln; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
             last.data.forEach((el, i) => {
-              const t = dss.reduce((s, ds) => s + (ds.data[i] || 0), 0);
-              const txt = fmtJuta(t) + ' (' + (cfg.texts[i] || '') + ' dari total SKKO)';
+              const t = dss.reduce((s, ds, j) => s + (chart.isDatasetVisible(j) ? (ds.data[i] || 0) : 0), 0);
+              const txt = fmtMil(t) + ' (' + (cfg.texts[i] || '') + ')';
               ctx.fillText(txt, el.x + 6, el.y);
               stkLabelEnd[i] = el.x + 6 + ctx.measureText(txt).width;
             });
@@ -1885,6 +2006,26 @@
             if (chart.canvas.id === 'donutChart') hideAoDonutPopup();
           }
           chart.update('none');
+        }
+
+        /* Legend donut AO: legend tetap di posisinya; yang tercoret tampil pudar dan dicoret */
+        function syncAoLegend(chart, R) {
+          const grid = document.getElementById('aoDonutLegend');
+          const showBtn = document.getElementById('aoDonutShowAll');
+          if (!grid) return;
+          const dn = chart._aoPrograms || [];
+          const vis = dn.map((_, i) => chart.getDataVisibility(i));
+          const sig = vis.join(',');
+          if (chart._aoLegSig === sig) return;
+          chart._aoLegSig = sig;
+          const act = document.activeElement;
+          const focusI = act && act.closest && act.closest('#aoDonutLegend') && act.dataset ? act.dataset.i : null;
+          grid.innerHTML = dn.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${vis[i]}"${vis[i] ? '' : ' class="off"'}><i style="background:${d.color}"></i><span>${d.code} — ${d.name}</span></button>`).join('');
+          if (showBtn) showBtn.hidden = vis.every(Boolean);
+          if (focusI != null) {
+            const nb = grid.querySelector(`button[data-i="${focusI}"]`);
+            if (nb) nb.focus();
+          }
         }
 
         function drawDonutGlow(chart, ctx, arcs) {
@@ -1989,11 +2130,7 @@
                 inner,
                 colors
               };
-              document.querySelectorAll('#aoDonutLegend button').forEach(button => {
-                const visible = chart.getDataVisibility(+button.dataset.i);
-                button.classList.toggle('off', !visible);
-                button.setAttribute('aria-pressed', String(visible));
-              });
+              syncAoLegend(chart, R);
               ctx.save();
               drawDonutGlow(chart, ctx, arcs);
               ctx.restore();
@@ -2024,9 +2161,10 @@
             });
 
             const isProgram = chart.canvas.id === 'donutChart';
+            chart._sideMem = chart._sideMem || {};
             const fontSize = isProgram || chart.width < 260 ? 9 : chart.width < 400 ? 10 : 11, lineHeight = isProgram || chart.width < 260 ? 12 : chart.width < 400 ? 13 : 14;
             const W = chart.width, pad = 7;
-            const key = [W, H, cx, cy, R, ...L.map(o => `${o.s.toFixed(5)}:${o.e.toFixed(5)}:${o.vis}`)].join('|');
+            const key = [W, H, cx, cy, R, ...L.map(o => `${o.s.toFixed(5)}:${o.e.toFixed(5)}:${o.vis}` + (o.vis ? '' : ':' + (chart._sideMem[o.i] ? chart._sideMem[o.i].side + Math.round(chart._sideMem[o.i].ty) : '')))].join('|');
             ctx.save();
             ctx.font = `400 ${fontSize}px Arial, Helvetica, sans-serif`;
             if (chart._labelLayout?.key === key) {
@@ -2045,6 +2183,7 @@
               const candidates = L.map(o => {
                 const raw = String(labels[o.i]);
                 o.text = isProgram ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : raw;
+                if (!o.vis) return [];
                 const list = [];
                 const widths = isProgram ? [160, 115, 85, 65] : [125, 95, 70];
                 widths.forEach(maxWidth => {
@@ -2098,14 +2237,49 @@
                 });
                 return list.sort((a, b) => a.score - b.score);
               });
+              /* Label tercoret: satu kolom vertikal di tepi kiri/kanan grafik (tengah), sesuai sisi sebelum tercoret */
+              const hiddenFixed = [];
+              const hidO = L.filter(o => !o.vis);
+              if (hidO.length) {
+                const wrapW = Math.max(60, Math.min(160, W / 2 - R - pad - 10));
+                const hitems = hidO.map(o => {
+                  const mem = chart._sideMem[o.i] || { side: Math.cos(o.mid) >= 0 ? 'right' : 'left', ty: H / 2 };
+                  const lines = [];
+                  let line = '';
+                  o.text.split(/\s+/).forEach(word => {
+                    const next = line ? line + ' ' + word : word;
+                    if (line && ctx.measureText(next).width > wrapW) {
+                      lines.push(line);
+                      line = word;
+                    } else line = next;
+                  });
+                  if (line) lines.push(line);
+                  return { o, mem, lines, width: Math.max(...lines.map(s => ctx.measureText(s).width)) + 4, height: lines.length * lineHeight };
+                });
+                ['left', 'right'].forEach(side => {
+                  const g = hitems.filter(x => x.mem.side === side).sort((a, b) => a.mem.ty - b.mem.ty || a.o.i - b.o.i);
+                  if (!g.length) return;
+                  const gap = 4, total = g.reduce((s, x) => s + x.height, 0) + gap * (g.length - 1);
+                  let y = Math.max(pad, H / 2 - total / 2);
+                  g.forEach(x => {
+                    const xL = side === 'left' ? pad : W - pad - x.width;
+                    hiddenFixed.push({
+                      i: x.o.i, xL, xR: xL + x.width, yT: y, yB: y + x.height, p0: null, p1: null, vis: false,
+                      lines: x.lines, text: x.o.text, height: x.height, side, tx: xL + x.width / 2, ty: y + x.height / 2
+                    });
+                    y += x.height + gap;
+                  });
+                });
+              }
               let solution = null;
               for (let attempt = 0; attempt < 256 && !solution; attempt++) {
-                const order = L.map((o, i) => i).sort((a, b) => {
+                const order = L.map((o, i) => i).filter(i => L[i].vis).sort((a, b) => {
                   if (attempt === 0) return (L[a].e - L[a].s) - (L[b].e - L[b].s);
                   return Math.sin((a + 1) * (attempt + 3) * 12.9898) - Math.sin((b + 1) * (attempt + 3) * 12.9898);
                 });
-                const chosen = [];
+                const chosen = hiddenFixed.slice();
                 const result = [];
+                hiddenFixed.forEach(h => { result[h.i] = h; });
                 for (const i of order) {
                   let pick = null, best = Infinity;
                   for (const p of candidates[i]) {
@@ -2154,6 +2328,7 @@
             ctx.save();
             ctx.font = `400 ${fontSize}px Arial, Helvetica, sans-serif`;
             ctx.textBaseline = 'middle';
+            L.forEach(o => { if (o.vis && o.tx != null) chart._sideMem[o.i] = { side: o.tx >= cx ? 'right' : 'left', ty: o.ty }; });
             const st = { labels: [], arcs: L.map(o => ({ i: o.i, s: o.s, e: o.e, vis: o.vis })), cx, cy, R, inner, colors };
             const hot = chart._dhover ?? -1;
             L.forEach(o => {
@@ -2197,6 +2372,10 @@
             drawDonutGlow(chart, ctx, arcs);
             ctx.restore();
             chart._dfx = st;
+            if (chart.canvas.id === 'unitDonutChart') {
+              const sa = document.getElementById('unitDonutShowAll');
+              if (sa) sa.hidden = !arcs.some((a, i) => !chart.getDataVisibility(i));
+            }
           }
         };
 
@@ -2259,15 +2438,12 @@
           title.textContent = point.label;
           const row = document.createElement('div');
           row.className = 'popup-value';
-          const swatch = document.createElement('i');
-          swatch.className = 'popup-swatch';
           const popupColor = point.dataset.backgroundColor[point.dataIndex] || point.dataset.glowColors?.[point.dataIndex] || '#000000';
-          swatch.style.background = popupColor;
           box.style.backgroundColor = popupColor + '26';
           box.style.borderColor = popupColor + '99';
           const value = document.createElement('span');
-          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw);
-          row.append(swatch, value);
+          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw) + ' (' + pc(pct(point.raw, M(SUBS_REAL))) + ')';
+          row.append(value);
           box.replaceChildren(title, row);
           box.style.display = 'block';
           box.setAttribute('aria-hidden', 'false');
@@ -2438,16 +2614,12 @@
           const color = chart.data.datasets[0].backgroundColor[point.dataIndex] || C.pln;
           const skin = popupSkin(color);
           const title = document.createElement('strong');
-          title.textContent = point.label + ' — ' + chart._aoPrograms[point.dataIndex].name;
+          title.textContent = chart._aoPrograms[point.dataIndex].name;
           const row = document.createElement('div');
           row.className = 'popup-value';
-          const swatch = document.createElement('i');
-          swatch.className = 'popup-swatch';
           const value = document.createElement('span');
-          value.textContent = 'Nilai AO: ' + aoFmtM(point.raw) + ' (' + nfM.format(pct(point.raw * 1e9, T.ao)) + '% dari Nilai AO)';
-          swatch.style.background = skin.swatch;
-          swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-          row.append(swatch, value);
+          value.textContent = point.label + ': ' + aoFmtM(point.raw) + ' (' + pc(pct(point.raw * 1e9, T.ao)) + ')';
+          row.append(value);
           box.replaceChildren(title, row);
           box.style.backgroundColor = skin.hue;
           box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
@@ -2579,7 +2751,7 @@
               labels: ['Nilai AO', 'Nilai SKKO', 'Total Komitmen', 'Permintaan Bayar', 'Realisasi Bayar'],
               datasets: [{
                 data: [M(T.ao), M(T.skko), M(T.commit), M(T.req), M(T.real)],
-                backgroundColor: [C.pln, C.blue, C.teal, C.gold, C.greenL], borderRadius: 3, maxBarThickness: 32
+                backgroundColor: [C.pln, C.blue, C.teal, C.gold, C.greenL], borderRadius: 0, maxBarThickness: 32
               }]
             },
             options: {
@@ -2602,13 +2774,16 @@
           chart._aoPrograms = dn;
           const legend = document.getElementById('aoDonutLegend');
           legend.innerHTML = dn.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${d.color}"></i><span>${d.code} — ${d.name}</span></button>`).join('');
-          legend.onclick = e => {
+          const aoClick = e => {
             const button = e.target.closest('button[data-i]');
             if (!button) return;
             setDonutHover(chart, -1, null);
             chart.toggleDataVisibility(+button.dataset.i);
             chart.update('none');
           };
+          legend.onclick = aoClick;
+          chart._aoSide = null; chart._aoLegSig = null;
+          chart.update('none');
           const highlight = e => {
             const button = e.target.closest('button[data-i]');
             if (!button) return;
@@ -2775,7 +2950,7 @@
                   backgroundColor: list.map(d => d.color),
                   borderColor: list.map(d => d.color),
                   borderWidth: 1,
-                  borderRadius: 3,
+                  borderRadius: 0,
                   maxBarThickness: 30,
                   yAxisID: 'y1',
                   order: 2,
@@ -2788,7 +2963,7 @@
                   backgroundColor: list.map(d => d.color + '73'),
                   borderColor: list.map(d => d.color),
                   borderWidth: 1,
-                  borderRadius: 3,
+                  borderRadius: 0,
                   maxBarThickness: 30,
                   yAxisID: 'y1',
                   order: 2,
@@ -2934,9 +3109,9 @@
           const idxs = STK_SER.map((x, i) => i).filter(i => v[i]);
           const tot = d => idxs.reduce((s, i) => s + STK_SER[i].f(d), 0);
           const arr = [...PROG].filter(d => tot(d) > 0).sort((a, b) => tot(b) - tot(a));
-          const JUTA = 1e6;
-          const maxT = Math.max(1, ...arr.map(d => tot(d) / JUTA));
-          const totalSkko = T.skko;
+          const MILYAR = 1e9;
+          const maxT = Math.max(1, ...arr.map(d => tot(d) / MILYAR));
+          const totAll = arr.reduce((s, d) => s + tot(d), 0);
           mkChart('progStackChart', {
             type: 'bar',
             plugins: [stackTotalPlugin],
@@ -2944,7 +3119,7 @@
               labels: arr.map(d => d.code),
               datasets: idxs.map(i => ({
                 label: STK_SER[i].label,
-                data: arr.map(d => STK_SER[i].f(d) / JUTA),
+                data: arr.map(d => STK_SER[i].f(d) / MILYAR),
                 backgroundColor: STK_SER[i].color,
                 borderRadius: 0
               }))
@@ -2954,13 +3129,13 @@
               layout: { padding: { right: 230 } },
               plugins: {
                 legend: { display: false },
-                stackTotal: { enabled: idxs.length > 1, texts: arr.map(d => pc(pct(tot(d), totalSkko))) },
+                stackTotal: { enabled: true, texts: arr.map(d => pc(pct(tot(d), totAll))) },
                 tooltip: {
                   position: 'stackOutside', xAlign: 'left', yAlign: 'center', caretSize: 7, caretPadding: 2,
                   callbacks: {
                     label: c => {
                       const d = arr[c.dataIndex];
-                      return c.dataset.label + ': ' + fmtJuta(c.raw) + ' (' + pc(c.raw / (d.skko / JUTA) * 100) + ' dari SKKO)';
+                      return c.dataset.label + ': ' + fmtMil(c.raw) + ' (' + pc(c.raw / (tot(d) / MILYAR) * 100) + ')';
                     }
                   }
                 }
@@ -2976,14 +3151,14 @@
                 y: {
                   stacked: true,
                   grid: { display: false },
-                  ticks: { color: C.pln, font: { size: 11, weight: '700' } }
+                  ticks: { color: C.pln, font: { size: 11, weight: '400' } }
                 }
               }
             }
           });
           setLeg('stkLeg', STK_SER.map((x, i) => ({ label: x.label, color: x.color, off: !v[i] })), i => { if (togArr(S.stk.vis, i)) renderStack(); });
           document.getElementById('progStackNote').textContent =
-            'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKO = Nilai SKKO − Total Komitmen. Angka di ujung batang adalah nilai SKKO program yang sedang ditampilkan. Angka % di ujung batang adalah nilai SKKO program dibandingkan total nilai SKKO keseluruhan program, sedangkan % pada tooltip setiap batang adalah nilai batang dibandingkan nilai SKKO program.';
+            'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKO = Nilai SKKO − Total Komitmen. Angka di ujung batang adalah total batang atau tumpukan batang program yang sedang ditampilkan, dengan persentase terhadap total seluruh program. Persentase pada tooltip setiap batang adalah nilai batang dibandingkan total tumpukan batang program tersebut.';
         }
 
         const PM = {
@@ -3017,7 +3192,7 @@
         };
 
         function renderProgCompare() {
-          const sel = document.getElementById('progSort').value;
+          const sel = selVal('progSort', 'total');
           const selM = PM[sel === 'total' ? 'skko' : sel];
           const vis = S.cmp.vis;
           const arr = [...PROG].sort((a, b) => b[selM.f] - a[selM.f]);
@@ -3047,7 +3222,7 @@
             const base = { label: PM[m].label, data: arr.map(d => mv(m, d)) };
             if (PM[m].unit === 'M') return {
               ...base, type: 'bar', backgroundColor: PM[m].color, borderColor: PM[m].color,
-              borderWidth: 1, borderRadius: 3, maxBarThickness: 30, yAxisID: 'y1', order: 2
+              borderWidth: 1, borderRadius: 0, maxBarThickness: 30, yAxisID: 'y1', order: 2
             };
             return {
               ...base, type: 'line', showLine: false, pointStyle: 'circle',
@@ -3058,7 +3233,7 @@
             };
           });
           const scales = {
-            x: { grid: { display: false }, ticks: { color: C.pln, font: { size: 11, weight: '700' } } },
+            x: { grid: { display: false }, ticks: { color: C.pln, font: { size: 11, weight: '400' } } },
             y: {
               display: hasPct, position: 'left', min: 0, max: 120, grid: { color: C.grid },
               ticks: { stepSize: 20, callback: v => v + '%' }, title: { display: true, text: '% Realisasi' }
@@ -3131,55 +3306,69 @@
         }
 
         /* ================= UNIT TAB ================= */
+        const UNIT_ABBR = {'UP3 Kudus':'UP3 KDS','UP3 Semarang':'UP3 SMG','UP3 Pekalongan':'UP3 PKL','UP3 Tegal':'UP3 TGL','UP3 Grobogan':'UP3 GBO','UP3 Purwokerto':'UP3 PWT','UP3 Cilacap':'UP3 CLP','UP3 Magelang':'UP3 MGL','UP3 Klaten':'UP3 KLT','UP3 Salatiga':'UP3 SLT','UP3 Sukoharjo':'UP3 SKH','UP3 Surakarta':'UP3 SKA','UP3 Yogyakarta':'UP3 YGY','UP2D Jawa Tengah':'UP2D JATENG'};
+        /* SKKO vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (batang tegak bertumpuk; mengikuti grafik investasi) */
         const UBAR_SER = [
-          { k: 'skko', label: 'Nilai SKKO', color: C.pln + '55', border: C.pln, f: d => M(d.skko) },
-          { k: 'commit', label: 'Total Komitmen', color: C.gold, f: d => M(d.commit) },
-          { k: 'real', label: 'Realisasi Bayar', color: C.greenL, f: d => M(d.real) }
+          { k: 'skko', label: 'Nilai SKKO', color: '#0B2E4F', stack: 'skko', f: d => M(d.skko) },
+          { k: 'terk', label: 'Total Terkontrak', color: '#B8860B', stack: 'terk', f: d => M(d.terkVal) },
+          { k: 'sisaKon', label: 'Sisa Belum Terkontrak', color: '#B8860B80', stack: 'terk', f: d => M(Math.max(d.skko - d.terkVal, 0)) },
+          { k: 'real', label: 'Realisasi Bayar', color: '#0B6E6E', stack: 'bayar', f: d => M(d.real) },
+          { k: 'sisa', label: 'Sisa Belum Terbayar', color: '#0B6E6E80', stack: 'bayar', f: d => M(Math.max(d.sisaBayar, 0)) }
         ];
+        /* Urutan batang: nilai parameter pertama yang tampil; jika tumpukan, dijumlahkan seluruh tumpukan yang tampil */
+        function unitBarSortValue(d, v) {
+          const first = UBAR_SER.findIndex((x, i) => v[i]);
+          if (first < 0) return M(d.skko);
+          const stk = UBAR_SER[first].stack;
+          return UBAR_SER.reduce((s, x, i) => s + (v[i] && x.stack === stk ? x.f(d) : 0), 0);
+        }
         function renderUnitBar() {
-          const key = document.getElementById('unitBarSort').value;
           const v = S.ubar.vis;
-          const arr = [...SUBS].sort((a, b) => b[key] - a[key]);
+          const arr = [...SUBS].sort((a, b) => unitBarSortValue(b, v) - unitBarSortValue(a, v));
           mkChart('unitBarChart', {
             type: 'bar',
             data: {
-              labels: arr.map(d => short(d.name)),
+              labels: arr.map(d => UNIT_ABBR[d.name] || d.name),
               datasets: UBAR_SER.map((x, i) => ({
-                label: x.label,
-                data: arr.map(x.f),
-                backgroundColor: x.color,
-                borderColor: x.border || x.color,
-                borderWidth: x.border ? 1 : 0,
-                borderRadius: 3,
-                maxBarThickness: 22,
-                hidden: !v[i]
+                label: x.label, data: arr.map(x.f), stack: x.stack,
+                backgroundColor: x.color, borderColor: x.color, borderWidth: 0,
+                borderRadius: 0,
+                borderSkipped: false, maxBarThickness: 22, hidden: !v[i]
               }))
             },
             options: {
-              indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+              responsive: true, maintainAspectRatio: false,
               plugins: {
                 legend: { display: false },
-                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fmtMil(c.raw) } }
+                tooltip: {
+                  callbacks: {
+                    label: c => {
+                      const d = arr[c.dataIndex], k = UBAR_SER[c.datasetIndex].k, t = fmtMil(c.raw);
+                      if (k === 'skko') return c.dataset.label + ': ' + t + ' (100%)';
+                      if (k === 'terk') return c.dataset.label + ': ' + t + ' (' + pc(pct(d.terkVal, d.skko)) + ' dari SKKO)';
+                      if (k === 'sisaKon') return c.dataset.label + ': ' + t + ' (' + pc(pct(d.skko - d.terkVal, d.skko)) + ' dari SKKO)';
+                      if (k === 'real') return c.dataset.label + ': ' + t + ' (' + pc(pct(d.real, d.terkVal)) + ' dari Terkontrak)';
+                      return c.dataset.label + ': ' + t + ' (' + pc(pct(Math.max(d.sisaBayar, 0), d.terkVal)) + ' dari Terkontrak)';
+                    }
+                  }
+                }
               },
               scales: {
-                x: { grid: { color: C.grid }, ticks: { callback: t => t.toLocaleString('id-ID') } },
-                y: {
-                  grid: { display: false },
-                  ticks: { color: C.pln, font: { size: 10.5, weight: '400' } }
-                }
+                x: { stacked: true, grid: { display: false }, ticks: { color: C.pln, font: { size: 10.5, weight: '400' } } },
+                y: { stacked: true, beginAtZero: true, grid: { color: C.grid }, ticks: { callback: t => t.toLocaleString('id-ID') } }
               }
             }
           });
-          setLeg('ubarLeg', UBAR_SER.map((x, i) => ({ label: x.label, color: x.border || x.color, off: !v[i] })), i => { if (togArr(S.ubar.vis, i)) renderUnitBar(); });
+          setLeg('ubarLeg', UBAR_SER.map((x, i) => ({ label: x.label, color: x.color, off: !v[i] })), i => { if (togArr(S.ubar.vis, i)) renderUnitBar(); });
         }
 
         function renderUnitPct() {
-          const key = document.getElementById('unitPctSort').value;
-          const get = d => key === 'pctKon' ? d.commitPct : d.disb;
+          const key = selVal('unitPctSort', 'all');
+          const get = d => key === 'pctRb' ? d.disb : pct(d.terkVal, d.skko);
           const arr = [...SUBS].sort((a, b) => get(b) - get(a));
           const v = S.upct.vis;
           const SER = [
-            { label: '% Komitmen thd SKKO', color: C.pln, f: d => +d.commitPct.toFixed(2) },
+            { label: '% Terkontrak thd SKKO', color: C.pln, f: d => +pct(d.terkVal, d.skko).toFixed(2) },
             { label: '% Realisasi thd SKKO', color: C.greenL, f: d => +d.disb.toFixed(2) }
           ];
           mkChart('unitPctChart', {
@@ -3190,7 +3379,7 @@
                 label: x.label,
                 data: arr.map(x.f),
                 backgroundColor: x.color,
-                borderRadius: 3,
+                borderRadius: 0,
                 maxBarThickness: 14,
                 hidden: !v[i]
               }))
@@ -3213,72 +3402,24 @@
           setLeg('upctLeg', SER.map((x, i) => ({ label: x.label, color: x.color, off: !v[i] })), i => { if (togArr(S.upct.vis, i)) renderUnitPct(); });
         }
 
-        const UREQ_SER = [
-          { k: 'req', label: 'Permintaan Bayar', color: C.gold, f: d => M(d.req) },
-          { k: 'real', label: 'Realisasi Bayar', color: C.greenL, f: d => M(d.real) },
-          { k: 'sisa', label: 'Sisa Belum Terbayar', color: C.red + '99', f: d => M(Math.max(d.sisaBayar, 0)) }
-        ];
-        function renderUnitReq() {
-          const key = document.getElementById('ureqSort').value;
-          const v = S.ureq.vis;
-          const sumV = d => UREQ_SER.reduce((s, x, i) => s + (v[i] ? x.f(d) : 0), 0);
-          const single = d => {
-            const x = UREQ_SER.find(s => s.k === key);
-            return x ? x.f(d) : 0;
-          };
-          const sorter = key === 'all' ? sumV : single;
-          const arr = [...SUBS].sort((a, b) => sorter(b) - sorter(a));
-          mkChart('unitReqChart', {
-            type: 'bar',
-            data: {
-              labels: arr.map(d => short(d.name)),
-              datasets: UREQ_SER.map((x, i) => ({
-                label: x.label,
-                data: arr.map(x.f),
-                backgroundColor: x.color,
-                borderRadius: 3,
-                maxBarThickness: 18,
-                hidden: !v[i]
-              }))
-            },
-            options: {
-              indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-              plugins: {
-                legend: { display: false },
-                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fmtMil(c.raw) } }
-              },
-              scales: {
-                x: { grid: { color: C.grid }, ticks: { callback: t => t.toLocaleString('id-ID') } },
-                y: {
-                  grid: { display: false },
-                  ticks: { color: C.pln, font: { size: 10.5, weight: '400' } }
-                }
-              }
-            }
-          });
-          setLeg('ureqLeg', UREQ_SER.map((x, i) => ({ label: x.label, color: x.color, off: !v[i] })), i => { if (togArr(S.ureq.vis, i)) renderUnitReq(); });
-        }
-
         function renderUnitSisa() {
-          const arr = [...SUBS].sort((a, b) => b.sisa - a.sisa);
+          const sisaOf = d => d.skko - d.terkVal;
+          const arr = [...SUBS].sort((a, b) => sisaOf(b) - sisaOf(a));
           mkChart('unitSisaChart', {
             type: 'bar',
             data: {
               labels: arr.map(d => short(d.name)), datasets: [{
-                label: 'Sisa SKKO', data: arr.map(d => M(d.sisa)),
-                backgroundColor: arr.map(d => d.sisa >= 2e9 ? C.red : (d.sisa >= 1e9 ? C.amber : C.greenL)), borderRadius: 3, maxBarThickness: 18
+                label: 'Sisa SKKO Belum Terkontrak', data: arr.map(d => M(sisaOf(d))),
+                backgroundColor: arr.map(d => M(sisaOf(d)) < 0 ? '#000000' : (M(sisaOf(d)) >= 5 ? C.red : (M(sisaOf(d)) >= 1 ? C.amber : C.greenL))),
+                borderRadius: 0, maxBarThickness: 18
               }]
             },
             options: {
               indexAxis: 'y', responsive: true, maintainAspectRatio: false,
               plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Sisa SKKO: ' + fmtMil(c.raw) } } },
               scales: {
-                x: {
-                  min: 0,
-                  grid: { color: C.grid },
-                  ticks: { callback: t => t.toLocaleString('id-ID') }
-                },
-                y: { grid: { display: false } }
+                x: { grid: { color: C.grid }, ticks: { callback: t => t.toLocaleString('id-ID') } },
+                y: { grid: { display: false }, ticks: { color: C.pln, font: { size: 10.5, weight: '400' } } }
               }
             }
           });
@@ -3507,7 +3648,10 @@
           renderStack();
         });
         renderProgCompare();
-        document.getElementById('progSort').addEventListener('change', () => renderProgCompare());
+        document.getElementById('progSort').addEventListener('change', e => {
+          if (e.target.value === 'total') PM_ORDER.forEach(m => S.cmp.vis[m] = true);
+          renderProgCompare();
+        });
         renderProgList(document.getElementById('progListSort').value);
         document.getElementById('progListSort').addEventListener('change', e => renderProgList(e.target.value));
         renderProgTable();
@@ -3516,28 +3660,37 @@
         renderUnitBar();
         document.getElementById('unitBarSort').addEventListener('change', e => {
           const v = e.target.value;
-          UBAR_SER.forEach((x, i) => S.ubar.vis[i] = (x.k === v));
+          UBAR_SER.forEach((x, i) => S.ubar.vis[i] = (v === 'all') ? true : (x.k === v));
           renderUnitBar();
         });
         renderUnitPct();
         document.getElementById('unitPctSort').addEventListener('change', e => {
           const v = e.target.value;
-          S.upct.vis = [v === 'pctKon', v === 'pctRb'];
+          S.upct.vis = v === 'all' ? [true, true] : [v === 'pctKon', v === 'pctRb'];
           renderUnitPct();
-        });
-        renderUnitReq();
-        document.getElementById('ureqSort').addEventListener('change', e => {
-          const v = e.target.value;
-          UREQ_SER.forEach((x, i) => S.ureq.vis[i] = (v === 'all') ? true : (x.k === v));
-          renderUnitReq();
         });
         renderUnitSisa();
         renderUnitDonut();
+        document.getElementById('unitDonutShowAll').addEventListener('click', () => {
+          const c = charts.unitDonutChart;
+          if (!c) return;
+          c.data.labels.forEach((_, i) => { if (!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+          setDonutHover(c, -1, null);
+          c.update();
+        });
+        document.getElementById('aoDonutShowAll').addEventListener('click', () => {
+          const c = charts.donutChart;
+          if (!c) return;
+          c.data.labels.forEach((_, i) => { if (!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+          setDonutHover(c, -1, null);
+          c.update('none');
+        });
         renderUnitTable();
 
         renderAnalisis();
 
         document.querySelectorAll('table').forEach(makeTableSortable);
+
       })();
     </script>
   </body>

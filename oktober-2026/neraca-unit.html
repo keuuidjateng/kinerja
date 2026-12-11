@@ -86,6 +86,7 @@ button,select,input{font-family:inherit}
 .filter-grid{display:grid;grid-template-columns:minmax(240px,380px);gap:12px}
 .field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--grey);font-weight:700;margin-bottom:6px}
 select{width:100%;border:1px solid #CCD3DB;background:#fff;border-radius:4px;padding:10px 11px;color:var(--navy-d);outline:none;cursor:pointer;font-weight:700}
+select option,.chart-toolbar select option{font-weight:400!important}
 select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
 
 /* ---------- GRID / BOX ---------- */
@@ -103,8 +104,8 @@ select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
 .box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .box-head h3{margin:0}
 .chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
-.chart-toolbar label{font-size:12px;font-weight:700;color:var(--grey);white-space:nowrap}
-.chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px}
+.chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
+.chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;font-weight:400}
 .box-head .chart-toolbar{margin:0}
 .ctrl-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
 .ctrl-row .chart-toolbar{margin:0}
@@ -126,18 +127,24 @@ select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
 .ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
 .ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
 .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- POP-UP (donut & batang stack), mengikuti lr-unit.html ---------- */
 .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
 .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
-.ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:700}
-.ai-donut-popup .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
+.ai-donut-popup .popup-value{display:block;font-weight:400}
+/* Tombol "Tampilkan Semua" (donut): hanya muncul saat ada legend yang tercoret */
+.donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+/* hover: transparan 70% (opasitas 30%), teks gelap agar kontras */
+.donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+.donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.donut-showall[hidden]{display:none}
 
-/* ---------- STACK (infografis komposisi) ---------- */
+/* ---------- STACK (struktur posisi keuangan) ---------- */
 .stack-title{font-weight:700;color:var(--navy-d);font-size:13px;margin:14px 0 2px}
 .stack{display:flex;height:28px;border-radius:3px;overflow:hidden;background:#E8EBEF;margin:6px 0 10px}
 .seg{height:100%;transition:width .4s}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.legend em{font-style:normal;color:var(--grey);font-size:11px}
 
 /* ---------- TABLE ---------- */
 .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:4px}
@@ -279,7 +286,7 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
     </div>
 
     <div class="box">
-      <h3>Infografis Struktur Posisi Keuangan</h3>
+      <h3>Struktur Posisi Keuangan</h3>
       <div class="stack-title">Struktur Aktiva</div>
       <div id="stackAktiva"></div>
       <div class="stack-title">Struktur Pasiva</div>
@@ -368,7 +375,10 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
         <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
       </div>
       <div class="box">
-        <h3>Perbandingan Sumber Aset</h3>
+        <div class="box-head">
+          <h3>Perbandingan Sumber Aset</h3>
+          <div class="chart-toolbar"><label for="asetBarSort">Urutkan</label><select id="asetBarSort" data-chart="asetBarChart"></select></div>
+        </div>
         <div class="leg-wrap">
           <div class="leg" id="asetBarLeg"></div>
           <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
@@ -381,14 +391,7 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Total Aset per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="unitAssetChartSort">Urutkan berdasarkan:</label>
-            <select id="unitAssetChartSort" data-chart="unitAssetChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="unitAssetChartSort">Urutkan</label><select id="unitAssetChartSort" data-chart="unitAssetChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="unitAssetChart"></canvas></div>
       </div>
@@ -398,70 +401,35 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Aset Tetap Netto per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="srcFixedSort">Urutkan berdasarkan:</label>
-            <select id="srcFixedSort" data-chart="srcFixed">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="srcFixedSort">Urutkan</label><select id="srcFixedSort" data-chart="srcFixed"></select></div>
         </div>
         <div class="chart tall"><canvas id="srcFixed"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Pekerjaan Dalam Pelaksanaan per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="srcPdpSort">Urutkan berdasarkan:</label>
-            <select id="srcPdpSort" data-chart="srcPdp">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="srcPdpSort">Urutkan</label><select id="srcPdpSort" data-chart="srcPdp"></select></div>
         </div>
         <div class="chart tall"><canvas id="srcPdp"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Properti Investasi per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="srcPropSort">Urutkan berdasarkan:</label>
-            <select id="srcPropSort" data-chart="srcProp">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="srcPropSort">Urutkan</label><select id="srcPropSort" data-chart="srcProp"></select></div>
         </div>
         <div class="chart tall"><canvas id="srcProp"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Aset Tidak Lancar Lain per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="srcNcaSort">Urutkan berdasarkan:</label>
-            <select id="srcNcaSort" data-chart="srcNca">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="srcNcaSort">Urutkan</label><select id="srcNcaSort" data-chart="srcNca"></select></div>
         </div>
         <div class="chart tall"><canvas id="srcNca"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Aset Lancar per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="srcCurrentSort">Urutkan berdasarkan:</label>
-            <select id="srcCurrentSort" data-chart="srcCurrent">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="srcCurrentSort">Urutkan</label><select id="srcCurrentSort" data-chart="srcCurrent"></select></div>
         </div>
         <div class="chart tall"><canvas id="srcCurrent"></canvas></div>
       </div>
@@ -471,14 +439,7 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Piutang Usaha per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="receivableUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="receivableUnitChartSort" data-chart="receivableUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="receivableUnitChartSort">Urutkan</label><select id="receivableUnitChartSort" data-chart="receivableUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="receivableUnitChart"></canvas></div>
       </div>
@@ -530,7 +491,10 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
         <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
       </div>
       <div class="box">
-        <h3>Perbandingan Sumber Pendanaan</h3>
+        <div class="box-head">
+          <h3>Perbandingan Sumber Pendanaan</h3>
+          <div class="chart-toolbar"><label for="elBarSort">Urutkan</label><select id="elBarSort" data-chart="elBarChart"></select></div>
+        </div>
         <div class="leg-wrap">
           <div class="leg" id="elBarLeg"></div>
           <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
@@ -543,14 +507,7 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Total Ekuitas &amp; Liabilitas per Unit (Total Pasiva)</h3>
-          <div class="chart-toolbar">
-            <label for="pasivaUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="pasivaUnitChartSort" data-chart="pasivaUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="pasivaUnitChartSort">Urutkan</label><select id="pasivaUnitChartSort" data-chart="pasivaUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="pasivaUnitChart"></canvas></div>
       </div>
@@ -560,56 +517,28 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Ekuitas per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="eqUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="eqUnitChartSort" data-chart="eqUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="eqUnitChartSort">Urutkan</label><select id="eqUnitChartSort" data-chart="eqUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="eqUnitChart"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Akun Antar Satuan Administrasi per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="interUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="interUnitChartSort" data-chart="interUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="interUnitChartSort">Urutkan</label><select id="interUnitChartSort" data-chart="interUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="interUnitChart"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Liabilitas Jangka Panjang per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="ljpUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="ljpUnitChartSort" data-chart="ljpUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="ljpUnitChartSort">Urutkan</label><select id="ljpUnitChartSort" data-chart="ljpUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="ljpUnitChart"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Liabilitas Jangka Pendek per Unit</h3>
-          <div class="chart-toolbar">
-            <label for="ljkUnitChartSort">Urutkan berdasarkan:</label>
-            <select id="ljkUnitChartSort" data-chart="ljkUnitChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="ljkUnitChartSort">Urutkan</label><select id="ljkUnitChartSort" data-chart="ljkUnitChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="ljkUnitChart"></canvas></div>
       </div>
@@ -619,28 +548,14 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
       <div class="box">
         <div class="box-head">
           <h3>Rincian Liabilitas Jangka Panjang</h3>
-          <div class="chart-toolbar">
-            <label for="liabPanjangSort">Urutkan berdasarkan:</label>
-            <select id="liabPanjangSort" data-chart="liabPanjangChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="liabPanjangSort">Urutkan</label><select id="liabPanjangSort" data-chart="liabPanjangChart"></select></div>
         </div>
         <div class="chart"><canvas id="liabPanjangChart"></canvas></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Rincian Liabilitas Jangka Pendek</h3>
-          <div class="chart-toolbar">
-            <label for="liabPendekSort">Urutkan berdasarkan:</label>
-            <select id="liabPendekSort" data-chart="liabPendekChart">
-              <option value="terbesar">Nilai (terbesar ke terkecil)</option>
-              <option value="terkecil">Nilai (terkecil ke terbesar)</option>
-              <option value="nama">Nama (A ke Z)</option>
-            </select>
-          </div>
+          <div class="chart-toolbar"><label for="liabPendekSort">Urutkan</label><select id="liabPendekSort" data-chart="liabPendekChart"></select></div>
         </div>
         <div class="chart tall"><canvas id="liabPendekChart"></canvas></div>
       </div>
@@ -681,7 +596,10 @@ tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy
     </div>
 
     <div class="box">
-      <h3>Rasio Lancar per Unit</h3>
+      <div class="box-head">
+        <h3>Rasio Lancar per Unit</h3>
+        <div class="chart-toolbar"><label for="rasioSort">Urutkan</label><select id="rasioSort" data-chart="rasioChart"></select></div>
+      </div>
       <div class="leg-wrap">
         <div class="leg" id="rasioChartLeg"></div>
         <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
@@ -792,7 +710,7 @@ function wrapLbl(s){
   const h=Math.ceil(w.length/2);
   return [w.slice(0,h).join(" "), w.slice(h).join(" ")];
 }
-const xTicksFlat={font:{size:10},maxRotation:0,minRotation:0,autoSkip:false};
+const xTicksFlat={font:{size:10,weight:"normal"},maxRotation:0,minRotation:0,autoSkip:false};
 
 /* ==========================================================
    CHART HELPERS
@@ -954,16 +872,19 @@ const donutFx={
       cx:a0.x, cy:a0.y, R:a0.outerRadius, inner:a0.innerRadius
     };
     const legEl=document.getElementById(chart.canvas.dataset.legend||'');
+    let anyHidden=false;
     if(legEl) legEl.querySelectorAll('button').forEach(button=>{
       const visible=chart.getDataVisibility(+button.dataset.i);
+      anyHidden=anyHidden||!visible;
       button.classList.toggle('off',!visible);
       button.setAttribute('aria-pressed',String(visible));
     });
+    if(chart._showAll) chart._showAll.hidden=!anyHidden;
     const ctx=chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
   }
 };
 
-/* ---------- warna pop-up & kontras teks ---------- */
+/* ---------- warna pop-up & kontras teks (sama dengan lr-unit.html) ---------- */
 const ALPHA_POPUP=0.75;
 const hexRgb=h=>{
   h=String(h).replace('#','');
@@ -979,18 +900,17 @@ const lumHex=h=>{
   return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
 };
 const contrastHex=(a,b)=>{const l1=lumHex(a),l2=lumHex(b);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);};
-
 const VEILS=[0,0.06,0.12,0.18,0.24,0.30,0.36,0.42];
-const POPUP_BASE_BACKDROPS=['#FFFFFF','#E8EEF5','#000000','#20304A'];
-function popupSkin(color,extras){
+
+function popupSkin(color,colors){
   const white='#FFFFFF', ink='#081E36';
-  const backdrops=POPUP_BASE_BACKDROPS.concat((extras||[]).map(String));
+  const BACKDROPS=['#FFFFFF','#E8EEF5','#E3F1F0','#F8F1DC','#000000','#20304A'].concat(colors||[]);
   const wajah=(veil,veilHex,bg)=>{const dasar=mixHex(bg,color,ALPHA_POPUP);return veil?mixHex(dasar,veilHex,veil):dasar;};
   let out=null;
   [[ink,white],[white,ink]].forEach(pair=>{
     const txt=pair[0], veilHex=pair[1];
     for(const v of VEILS){
-      const min=Math.min(...backdrops.map(bg=>contrastHex(wajah(v,veilHex,bg),txt)));
+      const min=Math.min(...BACKDROPS.map(bg=>contrastHex(wajah(v,veilHex,bg),txt)));
       if(min>=4.5){
         if(!out||v<out.veil||(v===out.veil&&min>out.gain)) out={text:txt,veilHex,veil:v,gain:min};
         break;
@@ -1002,16 +922,37 @@ function popupSkin(color,extras){
     hue:rgbaStr(color,ALPHA_POPUP),
     text:out.text,
     veil:out.veil?rgbaStr(out.veilHex,out.veil):null,
-    edge:mixHex(wajah(out.veil,out.veilHex,'#FFFFFF'),out.text,0.65),
-    swatch:mixHex(wajah(out.veil,out.veilHex,'#FFFFFF'),out.text,0.8)
+    edge:mixHex(wajah(out.veil,out.veilHex,'#FFFFFF'),out.text,0.65)
   };
 }
 
-function hideAiDonutPopup(){
-  const box=document.getElementById('aiDonutPopup');
-  if(box){ box.style.display='none'; box.setAttribute('aria-hidden','true'); }
+/* Menerapkan warna pop-up dan menempatkannya di dekat titik acuan (di atas, bawah, kanan, atau kiri) */
+function applyPopupSkin(box,skin){
+  box.style.backgroundColor=skin.hue;
+  box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
+  box.style.color=skin.text;
+  box.style.borderColor=skin.edge;
 }
-function externalAiDonutTooltip({chart,tooltip}){
+function placePopup(box,ax,ay){
+  const vw=document.documentElement.clientWidth, vh=window.innerHeight;
+  box.style.maxWidth=Math.max(120,Math.min(250,vw-16))+'px';
+  box.style.display='block'; box.setAttribute('aria-hidden','false');
+  const w=box.offsetWidth,h=box.offsetHeight,gap=12;
+  const clampN=(n,max)=>Math.max(8,Math.min(max,n));
+  const choices=[
+    {side:'above',x:clampN(ax-w/2,vw-w-8),y:clampN(ay-h-gap,vh-h-8)},
+    {side:'below',x:clampN(ax-w/2,vw-w-8),y:clampN(ay+gap,vh-h-8)},
+    {side:'right',x:clampN(ax+gap,vw-w-8),y:clampN(ay-h/2,vh-h-8)},
+    {side:'left',x:clampN(ax-w-gap,vw-w-8),y:clampN(ay-h/2,vh-h-8)}
+  ];
+  const fits=q=>q.x>=8&&q.y>=8&&q.x+w<=vw-8&&q.y+h<=vh-8;
+  const position=choices.find(fits)||choices[0];
+  box.style.left=position.x+'px';
+  box.style.top=position.y+'px';
+  box.dataset.side=position.side;
+}
+
+function getDonutPopup(){
   let box=document.getElementById('aiDonutPopup');
   if(!box){
     box=document.createElement('div');
@@ -1023,47 +964,34 @@ function externalAiDonutTooltip({chart,tooltip}){
     window.addEventListener('scroll',reposition,true);
     window.addEventListener('resize',reposition);
   }
+  return box;
+}
+function hideAiDonutPopup(){
+  const box=document.getElementById('aiDonutPopup');
+  if(box){ box.style.display='none'; box.setAttribute('aria-hidden','true'); }
+}
+function externalAiDonutTooltip({chart,tooltip}){
+  const box=getDonutPopup();
   box._chartRef=chart;
   const point=tooltip.dataPoints && tooltip.dataPoints[0];
   if((chart._dhover ?? -1)<0 || !point || chart.canvas.offsetParent===null){
     box.style.display='none'; box.setAttribute('aria-hidden','true'); return;
   }
   const ds=chart.data.datasets[0];
-  const color=ds.backgroundColor[point.dataIndex]||C.pln;
-  const skin=popupSkin(color,ds.backgroundColor);
+  const colors=ds.backgroundColor;
+  const color=colors[point.dataIndex]||C.pln;
+  const skin=popupSkin(color,colors);
   const tot=ds.data.reduce((s,x)=>s+Math.abs(+x||0),0);
   const share=tot?' ('+fmt2(Math.abs(+point.raw||0)/tot*100)+'%)':'';
   const title=document.createElement('strong');
-  title.textContent=point.label;
-  const row=document.createElement('div'); row.className='popup-value';
-  const swatch=document.createElement('i'); swatch.className='popup-swatch';
-  const value=document.createElement('span');
-  value.textContent=shortRp(point.raw)+share;
-  swatch.style.background=skin.swatch;
-  swatch.style.boxShadow='inset 0 0 0 1px '+skin.edge;
-  row.append(swatch,value);
+  title.textContent=currentUnit;
+  const row=document.createElement('div');
+  row.className='popup-value';
+  row.textContent=point.label+': '+shortRp(point.raw)+share;
   box.replaceChildren(title,row);
-  box.style.backgroundColor=skin.hue;
-  box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
-  box.style.color=skin.text;
-  box.style.borderColor=skin.edge;
-  box.style.display='block'; box.setAttribute('aria-hidden','false');
-  const r=chart.canvas.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
-  box.style.maxWidth=Math.max(120,Math.min(250,vw-16))+'px';
-  const w=box.offsetWidth,h=box.offsetHeight,gap=12;
-  const clampN=n=>Math.max(8,Math.min(vw-w-8,Math.max(8,n)));
-  const cx=r.left+tooltip.caretX,cy=r.top+tooltip.caretY;
-  const choices=[
-    {side:'above',x:clampN(cx-w/2),y:clampN(cy-h-gap)},
-    {side:'below',x:clampN(cx-w/2),y:clampN(cy+gap)},
-    {side:'right',x:clampN(cx+gap),y:clampN(cy-h/2)},
-    {side:'left',x:clampN(cx-w-gap),y:clampN(cy-h/2)}
-  ];
-  const fits=q=>q.x>=8&&q.y>=8&&q.x+w<=vw-8&&q.y+h<=vh-8;
-  const position=choices.find(fits)||choices[0];
-  box.style.left=position.x+'px';
-  box.style.top=position.y+'px';
-  box.dataset.side=position.side;
+  applyPopupSkin(box,skin);
+  const r=chart.canvas.getBoundingClientRect();
+  placePopup(box,r.left+tooltip.caretX,r.top+tooltip.caretY);
 }
 
 /* Plugin: sorot batang terpilih dengan pendar dan label nilai di ujung batang */
@@ -1119,12 +1047,32 @@ const charts={};
 const chartColors=[C.pln,C.gold,C.teal,C.red,'#6B7280',C.pln2,'#7A8B99','#9A7D18'];
 function killChart(id){ if(charts[id]) charts[id].destroy(); }
 
-/* ----------  DROPDOWN "URUTKAN BERDASARKAN" GRAFIK BATANG  ---------- */
+/* ----------  DROPDOWN "URUTKAN" GRAFIK  ---------- */
 const SORT_MODE={};
 const BAR_REG={};
 const HB_REG={};
 const LEG_EL={asetBarChart:'asetBarLeg',elBarChart:'elBarLeg',rasioChart:'rasioChartLeg'};
 const LEGHIDE={};
+/* Isi semua drop menu "Urutkan": "Semua parameter" selalu di urutan pertama */
+const SORT_OPTS='<option value="all">Semua parameter</option>'+
+  '<option value="terbesar">Nilai (terbesar ke terkecil)</option>'+
+  '<option value="terkecil">Nilai (terkecil ke terbesar)</option>'+
+  '<option value="nama">Nama (A ke Z)</option>';
+function sortSel(id){ return document.querySelector('.chart-toolbar select[data-chart="'+id+'"]'); }
+/* Opsi "Sesuai legend" muncul saat ada batang/legend yang disembunyikan (tidak bisa dipilih) */
+function ensureCustomOption(s){
+  if(!s || s.querySelector('option[value="custom"]')) return;
+  const o=document.createElement('option');
+  o.value='custom'; o.textContent='Sesuai legend'; o.disabled=true;
+  s.appendChild(o);
+}
+function syncSortSel(id){
+  const s=sortSel(id); if(!s) return;
+  const hid=LEGHIDE[id];
+  if(!hid || hid.size===0){ if(s.value==='custom') s.value='all'; return; }
+  ensureCustomOption(s);
+  s.value='custom';
+}
 function sortById(id,items){
   const m=SORT_MODE[id]||'all';
   const arr=[...items];
@@ -1133,7 +1081,8 @@ function sortById(id,items){
   return arr.sort((a,b)=>b.value-a.value);
 }
 
-/* Donut: teks tengah, glow hover, pop-up nilai, legend HTML yang bisa diklik */
+/* Donut: teks tengah, glow hover, pop-up nilai, legend HTML yang bisa diklik,
+   dan tombol "Tampilkan Semua" yang muncul saat ada legend yang tercoret */
 function doughnut(id,labels,values,colors,center){
   killChart(id);
   hideAiDonutPopup();
@@ -1158,6 +1107,27 @@ function doughnut(id,labels,values,colors,center){
   const legEl=oldLeg.cloneNode(false);
   oldLeg.replaceWith(legEl);
   legEl.innerHTML=labels.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${cols[i]}"></i><span>${l}</span></button>`).join('');
+
+  /* tombol "Tampilkan Semua" diletakkan di bawah teks "(Klik legend ...)" */
+  const hint=legEl.nextElementSibling;
+  let showAll=(hint && hint.nextElementSibling && hint.nextElementSibling.classList.contains('donut-showall'))?hint.nextElementSibling:null;
+  if(!showAll){
+    showAll=document.createElement('button');
+    showAll.type='button';
+    showAll.className='donut-showall';
+    showAll.textContent='Tampilkan Semua';
+    (hint && hint.classList.contains('leg-hint')?hint:legEl).after(showAll);
+  }
+  showAll.hidden=true;
+  showAll.onclick=()=>{
+    setDonutHover(chart,-1,null);
+    for(let i=0;i<labels.length;i++){
+      if(!chart.getDataVisibility(i)) chart.toggleDataVisibility(i);
+    }
+    chart.update('none');
+  };
+  chart._showAll=showAll;
+
   legEl.onclick=e=>{
     const b=e.target.closest('button[data-i]'); if(!b) return;
     setDonutHover(chart,-1,null);
@@ -1199,7 +1169,7 @@ function drawBar(id){
         label:"Nilai",
         data:items.map(x=>hid.has(x.label)?null:x.value),
         backgroundColor:items.map(x=>x.color),
-        borderRadius:3,borderWidth:0,maxBarThickness:28
+        borderRadius:0,borderWidth:0,maxBarThickness:28
       }]
     },
     options:{
@@ -1212,12 +1182,12 @@ function drawBar(id){
         x:{
           grid:{display:false},
           ticks:R.horizontal
-            ? {font:{size:10},callback:function(v){return R.fmt(v);}}
+            ? {font:{size:10,weight:"normal"},callback:function(v){return R.fmt(v);}}
             : {...xTicksFlat,callback:function(v){return this.getLabelForValue(v);}}
         },
         y:{
           grid:{color:C.grid},
-          ticks:{font:{size:10},callback:function(v){return R.horizontal?this.getLabelForValue(v):R.fmt(v);}}
+          ticks:{font:{size:10,weight:"normal"},callback:function(v){return R.horizontal?this.getLabelForValue(v):R.fmt(v);}}
         }
       }
     }
@@ -1259,6 +1229,7 @@ function renderBarLeg(id,items){
       drawBar(id);
     };
   }
+  syncSortSel(id);
 }
 
 /* Batang mendatar per unit: warna sesuai legend, unit terpilih disorot */
@@ -1281,7 +1252,7 @@ function drawHbar(id){
         backgroundColor:items.map((x,i)=>hi[i]?x.color+"38":x.color),
         borderColor:items.map(x=>x.color),
         borderWidth:items.map((x,i)=>hi[i]?1:0),
-        borderRadius:3,maxBarThickness:24
+        borderRadius:0,maxBarThickness:24
       }]
     },
     options:{
@@ -1293,11 +1264,11 @@ function drawHbar(id){
         glowSel:{sel:sel||null}
       },
       scales:{
-        x:{grid:{color:C.grid},ticks:{font:{size:10},callback:v=>shortRp(v)}},
+        x:{grid:{color:C.grid},ticks:{font:{size:10,weight:"normal"},callback:v=>shortRp(v)}},
         y:{
           grid:{display:false},
           ticks:{
-            font:c=>({size:11,weight:c.chart.data.labels[c.index]===sel?"bold":"normal"}),
+            font:{size:11,weight:"normal"},
             color:c=>{const it=items[c.index];return it?it.color:C.text2;}
           }
         }
@@ -1307,11 +1278,47 @@ function drawHbar(id){
   });
 }
 
+/* ---------- Batang infografis (struktur posisi keuangan) ----------
+   Nama tiap segmen tampil di legend; angka dan persentase tampil di pop-up saat kursor di batang */
+function hideStackPopup(){
+  const b=document.getElementById('stackPopup');
+  if(b){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
+}
+function showStackPopup(s,total,cx,cy){
+  let box=document.getElementById('stackPopup');
+  if(!box){
+    box=document.createElement('div');
+    box.id='stackPopup';
+    box.className='ai-donut-popup';
+    box.setAttribute('role','tooltip');
+    document.body.appendChild(box);
+  }
+  const skin=popupSkin(s.color);
+  const title=document.createElement('strong');
+  title.textContent=s.label;
+  const row=document.createElement('div');
+  row.className='popup-value';
+  row.textContent=shortRp(Math.abs(s.value))+' ('+pct(Math.max(0,s.value),total)+')';
+  box.replaceChildren(title,row);
+  applyPopupSkin(box,skin);
+  placePopup(box,cx,cy);
+}
 function stack(id,segs){
   const total=segs.reduce((s,x)=>s+Math.max(0,x.value),0);
-  $(id).innerHTML=
-    `<div class="stack">${segs.map(s=>`<div class="seg" title="${s.label}: ${shortRp(s.value)}" style="width:${total?Math.max(0,s.value)/total*100:0}%;background:${s.color}"></div>`).join("")}</div>`+
-    `<div class="legend">${segs.map(s=>`<span><i style="background:${s.color}"></i>${s.label} <b>${shortRp(Math.abs(s.value))}</b> <em>${pct(Math.max(0,s.value),total)}</em></span>`).join("")}</div>`;
+  const box=$(id);
+  box.innerHTML=
+    `<div class="stack">${segs.map((s,i)=>`<div class="seg" data-i="${i}" style="width:${total?Math.max(0,s.value)/total*100:0}%;background:${s.color}"></div>`).join("")}</div>`+
+    `<div class="legend">${segs.map(s=>`<span><i style="background:${s.color}"></i>${s.label}</span>`).join("")}</div>`;
+  box._segs={segs,total};
+  if(!box._segHook){
+    box._segHook=true;
+    box.addEventListener('mousemove',e=>{
+      const seg=e.target.closest('.seg');
+      if(!seg||!box._segs){ hideStackPopup(); return; }
+      showStackPopup(box._segs.segs[+seg.dataset.i],box._segs.total,e.clientX+12,e.clientY-12);
+    });
+    box.addEventListener('mouseleave',hideStackPopup);
+  }
 }
 
 /* ==========================================================
@@ -1832,10 +1839,18 @@ window.addEventListener('scroll',function(){
 /* ==========================================================
    INIT
 ========================================================== */
+/* Isi semua drop menu "Urutkan" dan pasang perilakunya */
 document.querySelectorAll('.chart-toolbar select[data-chart]').forEach(sel=>{
+  sel.innerHTML=SORT_OPTS;
+  sel.value='all';
   sel.addEventListener('change',()=>{
     const id=sel.dataset.chart;
-    SORT_MODE[id]=sel.value;
+    if(sel.value==='all'){
+      if(LEGHIDE[id]) LEGHIDE[id].clear();
+      SORT_MODE[id]='all';
+    } else if(sel.value!=='custom'){
+      SORT_MODE[id]=sel.value;
+    } else return;
     if(BAR_REG[id]) drawBar(id);
     if(HB_REG[id]) drawHbar(id);
   });

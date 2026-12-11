@@ -669,6 +669,32 @@ section {
   border-radius: 1px;
 }
 
+/* TOMBOL TAMPILKAN SEMUA (donut) */
+.show-all-wrap {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.show-all-btn {
+  font: 400 12px Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+  background: #0B6E6E;
+  border: 1px solid #0B6E6E;
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.show-all-btn:hover {
+  background: rgba(11, 110, 110, .3);
+  color: #081E36;
+}
+
+.show-all-btn[hidden] {
+  display: none;
+}
+
 /* CHART TOOLBAR (dropdown Urutkan) */
 .chart-toolbar {
   display: flex;
@@ -680,7 +706,7 @@ section {
 
 .chart-toolbar label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--grey);
   white-space: nowrap;
 }
@@ -1525,9 +1551,12 @@ table.unit-table td.rank {
           <div id="nacDonutLegend" class="ai-donut-legend" aria-label="Legend komposisi kategori NAC"></div>
           <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan
             grafik)</div>
+          <div class="show-all-wrap">
+            <button type="button" id="donutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button>
+          </div>
         </div>
         <div class="chart-card">
-          <h3>Distribusi Realisasi per Unit</h3>
+          <h3>Komposisi Realisasi per Unit</h3>
           <div class="chart-sub">14 unit, ditumpuk per kategori, diurutkan dari realisasi terbesar</div>
           <div class="leg-wrap">
             <div class="leg" id="unitLeg"></div>
@@ -1677,7 +1706,7 @@ table.unit-table td.rank {
         <div class="chart-sub">Satuan Miliar (Rp) &middot; warna batang realisasi mengikuti pencapaian terhadap
           target</div>
         <div class="ctrl-row">
-          <div class="chart-toolbar"><label for="kpiSort">Urutkan berdasarkan:</label>
+          <div class="chart-toolbar"><label for="kpiSort">Urutkan</label>
             <select id="kpiSort">
               <option value="all" selected>Semua parameter</option>
               <option value="real">Realisasi s/d Okt</option>
@@ -2070,6 +2099,7 @@ table.unit-table td.rank {
   var FONT_SANS = "Arial, Helvetica, sans-serif";
   var GRID = '#E7E9EC';
   var TICK = '#41526B';
+  var NAVY = '#0B2E4F';
 
   if (window.Chart) {
     Chart.defaults.font.family = FONT_SANS;
@@ -2080,6 +2110,8 @@ table.unit-table td.rank {
   /* ============ LEGEND HTML UNTUK GRAFIK BATANG (klik = transparan/sembunyi) ============ */
   var LEGDEF = {};   // kunci chart -> {el, series}
   var LEGVIS = {};   // elemen legend -> status tampil per seri
+  var LEGCUSTOM = {};// legend diubah manual -> dropdown menampilkan "Sesuai legend"
+  var LEG_SORT = {kpi:'kpiSort'};
   function togArr(a, i){                       // minimal satu seri tetap tampil
     if (a[i] && a.filter(Boolean).length === 1) return false;
     a[i] = !a[i]; return true;
@@ -2097,6 +2129,12 @@ table.unit-table td.rank {
     var d = LEGDEF[chartKey];
     return (d && LEGVIS[d.el]) || [];
   }
+  function markLegCustom(key){
+    var id = LEG_SORT[key]; if (!id) return;
+    LEGCUSTOM[key] = true;
+    var sel = document.getElementById(id);
+    if (sel && sel.value !== 'custom') sel.value = 'custom';
+  }
   function legSet(chartKey){
     var d = LEGDEF[chartKey]; if (!d) return;
     var c = charts[chartKey]; if (!c) return;
@@ -2108,6 +2146,7 @@ table.unit-table td.rank {
     el.onclick = function(e){
       var t = e.target.closest('span[data-i]'); if (!t) return;
       if (!togArr(v, +t.getAttribute('data-i'))) return;
+      markLegCustom(chartKey);
       legSet(chartKey);
     };
     v.forEach(function(on, i){ c.setDatasetVisibility(i, on); });
@@ -2122,6 +2161,42 @@ table.unit-table td.rank {
     {label:'Target s/d Okt', color:'#C9CED8'},
     {label:'Realisasi s/d Okt', color:'#0B2E4F'}
   ]);
+
+  /* Total tumpukan yang tampil (seri yang sedang terlihat) untuk satu unit */
+  function stackTotal(chart, idx){
+    var t = 0;
+    chart.data.datasets.forEach(function(d, k){
+      if (chart.isDatasetVisible(k)) t += d.data[idx];
+    });
+    return t;
+  }
+
+  /* % di ujung batang: total tumpukan unit dibanding total seluruh tumpukan yang tampil */
+  var unitShareLabels = {
+    id:'unitShareLabels',
+    afterDatasetsDraw:function(chart){
+      if (chart.canvas.id !== 'unitChart') return;
+      var n = chart.data.labels.length;
+      var last = -1;
+      chart.data.datasets.forEach(function(d, k){ if (chart.isDatasetVisible(k)) last = k; });
+      if (last < 0) return;
+      var grand = 0;
+      for (var i = 0; i < n; i++) grand += stackTotal(chart, i);
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = NAVY;
+      ctx.font = '400 11px ' + FONT_SANS;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      var meta = chart.getDatasetMeta(last);
+      for (var j = 0; j < n; j++){
+        var el = meta.data[j]; if (!el) continue;
+        var share = grand ? stackTotal(chart, j) / grand * 100 : 0;
+        ctx.fillText(fmtPct(share, 2), el.x + 6, el.y);
+      }
+      ctx.restore();
+    }
+  };
 
   /* ===================== OVERVIEW: GAUGES ===================== */
   function gauge(label, value, caption, tagCls, tagText, realText, targetText){
@@ -2314,6 +2389,11 @@ table.unit-table td.rank {
         button.classList.toggle('off', !visible);
         button.setAttribute('aria-pressed', String(visible));
       });
+      // Tombol "Tampilkan Semua" hanya tampil saat ada legend yang tercoret
+      if (chart.canvas.id === 'donutKategori'){
+        var sa = document.getElementById('donutShowAll');
+        if (sa) sa.hidden = !DONUT.some(function(_, i){ return !chart.getDataVisibility(i); });
+      }
       var ctx = chart.ctx; ctx.save(); drawDonutGlow(chart, ctx, arcs); ctx.restore();
     }
   };
@@ -2476,28 +2556,40 @@ table.unit-table td.rank {
     });
     buildDonutLegend(charts.donut);
 
+    document.getElementById('donutShowAll').addEventListener('click', function(){
+      var c = charts.donut;
+      DONUT.forEach(function(_, i){ if (!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+      setDonutHover(c, -1, null);
+      c.update('none');
+    });
+
     var unitsSorted = UNITS.map(function(u){ return {code:u.code, name:u.name, a:u.a, b:u.b, t:u.a + u.b}; })
       .sort(function(x, y){ return y.t - x.t; });
 
     var uv = legVis('unit');
     charts.unit = new Chart(document.getElementById('unitChart').getContext('2d'), {
       type: 'bar',
+      plugins: [unitShareLabels],
       data: {
         labels: unitsSorted.map(function(u){ return u.code; }),
         datasets: [
-          { label: 'Kategori A', data: unitsSorted.map(function(u){ return u.a; }), backgroundColor: '#0B2E4F', borderRadius: 3, maxBarThickness: 26, hidden: !uv[0] },
-          { label: 'Kategori B', data: unitsSorted.map(function(u){ return u.b; }), backgroundColor: '#C9A227', borderRadius: 3, maxBarThickness: 26, hidden: !uv[1] }
+          { label: 'Kategori A', data: unitsSorted.map(function(u){ return u.a; }), backgroundColor: '#0B2E4F', borderRadius: 0, maxBarThickness: 26, hidden: !uv[0] },
+          { label: 'Kategori B', data: unitsSorted.map(function(u){ return u.b; }), backgroundColor: '#C9A227', borderRadius: 0, maxBarThickness: 26, hidden: !uv[1] }
         ]
       },
       options: {
         indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
+        layout: {padding: {right: 64}},
         plugins: {
           legend: {display:false},
           tooltip: {
             callbacks: {
-              label: function(c){ return ' ' + c.dataset.label + ': ' + fmtRp(c.parsed.x) + ' (' + fmtPct(c.parsed.x / TOT.real * 100) + ')'; }
+              label: function(c){
+                var t = stackTotal(c.chart, c.dataIndex);
+                return ' ' + c.dataset.label + ': ' + fmtRp(c.parsed.x) + ' (' + fmtPct(t ? c.parsed.x / t * 100 : 0, 2) + ')';
+              }
             }
           }
         },
@@ -2505,12 +2597,12 @@ table.unit-table td.rank {
           x: {
             stacked: true,
             grid: { color: GRID },
-            ticks: { color: TICK, font: {family: FONT_SANS, size: 10}, callback: axisRp }
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: axisRp }
           },
           y: {
             stacked: true,
             grid: { display: false },
-            ticks: { color: '#0B2E4F', font: {family: FONT_SANS, size: 12, weight: '600'} }
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
           }
         }
       }
@@ -2534,7 +2626,7 @@ table.unit-table td.rank {
           label: 'Realisasi NAC',
           data: top8.map(function(x){ return x.real; }),
           backgroundColor: '#0B2E4F',
-          borderRadius: 3,
+          borderRadius: 0,
           maxBarThickness: 26
         }]
       },
@@ -2553,11 +2645,11 @@ table.unit-table td.rank {
         scales: {
           x: {
             grid: { color: GRID },
-            ticks: { color: TICK, font: {family: FONT_SANS, size: 10}, callback: axisRp }
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: axisRp }
           },
           y: {
             grid: { display: false },
-            ticks: { color: '#0B2E4F', font: {family: FONT_SANS, size: 11, weight: '600'} }
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 11, weight: '400'} }
           }
         }
       }
@@ -2797,7 +2889,7 @@ table.unit-table td.rank {
             label: 'Target s/d Okt',
             data: byReal.map(function(r){ return r.tsept; }),
             backgroundColor: '#C9CED8',
-            borderRadius: 3,
+            borderRadius: 0,
             maxBarThickness: 16,
             hidden: !kv[0]
           },
@@ -2805,7 +2897,7 @@ table.unit-table td.rank {
             label: 'Realisasi s/d Okt',
             data: byReal.map(function(r){ return r.real; }),
             backgroundColor: byReal.map(function(r){ return pctHex(r.pct); }),
-            borderRadius: 3,
+            borderRadius: 0,
             maxBarThickness: 16,
             hidden: !kv[1]
           }
@@ -2834,13 +2926,13 @@ table.unit-table td.rank {
             grid: { color: GRID },
             ticks: {
               color: TICK,
-              font: {family: FONT_SANS, size: 10},
+              font: {family: FONT_SANS, size: 10, weight: '400'},
               callback: function(v){ return n2(v / 1000, 0) + ' M'; }
             }
           },
           y: {
             grid: { display: false },
-            ticks: { color: '#0B2E4F', font: {family: FONT_SANS, size: 12, weight: '600'} }
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
           }
         }
       }
@@ -2848,8 +2940,27 @@ table.unit-table td.rank {
     kpiSorted = byReal;
     legSet('kpi');
 
-    document.getElementById('kpiSort').addEventListener('change', function(e){
+    // Dropdown: buka daftar dengan isian dikosongkan agar "Semua parameter" tetap bisa dipilih ulang
+    var kpiSel = document.getElementById('kpiSort');
+    if (!kpiSel.querySelector('option[value="custom"]')){
+      var opt = document.createElement('option');
+      opt.value = 'custom'; opt.textContent = 'Sesuai legend'; opt.disabled = true;
+      kpiSel.appendChild(opt);
+    }
+    kpiSel.addEventListener('mousedown', function(){
+      if (kpiSel.dataset.open) return;
+      kpiSel.dataset.open = '1';
+      kpiSel.dataset.selPrev = kpiSel.selectedIndex;
+      kpiSel.selectedIndex = -1;
+    });
+    kpiSel.addEventListener('change', function(e){
+      delete kpiSel.dataset.open;
+      LEGCUSTOM.kpi = false;
       applyKpiSort(e.target.value);
+    });
+    kpiSel.addEventListener('blur', function(){
+      delete kpiSel.dataset.open;
+      if (kpiSel.selectedIndex === -1 && kpiSel.dataset.selPrev !== undefined) kpiSel.selectedIndex = +kpiSel.dataset.selPrev;
     });
 
     // Pencapaian polarisasi negatif (target / realisasi), tertinggi ke terendah
@@ -2861,7 +2972,7 @@ table.unit-table td.rank {
           label: 'Pencapaian (%)',
           data: byPol.map(function(r){ return r.pol; }),
           backgroundColor: byPol.map(function(r){ return polarHex(r.pol); }),
-          borderRadius: 3,
+          borderRadius: 0,
           maxBarThickness: 22
         }]
       },
@@ -2881,11 +2992,11 @@ table.unit-table td.rank {
           x: {
             beginAtZero: true,
             grid: { color: GRID },
-            ticks: { color: TICK, font: {family: FONT_SANS, size: 10}, callback: function(v){ return v + '%'; } }
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: function(v){ return v + '%'; } }
           },
           y: {
             grid: { display: false },
-            ticks: { color: '#0B2E4F', font: {family: FONT_SANS, size: 12, weight: '600'} }
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
           }
         }
       }

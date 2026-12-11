@@ -92,7 +92,8 @@
 
     /* CHART TOOLBAR (dropdown Urutkan) */
     .chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
-    .chart-toolbar label{font-size:12px;font-weight:700;color:var(--grey);white-space:nowrap}
+    .chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
+    .chart-toolbar label, .chart-toolbar label *{font-weight:400 !important}
     .chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px}
     .box-head .chart-toolbar{margin:0}
     .ctrl-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
@@ -195,9 +196,18 @@
     .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
     .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
     .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
-    .ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:700}
+    .ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:400}
     .ai-donut-popup .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
     .leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
+
+    .show-all-btn{font:400 12px Arial,Helvetica,sans-serif;color:#FFFFFF;background:#0B6E6E;border:1px solid #0B6E6E;border-radius:0;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
+    .show-all-btn:hover{background:rgba(11,110,110,.3);color:#081E36}
+    .show-all-btn[hidden]{display:none}
+    /* TOMBOL "TAMPILKAN SEMUA" donut (sama dengan lr-unit.html) */
+    .donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+    .donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+    .donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    .donut-showall[hidden]{display:none}
 
     /* FOOTER */
     .footer{background:var(--navy-d);color:#B9C6D6;padding:25px 0;font-size:11px}
@@ -280,6 +290,10 @@
 
       .sl-bad {
         color: var(--red);
+      }
+
+      .sl-neg {
+        color: #000000;
       }
 
       .unit-donut-popup {
@@ -391,6 +405,7 @@
             <div class="chart small-chart"><canvas id="donutChart"></canvas></div>
             <div id="aiDonutLegend" class="ai-donut-legend" aria-label="Legend komposisi nilai AI per program"></div>
             <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            <button type="button" id="aiDonutShowAll" class="donut-showall" hidden>Tampilkan Semua</button>
           </div>
         </div>
 
@@ -406,7 +421,7 @@
         <div class="box">
           <div class="box-head">
             <h3>% Realisasi Bayar terhadap AKI per Program</h3>
-            <div class="chart-toolbar"><label for="disSort">Urutkan berdasarkan:</label>
+            <div class="chart-toolbar"><label for="disSort">Urutkan</label>
               <select id="disSort">
                 <option value="all" selected>Semua parameter</option>
                 <option value="aki">Nilai AKI</option>
@@ -489,7 +504,7 @@
           <div class="box-head">
             <h3>Komparasi Nilai Antar Program (Rp Miliar)</h3>
             <div class="chart-toolbar">
-              <label for="cmpSort">Urutkan berdasarkan:</label>
+              <label for="cmpSort">Urutkan</label>
               <select id="cmpSort">
                 <option value="total" selected>Semua parameter</option>
                 <option value="ai">Nilai AI</option>
@@ -517,7 +532,7 @@
           <h3>Komposisi Nilai SKKI per Program: Nota Dinas, Terkontrak, dan Sisa SKKI (Rp Miliar)</h3>
           <div class="ctrl-row">
             <div class="chart-toolbar">
-              <label for="stkSort">Urutkan berdasarkan:</label>
+              <label for="stkSort">Urutkan</label>
               <select id="stkSort">
                 <option value="total" selected>Semua parameter</option>
                 <option value="nota">Nota Dinas</option>
@@ -539,7 +554,7 @@
         <div class="box">
           <div class="box-head">
             <h3>Progres Terkontrak &amp; Realisasi per Program</h3>
-            <div class="chart-toolbar"><label for="progSort">Urutkan berdasarkan:</label>
+            <div class="chart-toolbar"><label for="progSort">Urutkan</label>
               <select id="progSort">
                 <option value="all" selected>Semua parameter</option>
                 <option value="komPct">Terkontrak (SPK) thd SKKI</option>
@@ -585,14 +600,16 @@
 
         <div class="grid">
           <div class="box">
-            <h3>SKKI vs Terkontrak vs Realisasi per Bidang (Rp Miliar)</h3>
+            <h3>SKKI vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (Rp Miliar)</h3>
             <div class="ctrl-row">
-              <div class="chart-toolbar"><label for="bidangBarSort">Urutkan berdasarkan:</label>
+              <div class="chart-toolbar"><label for="bidangBarSort">Urutkan</label>
                 <select id="bidangBarSort" data-chart="bidangBar">
                   <option value="all" selected>Semua parameter</option>
                   <option value="skki">SKKI Terbit</option>
                   <option value="kon">Total Terkontrak</option>
+                  <option value="sisaKon">Sisa Belum Terkontrak</option>
                   <option value="rb">Realisasi Bayar</option>
+                  <option value="sisa">Sisa Belum Terbayar</option>
                 </select>
               </div>
               <div class="leg-wrap">
@@ -605,7 +622,7 @@
           <div class="box">
             <h3>% Terkontrak vs % Realisasi per Bidang</h3>
             <div class="ctrl-row">
-              <div class="chart-toolbar"><label for="bidangPctSort">Urutkan berdasarkan:</label>
+              <div class="chart-toolbar"><label for="bidangPctSort">Urutkan</label>
                 <select id="bidangPctSort" data-chart="bidangPct">
                   <option value="all" selected>Semua parameter</option>
                   <option value="pctKon">% Terkontrak</option>
@@ -656,18 +673,27 @@
           <div class="card" data-g="un-skki"><div class="label">Total SKKI Terbit</div><div class="value">Rp618,7 M</div><div class="delta neutral">14 unit (UP3 &amp; UP2D)</div><div class="small">Dari total SKKI unit</div></div>
           <div class="card teal" data-g="un-kon"><div class="label">Total Terkontrak</div><div class="value">Rp551,8 M</div><div class="delta pos">89,18% dari SKKI terbit</div><div class="small">Nilai terkontrak unit</div></div>
           <div class="card green" data-g="un-rb"><div class="label">Realisasi Bayar</div><div class="value">Rp291,4 M</div><div class="delta pos">52,81% dari terkontrak</div><div class="small">Dari nilai terkontrak</div></div>
-          <div class="card gold" data-g="un-sisa"><div class="label">Sisa Belum Terbayar</div><div class="value">Rp260,4 M</div><div class="delta neg">47,19% dari komitmen</div><div class="small">Perlu tindak lanjut</div></div>
+          <div class="card gold" data-g="un-sisa"><div class="label">Sisa Belum Terbayar</div><div class="value">Rp260,4 M</div><div class="delta neg">47,19% dari terkontrak</div><div class="small">Perlu tindak lanjut</div></div>
         </div>
 
-        <div class="grid">
+        <div class="box">
+          <h3>Komposisi Realisasi Bayar per Unit</h3>
+          <div class="chart donut-big"><canvas id="unitDonutChart"></canvas></div>
+          <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+          <div style="text-align:center;margin-top:8px"><button type="button" id="unitDonutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
+        </div>
+
           <div class="box">
-            <h3>SKKI vs Terkontrak vs Realisasi per Unit (Rp Miliar)</h3>
+            <h3>SKKI vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (Rp Miliar)</h3>
             <div class="ctrl-row">
               <div class="chart-toolbar"><label for="unitBarSort">Urutkan</label>
                 <select id="unitBarSort">
-                  <option value="skki" selected>Nilai SKKI</option>
+                  <option value="all" selected>Semua parameter</option>
+                  <option value="skki">Nilai SKKI</option>
                   <option value="kon">Total Terkontrak</option>
+                  <option value="sisaKon">Sisa Belum Terkontrak</option>
                   <option value="rb">Realisasi Bayar</option>
+                  <option value="sisa">Sisa Belum Terbayar</option>
                 </select>
               </div>
               <div class="leg-wrap">
@@ -676,13 +702,17 @@
               </div>
             </div>
             <div class="chart tall"><canvas id="unitBarChart"></canvas></div>
+            <div class="note">Batang Terkontrak dan Sisa Belum Terkontrak ditumpuk, sehingga tingginya sama dengan batang SKKI (Sisa Belum Terkontrak = SKKI − Total Terkontrak). Batang Realisasi Bayar dan Sisa Belum Terbayar ditumpuk, sehingga tingginya sama dengan batang Terkontrak (Sisa Belum Terbayar = Total Terkontrak − Realisasi Bayar).</div>
           </div>
+
+        <div class="grid">
           <div class="box">
             <h3>% Terkontrak vs % Realisasi per Unit</h3>
             <div class="ctrl-row">
               <div class="chart-toolbar"><label for="unitPctSort">Urutkan</label>
                 <select id="unitPctSort">
-                  <option value="pctKon" selected>% Terkontrak</option>
+                  <option value="all" selected>Semua parameter</option>
+                  <option value="pctKon">% Terkontrak</option>
                   <option value="pctRb">% Realisasi thd Terkontrak</option>
                 </select>
               </div>
@@ -693,44 +723,19 @@
             </div>
             <div class="chart tall"><canvas id="unitPctChart"></canvas></div>
           </div>
-        </div>
-
-        <div class="grid">
           <div class="box">
-            <h3>Permintaan Bayar vs Realisasi Bayar vs Sisa Belum Terbayar thd Terkontrak (Rp Miliar)</h3>
-            <div class="ctrl-row">
-              <div class="chart-toolbar"><label for="ureqSort">Urutkan berdasarkan:</label>
-                <select id="ureqSort">
-                  <option value="all" selected>Semua parameter</option>
-                  <option value="real">Realisasi Bayar</option>
-                  <option value="sisa">Sisa Belum Terbayar</option>
-                </select>
-              </div>
-              <div class="leg-wrap">
-                <div class="leg" id="ureqLeg"></div>
-                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
-              </div>
-            </div>
-            <div class="chart tall"><canvas id="unitReqChart"></canvas></div>
-            <div class="note">Sisa Belum Terbayar = Total Terkontrak − Realisasi Bayar per unit. Data Permintaan Bayar per unit belum tersedia di sumber anggaran investasi, sehingga grafik ini menampilkan Realisasi Bayar dan Sisa Belum Terbayar.</div>
-          </div>
-          <div class="box">
-            <h3>Sisa SKKI Belum Masuk Komitmen per Unit (Rp Miliar)</h3>
+            <h3>Sisa SKKI Belum Terkontrak per Unit (Rp Miliar)</h3>
             <div class="status-legend" style="margin:0 0 12px">
               <span class="sl-bad"><i style="background:#B23A2E"></i>≥ Rp5,0 M</span>
               <span class="sl-warn"><i style="background:#C9A227"></i>Rp1,0 – 5,0 M</span>
-              <span class="sl-good"><i style="background:#159A98"></i>&lt; Rp1,0 M</span>
+              <span class="sl-good"><i style="background:#159A98"></i>Rp0,0 – 1,0 M</span>
+              <span class="sl-neg"><i style="background:#000000"></i>&lt; Rp0,0 M (Kontrak &gt; SKKI)</span>
             </div>
+            <div class="note">Sisa SKKI = Nilai SKKI − Total Terkontrak per unit.</div>
             <div class="chart tall"><canvas id="unitSisaSkkiChart"></canvas></div>
-            <div class="note">Sisa SKKI = Nilai SKKI − Total Terkontrak per unit. Unit dengan selisih negatif (UP3 Cilacap, terkontrak melebihi SKKI) tidak ditampilkan.</div>
           </div>
         </div>
 
-        <div class="box">
-          <h3>Komposisi Realisasi Bayar per Unit</h3>
-          <div class="chart donut-big"><canvas id="unitDonutChart"></canvas></div>
-          <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
-        </div>
 
         <div class="box">
           <h3>Detail Lengkap per Unit (Rp)</h3>
@@ -916,6 +921,7 @@ const C = {
 Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
 Chart.defaults.color = C.text2;
 Chart.defaults.font.size = 11;
+Chart.defaults.font.weight = '400';
 
 const M = v => v/1e9;
 const pct = (a,b) => b>0 ? (a/b*100) : 0;
@@ -928,7 +934,8 @@ const fmtN1 = v => v.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFrac
 const charts = {};
 
 /* ---------- LEGEND HTML UNTUK GRAFIK BATANG (klik = transparan/sembunyi) ---------- */
-const LEGDEF = {};                                   // kunci chart -> {el, series}
+const LEGDEF = {};
+const LEG_REDRAW = {};                              // kunci chart -> fungsi gambar ulang (dipakai klik legend)                                   // kunci chart -> {el, series}
 function togArr(a,i){                                 // minimal satu seri tetap tampil
   if(a[i] && a.filter(Boolean).length===1) return false;
   a[i] = !a[i]; return true;
@@ -956,7 +963,8 @@ function legSet(chartKey){
   el.onclick = e=>{
     const t = e.target.closest('span[data-i]'); if(!t) return;
     if(!togArr(v, +t.dataset.i)) return;
-    legSet(chartKey);
+    markLegCustom(d.el);
+    if (LEG_REDRAW[chartKey]) LEG_REDRAW[chartKey](); else legSet(chartKey);
   };
   v.forEach((on,i)=>c.setDatasetVisibility(i,on));
   c.update('none');
@@ -965,7 +973,7 @@ function legSet(chartKey){
 defLegend('monthlyBar','mBarLeg',[{label:'AKI (Rp M)',color:C.pln},{label:'Realisasi Bayar (Rp M)',color:C.greenL},{label:'AKI Kumulatif (Rp M)',color:C.pln,dot:true},{label:'Realisasi Bayar Kumulatif (Rp M)',color:C.greenL,dot:true}]);
 defLegend('trend','trendLeg',[{label:'AKI (Rp M)',color:C.pln,dot:true},{label:'Realisasi Bayar (Rp M)',color:C.greenL,dot:true}]);
 defLegend('disburse','disLegend',[{label:'Nilai AKI (Rp M)',color:C.pln},{label:'Realisasi Bayar (Rp M)',color:'#0B2E4F73'},{label:'% Realisasi Bayar thd AKI',color:'#0B2E4F',dot:true,fill:'#0B2E4F99'}]);
-defLegend('bidangBar','bdBarLeg',[{label:'SKKI Terbit',color:C.pln},{label:'Total Terkontrak',color:C.gold},{label:'Realisasi Bayar',color:C.greenL}]);
+defLegend('bidangBar','bdBarLeg',[{label:'SKKI Terbit',color:'#0B2E4F'},{label:'Total Terkontrak',color:'#B8860B'},{label:'Sisa Belum Terkontrak',color:'#B8860B80'},{label:'Realisasi Bayar',color:'#0B6E6E'},{label:'Sisa Belum Terbayar',color:'#0B6E6E80'}]);
 defLegend('bidangPct','bdPctLeg',[{label:'% Terkontrak',color:C.pln},{label:'% Realisasi thd Kontrak',color:C.greenL}]);
 defLegend('unitBar','unBarLeg',[{label:'SKKI Terbit',color:C.pln},{label:'Total Terkontrak',color:C.gold},{label:'Realisasi Bayar',color:C.greenL}]);
 defLegend('unitPct','unPctLeg',[{label:'% Terkontrak',color:C.pln},{label:'% Realisasi thd Kontrak',color:C.greenL}]);
@@ -1285,8 +1293,8 @@ charts.monthlyBar = new Chart(document.getElementById('monthlyBarChart'), {
   data:{
     labels: MONTH_FULL,
     datasets:[
-      {label:'AKI', order:1, data:monthly.map(m=>m.aki!==null?M(m.aki):0), backgroundColor:C.pln, hoverBackgroundColor:C.pln, borderRadius:3, maxBarThickness:22},
-      {label:'Realisasi Bayar', order:1, data:monthly.map(m=>m.real!==null?M(m.real):0), backgroundColor:C.greenL, hoverBackgroundColor:C.greenL, borderRadius:3, maxBarThickness:22},
+      {label:'AKI', order:1, data:monthly.map(m=>m.aki!==null?M(m.aki):0), backgroundColor:C.pln, hoverBackgroundColor:C.pln, borderRadius:0, maxBarThickness:22},
+      {label:'Realisasi Bayar', order:1, data:monthly.map(m=>m.real!==null?M(m.real):0), backgroundColor:C.greenL, hoverBackgroundColor:C.greenL, borderRadius:0, maxBarThickness:22},
       Object.assign({label:'AKI Kumulatif', data:cumAki}, lineStyle(C.pln)),
       Object.assign({label:'Realisasi Bayar Kumulatif', data:cumReal}, lineStyle(C.greenL))
     ]
@@ -1389,7 +1397,7 @@ charts.funnel = new Chart(document.getElementById('funnelChart'), {
     labels:['Nilai AI','AKI','SKKI','Total Komitmen','Permintaan Bayar','Realisasi Bayar'],
     datasets:[{
       data:[M(TOT.ai),M(TOT.aki),M(TOT.skki),M(TOT.kom),M(TOT.pb),M(TOT.rb)],
-      backgroundColor:[C.pln,C.blue,C.teal,C.gold,'#B8872F',C.greenL], borderRadius:3, maxBarThickness:32
+      backgroundColor:[C.pln,C.blue,C.teal,C.gold,'#B8872F',C.greenL], borderRadius:0, maxBarThickness:32
     }]
   },
   options:{
@@ -1534,6 +1542,7 @@ const donutFx = {
       const visible = chart.getDataVisibility(+button.dataset.i);
       button.classList.toggle('off',!visible); button.setAttribute('aria-pressed',String(visible));
     });
+    syncShowAll('aiDonutShowAll', chart);
     const ctx = chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
   }
 };
@@ -1603,14 +1612,11 @@ function externalAiDonutTooltip({chart, tooltip}){
   const color = chart.data.datasets[0].backgroundColor[point.dataIndex] || C.pln;
   const skin = popupSkin(color);
   const title = document.createElement('strong');
-  title.textContent = point.label + ' — ' + programs[point.dataIndex].name;
+  title.textContent = programs[point.dataIndex].name;
   const row = document.createElement('div'); row.className = 'popup-value';
-  const swatch = document.createElement('i'); swatch.className = 'popup-swatch';   // warna kotak diisi dari skin di bawah
   const value = document.createElement('span');
-  value.textContent = 'Nilai AI: ' + fmtM(point.raw) + ' (' + fmtN1(pct(point.raw*1e9, TOT.ai)) + '% dari Nilai AI)';
-  swatch.style.background = skin.swatch;               // tetap terlihat di atas latar sewarna
-  swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-  row.append(swatch, value); box.replaceChildren(title, row);
+  value.textContent = point.label + ': ' + fmtM(point.raw) + ' (' + fmtPct(pct(point.raw*1e9, TOT.ai)) + ')';
+  row.append(value); box.replaceChildren(title, row);
   box.style.backgroundColor = skin.hue;                // warna legend 75% = transparan 25%
   box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
   box.style.color = skin.text;                         // teks kontras terhadap latar
@@ -1648,13 +1654,24 @@ charts.donut = new Chart(donutEl, {
 });
 
 const aiLegend = document.getElementById('aiDonutLegend');
-aiLegend.innerHTML = programs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${p.color}"></i><span>${p.code} — ${p.name}</span></button>`).join('');
-aiLegend.onclick = e=>{
-  const button = e.target.closest('button[data-i]'); if(!button) return;
-  setDonutHover(charts.donut,-1,null);
-  charts.donut.toggleDataVisibility(+button.dataset.i);
-  charts.donut.update('none');
-};
+const aiShowAll = document.getElementById('aiDonutShowAll');
+function aiBtn(i, off){
+  const p = programs[i];
+  return `<button type="button" data-i="${i}" aria-pressed="${off?'false':'true'}"${off?' class="off"':''}><i style="background:${p.color}"></i><span>${p.code} — ${p.name}</span></button>`;
+}
+function renderAiLegend(){
+  // semua program tetap di posisi legendnya; yang tercoret hanya diberi gaya coret
+  let anyOff = false;
+  aiLegend.innerHTML = programs.map((_,i)=>{ const off = !charts.donut.getDataVisibility(i); if(off) anyOff = true; return aiBtn(i,off); }).join('');
+  aiShowAll.hidden = !anyOff;
+}
+function aiToggle(i){
+  const c = charts.donut;
+  setDonutHover(c,-1,null);
+  c.toggleDataVisibility(i);
+  c.update('none');
+  renderAiLegend();
+}
 const aiLegendHighlight = e=>{
   const button = e.target.closest('button[data-i]'); if(!button) return;
   const i = +button.dataset.i, a = charts.donut.getDatasetMeta(0).data[i];
@@ -1662,11 +1679,19 @@ const aiLegendHighlight = e=>{
   const mid = (a.startAngle+a.endAngle)/2;
   setDonutHover(charts.donut,i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
 };
+aiLegend.onclick = e=>{ const b = e.target.closest('button[data-i]'); if(!b) return; aiToggle(+b.dataset.i); };
 aiLegend.onmouseover = aiLegendHighlight;
 aiLegend.onmouseleave = ()=>setDonutHover(charts.donut,-1,null);
-// focusin/focusout tidak punya atribut on* di semua peramban → pakai addEventListener
 aiLegend.addEventListener('focusin', aiLegendHighlight);
 aiLegend.addEventListener('focusout', e=>{ if(!aiLegend.contains(e.relatedTarget)) setDonutHover(charts.donut,-1,null); });
+aiShowAll.addEventListener('click', ()=>{
+  const c = charts.donut;
+  programs.forEach((_,i)=>{ if(!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+  setDonutHover(c,-1,null);
+  c.update('none');
+  renderAiLegend();
+});
+renderAiLegend();
 
 /* ---------- DISBURSE: Nilai AKI | Realisasi Bayar (batang, Rp M) + % Realisasi (titik) + garis 98,78% ---------- */
 const DIS_SORT = {
@@ -1823,7 +1848,7 @@ function renderDisburse(key){
           data:list.map(p=>+M(p.aki).toFixed(2)),
           backgroundColor:list.map(p=>p.color),
           borderColor:list.map(p=>p.color),
-          borderWidth:1, borderRadius:3, maxBarThickness:30,
+          borderWidth:1, borderRadius:0, maxBarThickness:30,
           yAxisID:'y1', order:2, hidden:!v[0]
         },
         {
@@ -1831,7 +1856,7 @@ function renderDisburse(key){
           data:list.map(p=>+M(p.rb).toFixed(2)),
           backgroundColor:list.map(p=>p.color+'73'),
           borderColor:list.map(p=>p.color),
-          borderWidth:1, borderRadius:3, maxBarThickness:30,
+          borderWidth:1, borderRadius:0, maxBarThickness:30,
           yAxisID:'y1', order:2, hidden:!v[1]
         },
         {
@@ -1889,10 +1914,25 @@ renderDisburse(disSortEl.value);
 
 
 /* ---------- KOMPOSISI NILAI SKKI PER PROGRAM & VISUALISASI KOMPARATIF (format mengikuti AO) ---------- */
+/* Legend dicoret -> dropdown terkait menampilkan "Sesuai legend", sehingga memilih "Semua parameter"
+   dari daftar selalu memicu reset meski opsi itu sebelumnya sudah terpilih */
+const LEG_SORT = {stkLeg:'stkSort', cmpLeg:'cmpSort', unBarLeg:'unitBarSort', unPctLeg:'unitPctSort', disLegend:'disSort', bdBarLeg:'bidangBarSort', bdPctLeg:'bidangPctSort'};
+function markLegCustom(legId){
+  const sel = document.getElementById(LEG_SORT[legId]); if(!sel) return;
+  if(sel.value !== 'custom'){ sel.dataset.prev = sel.value; sel.value = 'custom'; }
+}
+function selVal(sel){ return sel.value==='custom' ? (sel.dataset.prev || sel.options[0].value) : sel.value; }
+Object.values(LEG_SORT).forEach(id=>{
+  const sel = document.getElementById(id);
+  if(sel && !sel.querySelector('option[value="custom"]')){
+    const o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+    sel.appendChild(o);
+  }
+});
 function setLegCustom(id, items, onToggle){
   const el = document.getElementById(id);
   el.innerHTML = items.map((it,i)=>`<span data-i="${i}" class="${it.off?'off':''}"><i class="${it.dot?'dot':''}" style="background:${it.color}"></i>${it.label}</span>`).join('');
-  el.onclick = e=>{ const s = e.target.closest('span[data-i]'); if(s) onToggle(+s.dataset.i); };
+  el.onclick = e=>{ const s = e.target.closest('span[data-i]'); if(s){ markLegCustom(id); onToggle(+s.dataset.i); } };
 }
 function togObj(o, keys, k){                          // minimal satu metrik tetap tampil
   if(o[k] && keys.filter(x=>o[x]).length===1) return false;
@@ -1904,7 +1944,7 @@ const stackTotalPlugin = {
   afterDatasetsDraw(chart){
     const cfg = chart.options.plugins.stackTotal || {};
     stkLabelEnd = [];
-    if(!cfg.enabled) return;                 // hanya saat lebih dari satu item tampil
+    if(!cfg.enabled) return;                 // label ujung batang selalu tampil (satu atau lebih parameter)
     const dss = chart.data.datasets; if(!dss.length) return;
     const last = chart.getDatasetMeta(dss.length-1), ctx = chart.ctx;
     ctx.save();
@@ -1912,7 +1952,7 @@ const stackTotalPlugin = {
     ctx.fillStyle = C.pln; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     last.data.forEach((el,i)=>{
       const t = dss.reduce((s,ds)=>s+(ds.data[i]||0),0);
-      const txt = fmtM(t)+' ('+(cfg.texts[i]||'')+' dari total SKKI)';
+      const txt = fmtM(t)+' ('+(cfg.texts[i]||'')+')';
       ctx.fillText(txt, el.x+6, el.y);
       stkLabelEnd[i] = el.x + 6 + ctx.measureText(txt).width;
     });
@@ -1939,7 +1979,7 @@ function renderStkProg(){
   const tot = p => idxs.reduce((s,i)=>s+STK_SER[i].f(p),0);
   const arr = [...programs].filter(p=>tot(p)>0).sort((a,b)=>tot(b)-tot(a));
   const maxT = Math.max(1, ...arr.map(p=>tot(p)));
-  const totalSkki = sum(programs,p=>p.skki);
+  const grand = arr.reduce((s,p)=>s+tot(p),0);          // total seluruh nilai angka batang yang tampil (semua program, parameter terpilih)
   mkChart('stkChart', {
     type:'bar', plugins:[stackTotalPlugin],
     data:{
@@ -1948,19 +1988,18 @@ function renderStkProg(){
     },
     options:{
       indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      layout:{padding:{right:230}},
-      plugins:{legend:{display:false}, stackTotal:{enabled: idxs.length>1, texts: arr.map(p=>fmtPct(pct(tot(p), M(totalSkki))))}, tooltip:{position:'stackOutside', xAlign:'left', yAlign:'center', callbacks:{label:c=>{
-        const p = arr[c.dataIndex];
-        return c.dataset.label+': '+fmtM(c.raw)+' ('+fmtPct(c.raw/M(p.skki)*100)+' dari SKKI)';
+      layout:{padding:{right:120}},
+      plugins:{legend:{display:false}, stackTotal:{enabled:true, texts: arr.map(p=>fmtPct(pct(tot(p), grand)))}, tooltip:{position:'stackOutside', xAlign:'left', yAlign:'center', callbacks:{label:c=>{
+        return c.dataset.label+': '+fmtM(c.raw)+' ('+fmtPct(pct(c.raw, tot(arr[c.dataIndex])))+')';   // dibandingkan total tumpukan program ini
       }}}},
       scales:{
         x:{stacked:true, min:0, max:maxT*1.18, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
-        y:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:11, weight:'700'}}}
+        y:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:11, weight:'400'}}}
       }
     }
   });
   setLegCustom('stkLeg', STK_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(stkVis,i)) renderStkProg(); });
-  document.getElementById('stkNote').textContent = 'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKI = Nilai SKKI − Total Komitmen. Angka di ujung batang adalah nilai SKKI program. Angka % di ujung batang adalah nilai SKKI program dibandingkan total nilai SKKI keseluruhan program, sedangkan % di setiap batang adalah nilai batang dibandingkan nilai SKKI program.';
+  document.getElementById('stkNote').textContent = 'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKI = Nilai SKKI − Total Komitmen. Angka di ujung batang adalah jumlah nilai parameter yang tampil per program. Angka % di ujung batang adalah jumlah tersebut dibandingkan total seluruh nilai angka batang yang tampil, sedangkan % pada pop up setiap batang adalah nilai batang dibandingkan total nilai tumpukan batang program tersebut.';
 }
 
 const CMP_M = {
@@ -1996,7 +2035,7 @@ const cmpRefPlugin = {
   }
 };
 function renderCmpProg(){
-  const sel = cmpSel.value, selM = CMP_M[sel==='total' ? 'skki' : sel], vis = cmpVis;
+  const sel = selVal(cmpSel), selM = CMP_M[sel==='total' ? 'skki' : sel], vis = cmpVis;
   const arr = [...programs].sort((a,b)=>selM.f(b)-selM.f(a));
   const hasMoney = CMP_ORDER.some(m=>vis[m] && CMP_M[m].type==='bar');
   const hasPct   = CMP_ORDER.some(m=>vis[m] && CMP_M[m].type==='line');
@@ -2016,7 +2055,7 @@ function renderCmpProg(){
     const d = CMP_M[m];
     const base = {label:d.label, data:arr.map(p=>+d.f(p).toFixed(2)), hidden:!vis[m]};
     if(d.type==='bar') return {...base, type:'bar', backgroundColor:d.color, borderColor:d.color,
-      borderWidth:1, borderRadius:3, maxBarThickness:30, yAxisID:'y1', order:2};
+      borderWidth:1, borderRadius:0, maxBarThickness:30, yAxisID:'y1', order:2};
     return {...base, type:'line', showLine:false, pointStyle:'circle',
       pointRadius:7, pointHoverRadius:11, pointHitRadius:14,
       pointBackgroundColor:arr.map(()=>d.color+'99'), pointBorderColor:arr.map(()=>d.color), pointBorderWidth:1.5,
@@ -2133,32 +2172,48 @@ function sortItems(items, key){
   return [...items].sort((a,b)=>SORT_KEYS[key](b)-SORT_KEYS[key](a));
 }
 
+const UBAR_SER = [
+  {k:'skki',    label:'SKKI Terbit',              color:'#0B2E4F',  stack:'skki',  f:u=>M(u.skki)},
+  {k:'kon',     label:'Total Terkontrak',         color:'#B8860B',  stack:'kon',   f:u=>M(u.kon)},
+  {k:'sisaKon', label:'Sisa Belum Terkontrak',    color:'#B8860B80', stack:'kon',  f:u=>M(Math.max(u.skki-u.kon,0))},
+  {k:'rb',      label:'Realisasi Bayar',          color:'#0B6E6E',  stack:'bayar', f:u=>M(u.rb)},
+  {k:'sisa',    label:'Sisa Belum Terbayar',      color:'#0B6E6E80', stack:'bayar', f:u=>M(Math.max(u.kon-u.rb,0))}
+];
+const unitBarVis = UBAR_SER.map(()=>true);
+
 function buildCharts(prefix, items, shortName){
-  // 1. SKKI vs Terkontrak vs Realisasi
+  // 1. SKKI vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (batang mendatar, bertumpuk)
   const barSortEl = document.getElementById(prefix+'BarSort');
-  const renderBar = (key)=>{
-    legParam(prefix+'Bar', {all:-1, skki:0, kon:1, rb:2}, key);
+  const drawBar = ()=>{
     const v = legVis(prefix+'Bar');
-    const list = sortItems(items, key==='all' ? 'skki' : key);
+    const list = [...items].sort((a,b)=>unitBarSortValue(b,v)-unitBarSortValue(a,v));
     if(charts[prefix+'Bar']) charts[prefix+'Bar'].destroy();
     charts[prefix+'Bar'] = new Chart(document.getElementById(prefix+'BarChart'), {
       type:'bar',
       data:{
         labels: list.map(u=>shortName(u.name)),
-        datasets:[
-          {label:'SKKI Terbit', data:list.map(u=>M(u.skki)), backgroundColor:C.pln+'55', borderColor:C.pln, borderWidth:1, borderRadius:3, hidden:!v[0]},
-          {label:'Total Terkontrak', data:list.map(u=>M(u.kon)), backgroundColor:C.gold, borderRadius:3, hidden:!v[1]},
-          {label:'Realisasi Bayar', data:list.map(u=>M(u.rb)), backgroundColor:C.greenL, borderRadius:3, hidden:!v[2]}
-        ]
+        datasets: UBAR_SER.map((x,i)=>({label:x.label, data:list.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
+          borderRadius:0, borderSkipped:false, maxBarThickness:22, hidden:!v[i]}))
       },
       options:{
         indexAxis:'y', responsive:true, maintainAspectRatio:false,
-        plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtM(c.raw)}}},
-        scales:{x:{grid:{color:C.grid},ticks:{callback:v=>v.toLocaleString('id-ID')}}, y:{grid:{display:false}}}
+        plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>{
+          const u = list[c.dataIndex], k = UBAR_SER[c.datasetIndex].k, t = fmtM(c.raw);
+          if(k==='skki') return c.dataset.label+': '+t+' (100%)';
+          if(k==='kon')  return c.dataset.label+': '+t+' ('+fmtPct(pct(u.kon,u.skki))+' dari SKKI)';
+          if(k==='sisaKon') return c.dataset.label+': '+t+' ('+fmtPct(pct(c.raw*1e9,u.skki))+' dari SKKI)';
+          return c.dataset.label+': '+t+' ('+fmtPct(pct(c.raw*1e9,u.kon))+' dari Terkontrak)';
+        }}}},
+        scales:{
+          x:{stacked:true, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
+          y:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
+        }
       }
     });
     legSet(prefix+'Bar');
   };
+  const renderBar = key => { legParam(prefix+'Bar', {all:-1, skki:0, kon:1, sisaKon:2, rb:3, sisa:4}, key); drawBar(); };
+  LEG_REDRAW[prefix+'Bar'] = drawBar;
   barSortEl.addEventListener('change',()=>renderBar(barSortEl.value));
   renderBar(barSortEl.value);
 
@@ -2174,8 +2229,8 @@ function buildCharts(prefix, items, shortName){
       data:{
         labels: list.map(u=>shortName(u.name)),
         datasets:[
-          {label:'% Terkontrak', data:list.map(u=>+pct(u.kon,u.skki).toFixed(2)), backgroundColor:C.pln, borderRadius:3, maxBarThickness:14, hidden:!v[0]},
-          {label:'% Realisasi thd Kontrak', data:list.map(u=>+pct(u.rb,u.kon).toFixed(2)), backgroundColor:C.greenL, borderRadius:3, maxBarThickness:14, hidden:!v[1]}
+          {label:'% Terkontrak', data:list.map(u=>+pct(u.kon,u.skki).toFixed(2)), backgroundColor:C.pln, borderRadius:0, maxBarThickness:14, hidden:!v[0]},
+          {label:'% Realisasi thd Kontrak', data:list.map(u=>+pct(u.rb,u.kon).toFixed(2)), backgroundColor:C.greenL, borderRadius:0, maxBarThickness:14, hidden:!v[1]}
         ]
       },
       options:{
@@ -2199,7 +2254,7 @@ function buildCharts(prefix, items, shortName){
         label:'Sisa Belum Terbayar',
         data:bySisa.map(u=>M(u.sisa)),
         backgroundColor:bySisa.map(u=>u.sisa>=50e9?C.red:(u.sisa>=20e9?C.amber:C.greenL)),
-        borderRadius:3, maxBarThickness:28, barPercentage:0.95, categoryPercentage:0.7
+        borderRadius:0, maxBarThickness:28, barPercentage:0.95, categoryPercentage:0.7
       }]
     },
     options:{
@@ -2227,51 +2282,60 @@ function mkChart(id, cfg){
   return charts[id];
 }
 
-/* SKKI vs Terkontrak vs Realisasi */
-const UBAR_SER = [
-  {k:'skki', label:'SKKI Terbit',      color:C.pln+'55', border:C.pln, f:u=>M(u.skki)},
-  {k:'kon',  label:'Total Terkontrak', color:C.gold,                   f:u=>M(u.kon)},
-  {k:'rb',   label:'Realisasi Bayar',  color:C.greenL,                 f:u=>M(u.rb)}
-];
-const unitBarVis = [true,true,true];
+/* SKKI vs Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (batang tegak; Realisasi Bayar + Sisa = 1 tumpuk setinggi Terkontrak) */
 const unitBarSortEl = document.getElementById('unitBarSort');
+const UNIT_ABBR = {'UP3 Kudus':'UP3 KDS','UP3 Semarang':'UP3 SMG','UP3 Pekalongan':'UP3 PKL','UP3 Tegal':'UP3 TGL','UP3 Grobogan':'UP3 GBO','UP3 Purwokerto':'UP3 PWT','UP3 Cilacap':'UP3 CLP','UP3 Magelang':'UP3 MGL','UP3 Klaten':'UP3 KLT','UP3 Salatiga':'UP3 SLT','UP3 Sukoharjo':'UP3 SKH','UP3 Surakarta':'UP3 SKA','UP3 Yogyakarta':'UP3 YGY','UP2D Jawa Tengah':'UP2D JATENG'};
+/* Urutan batang: nilai parameter pertama yang tampil; jika berupa tumpukan, dijumlahkan seluruh tumpukan yang tampil */
+function unitBarSortValue(u, v){
+  const first = UBAR_SER.findIndex((x,i)=>v[i]);
+  if(first < 0) return M(u.skki);
+  const stk = UBAR_SER[first].stack;
+  return UBAR_SER.reduce((s,x,i)=> s + (v[i] && x.stack===stk ? x.f(u) : 0), 0);
+}
 function renderUnitBar(){
-  const key = unitBarSortEl.value, v = unitBarVis;
-  const arr = [...unitData].sort((a,b)=>b[key]-a[key]);
+  const v = unitBarVis;
+  const arr = [...unitData].sort((a,b)=>unitBarSortValue(b,v)-unitBarSortValue(a,v));
   mkChart('unitBarChart', {
     type:'bar',
     data:{
-      labels: arr.map(u=>unitShort(u.name)),
-      datasets: UBAR_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderColor:x.border||x.color, borderWidth:x.border?1:0, borderRadius:3, maxBarThickness:22, hidden:!v[i]}))
+      labels: arr.map(u=>UNIT_ABBR[u.name]||u.name),
+      datasets: UBAR_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
+        borderRadius:0, borderSkipped:false, maxBarThickness:22, hidden:!v[i]}))
     },
     options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtM(c.raw)}}},
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>{
+        const u = arr[c.dataIndex], k = UBAR_SER[c.datasetIndex].k, t = fmtM(c.raw);
+        if(k==='skki') return c.dataset.label+': '+t+' (100%)';
+        if(k==='kon')  return c.dataset.label+': '+t+' ('+fmtPct(pct(u.kon,u.skki))+' dari SKKI)';
+        if(k==='sisaKon') return c.dataset.label+': '+t+' ('+fmtPct(pct(c.raw*1e9,u.skki))+' dari SKKI)';
+        return c.dataset.label+': '+t+' ('+fmtPct(pct(c.raw*1e9,u.kon))+' dari Terkontrak)';
+      }}}},
       scales:{
-        x:{grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
-        y:{grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
+        x:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}},
+        y:{stacked:true, beginAtZero:true, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}}
       }
     }
   });
-  setLegCustom('unBarLeg', UBAR_SER.map((x,i)=>({label:x.label, color:x.border||x.color, off:!v[i]})), i=>{ if(togArr(unitBarVis,i)) renderUnitBar(); });
+  setLegCustom('unBarLeg', UBAR_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitBarVis,i)) renderUnitBar(); });
 }
 
 /* % Terkontrak vs % Realisasi */
 const UPCT_SER = [
-  {label:'% Terkontrak thd SKKI',      color:C.pln,   f:u=>+pct(u.kon,u.skki).toFixed(2)},
-  {label:'% Realisasi thd Terkontrak', color:C.greenL, f:u=>+pct(u.rb,u.kon).toFixed(2)}
+  {k:'pctKon', label:'% Terkontrak thd SKKI',      color:C.pln,   f:u=>+pct(u.kon,u.skki).toFixed(2)},
+  {k:'pctRb',  label:'% Realisasi thd Terkontrak', color:C.greenL, f:u=>+pct(u.rb,u.kon).toFixed(2)}
 ];
 const unitPctVis = [true,true];
 const unitPctSortEl = document.getElementById('unitPctSort');
 function renderUnitPct(){
-  const key = unitPctSortEl.value, v = unitPctVis;
+  const key = selVal(unitPctSortEl)==='all' ? 'pctKon' : selVal(unitPctSortEl), v = unitPctVis;
   const get = key==='pctRb' ? (u=>pct(u.rb,u.kon)) : (u=>pct(u.kon,u.skki));
   const arr = [...unitData].sort((a,b)=>get(b)-get(a));
   mkChart('unitPctChart', {
     type:'bar',
     data:{
       labels: arr.map(u=>unitShort(u.name)),
-      datasets: UPCT_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:3, maxBarThickness:14, hidden:!v[i]}))
+      datasets: UPCT_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:0, maxBarThickness:14, hidden:!v[i]}))
     },
     options:{
       indexAxis:'y', responsive:true, maintainAspectRatio:false,
@@ -2285,55 +2349,24 @@ function renderUnitPct(){
   setLegCustom('unPctLeg', UPCT_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitPctVis,i)) renderUnitPct(); });
 }
 
-/* Realisasi & sisa belum terbayar thd terkontrak */
-const UREQ_SER = [
-  {k:'real', label:'Realisasi Bayar',     color:C.greenL,   f:u=>M(u.rb)},
-  {k:'sisa', label:'Sisa Belum Terbayar', color:C.red+'99', f:u=>M(Math.max(u.sisa,0))}
-];
-const unitReqVis = [true,true];
-const ureqSortEl = document.getElementById('ureqSort');
-function renderUnitReq(){
-  const key = ureqSortEl.value, v = unitReqVis;
-  const sorter = key==='all'
-    ? (u=>UREQ_SER.reduce((s,x,i)=>s+(v[i]?x.f(u):0),0))
-    : (u=>(UREQ_SER.find(s=>s.k===key)||UREQ_SER[0]).f(u));
-  const arr = [...unitData].sort((a,b)=>sorter(b)-sorter(a));
-  mkChart('unitReqChart', {
-    type:'bar',
-    data:{
-      labels: arr.map(u=>unitShort(u.name)),
-      datasets: UREQ_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:3, maxBarThickness:18, hidden:!v[i]}))
-    },
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtM(c.raw)}}},
-      scales:{
-        x:{grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
-        y:{grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
-      }
-    }
-  });
-  setLegCustom('ureqLeg', UREQ_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitReqVis,i)) renderUnitReq(); });
-}
-
 /* Sisa SKKI belum masuk komitmen */
-const unitSisaSkki = unitData.map(u=>({name:u.name, v:u.skki-u.kon})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+const unitSisaSkki = unitData.map(u=>({name:u.name, v:u.skki-u.kon})).sort((a,b)=>b.v-a.v);
 mkChart('unitSisaSkkiChart', {
   type:'bar',
   data:{
     labels: unitSisaSkki.map(x=>unitShort(x.name)),
     datasets:[{
-      label:'Sisa SKKI Belum Masuk Komitmen',
+      label:'Sisa SKKI Belum Terkontrak',
       data: unitSisaSkki.map(x=>M(x.v)),
-      backgroundColor: unitSisaSkki.map(x=>M(x.v)>=5 ? C.red : (M(x.v)>=1 ? C.amber : C.greenL)),
-      borderRadius:3, maxBarThickness:18
+      backgroundColor: unitSisaSkki.map(x=>M(x.v)<0 ? '#000000' : (M(x.v)>=5 ? C.red : (M(x.v)>=1 ? C.amber : C.greenL))),
+      borderRadius:0, maxBarThickness:18
     }]
   },
   options:{
     indexAxis:'y', responsive:true, maintainAspectRatio:false,
     plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'Sisa SKKI: '+fmtM(c.raw)}}},
     scales:{
-      x:{min:0, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
+      x:{grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
       y:{grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
     }
   }
@@ -2367,15 +2400,12 @@ mkChart('unitSisaSkkiChart', {
           title.textContent = point.label;
           const row = document.createElement('div');
           row.className = 'popup-value';
-          const swatch = document.createElement('i');
-          swatch.className = 'popup-swatch';
           const popupColor = point.dataset.backgroundColor[point.dataIndex] || point.dataset.glowColors?.[point.dataIndex] || '#000000';
-          swatch.style.background = popupColor;
           box.style.backgroundColor = popupColor + '26';
           box.style.borderColor = popupColor + '99';
           const value = document.createElement('span');
-          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw);
-          row.append(swatch, value);
+          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw) + ' (' + fmtPct(pct(point.raw, sum(unitData,u=>M(u.rb)))) + ')';
+          row.append(value);
           box.replaceChildren(title, row);
           box.style.display = 'block';
           box.setAttribute('aria-hidden', 'false');
@@ -2459,6 +2489,12 @@ mkChart('unitSisaSkkiChart', {
         }
 
 
+function syncShowAll(btnId, chart){
+  const b = document.getElementById(btnId); if(!b) return;
+  let hid = false;
+  for(let i=0;i<chart.data.labels.length;i++) if(!chart.getDataVisibility(i)) hid = true;
+  b.hidden = !hid;
+}
 const unitDonutFx = {
   id:'unitDonutFx',
   beforeLayout(chart){
@@ -2538,8 +2574,43 @@ const unitDonutFx = {
             const key = [W, H, cx, cy, R, ...L.map(o => `${o.s.toFixed(5)}:${o.e.toFixed(5)}:${o.vis}`)].join('|');
             ctx.save();
             ctx.font = `400 ${fontSize}px Arial, Helvetica, sans-serif`;
+            /* label yang tercoret (tidak tampil) dilepas dari donut dan berjajar ke bawah
+               di sisi kanan/kiri donut, sesuai sisi tempat label itu berada sebelum tercoret */
+            const sideMem = chart._sideMem || (chart._sideMem = {});
+            L.forEach(o => { if (o.vis) sideMem[o.i] = o.sd > 0 ? 'right' : 'left'; });
+            const hiddenL = L.filter(o => !o.vis);
+            const hiddenObs = [];
+            if (hiddenL.length) {
+              const cols = { right: [], left: [] };
+              hiddenL.forEach(o => {
+                o.text = String(labels[o.i]);
+                o.lines = [o.text];
+                o.height = lineHeight;
+                o.width = ctx.measureText(o.text).width + 4;
+                cols[sideMem[o.i] === 'left' ? 'left' : 'right'].push(o);
+              });
+              ['right', 'left'].forEach(sd => {
+                const list = cols[sd].slice().sort((p,q)=>Math.sin(p.mid)-Math.sin(q.mid));
+                if (!list.length) return;
+                const colW = Math.max(...list.map(o => o.width));
+                const xL = sd === 'right' ? W - pad - colW : pad;   // mepet ke tepi kanan / kiri grafik
+                const step = lineHeight + 6;
+                const y0 = H / 2 - (list.length - 1) * step / 2;      // dikumpulkan jadi satu tumpukan atas-bawah, tepat di tengah tepi
+                const ys = list.map((o, k) => y0 + k * step);
+                const topLim = pad + lineHeight / 2, botLim = H - pad - lineHeight / 2;
+                const shift = Math.max(0, topLim - ys[0]) - Math.max(0, ys[ys.length - 1] - botLim);
+                list.forEach((o, k) => {
+                  const y = ys[k] + shift;
+                  const ox = sd === 'right' ? W - pad - o.width : pad;   // rata ke tepi (kanan: rata kanan, kiri: rata kiri)
+                  o.xL = ox; o.xR = ox + o.width; o.yT = y - lineHeight / 2; o.yB = o.yT + lineHeight;
+                  o.tx = ox + o.width / 2; o.ty = y; o.side = sd; o.p0 = null; o.p1 = null; o.path = [];
+                  hiddenObs.push(o);
+                });
+              });
+            }
+            const visCount = L.filter(o => o.vis).length;
             if (chart._labelLayout?.key === key) {
-              L.forEach((o, i) => Object.assign(o, chart._labelLayout.items[i]));
+              L.forEach((o, i) => { if (o.vis) Object.assign(o, chart._labelLayout.items[i]); });
             } else {
               const intersects = (a, b) => a.xL < b.xR + 4 && a.xR + 4 > b.xL && a.yT < b.yB + 4 && a.yB + 4 > b.yT;
               const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
@@ -2552,6 +2623,7 @@ const unitDonutFx = {
                 return corners.some((c, i) => segmentHit(p.p0, p.p1, c, corners[(i + 1) % 4]));
               };
               const candidates = L.map(o => {
+                if (!o.vis) return [];
                 const raw = String(labels[o.i]);
                 o.text = isProgram ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : raw;
                 const list = [];
@@ -2609,11 +2681,11 @@ const unitDonutFx = {
               });
               let solution = null;
               for (let attempt = 0; attempt < 256 && !solution; attempt++) {
-                const order = L.map((o, i) => i).sort((a, b) => {
+                const order = L.map((o, i) => i).filter(i => L[i].vis).sort((a, b) => {
                   if (attempt === 0) return (L[a].e - L[a].s) - (L[b].e - L[b].s);
                   return Math.sin((a + 1) * (attempt + 3) * 12.9898) - Math.sin((b + 1) * (attempt + 3) * 12.9898);
                 });
-                const chosen = [];
+                const chosen = hiddenObs.slice();
                 const result = [];
                 for (const i of order) {
                   let pick = null, best = Infinity;
@@ -2630,7 +2702,7 @@ const unitDonutFx = {
                   chosen.push(pick);
                   result[i] = pick;
                 }
-                if (chosen.length === L.length) solution = result;
+                if (chosen.length === visCount + hiddenObs.length) solution = result;
               }
               if (!solution) {
                 chart._layoutFailed = true;
@@ -2638,7 +2710,7 @@ const unitDonutFx = {
                 return;
               }
               chart._layoutFailed = false;
-              L.forEach((o, i) => Object.assign(o, solution[i], { path: [solution[i].p0, solution[i].p1] }));
+              L.forEach((o, i) => { if (o.vis) Object.assign(o, solution[i], { path: [solution[i].p0, solution[i].p1] }); });
               chart._labelLayout = {
                 key,
                 items: L.map(o => ({
@@ -2706,6 +2778,7 @@ const unitDonutFx = {
             drawDonutGlow(chart, ctx, arcs);
             ctx.restore();
             chart._dfx = st;
+            if (chart.canvas.id === 'unitDonutChart') syncShowAll('unitDonutShowAll', chart);
   }
 };
 
@@ -2713,6 +2786,12 @@ const unitDonutEl = document.getElementById('unitDonutChart');
 const UDN = [...unitData].sort((a,b)=>b.rb-a.rb);
 const udColor = name => unitColors[unitData.findIndex(u=>u.name===name) % unitColors.length];
 unitDonutEl.dataset.center = fmtM(sum(unitData,u=>M(u.rb)));
+document.getElementById('unitDonutShowAll').addEventListener('click', ()=>{
+  const c = charts.unitDonut; if(!c) return;
+  c.data.labels.forEach((_,i)=>{ if(!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+  c.setActiveElements([]); c._dhover = -1; c._pulse = null;
+  c.update();
+});
 unitDonutEl.dataset.label = 'Total ' + unitData.length + ' Unit';
 charts.unitDonut = new Chart(unitDonutEl, {
   type:'doughnut',
@@ -2745,10 +2824,16 @@ charts.unitDonut = new Chart(unitDonutEl, {
 /* ---------- panggil grafik unit ---------- */
 renderUnitBar();
 renderUnitPct();
-renderUnitReq();
-unitBarSortEl.addEventListener('change', renderUnitBar);
-unitPctSortEl.addEventListener('change', renderUnitPct);
-ureqSortEl.addEventListener('change', renderUnitReq);
+unitBarSortEl.addEventListener('change', ()=>{
+  const k = unitBarSortEl.value;      // parameter dipilih -> hanya batang itu tampil, legend lainnya tercoret
+  UBAR_SER.forEach((x,i)=>{ unitBarVis[i] = (k==='all') || x.k===k; });
+  renderUnitBar();
+});
+unitPctSortEl.addEventListener('change', ()=>{
+  const k = unitPctSortEl.value;      // parameter dipilih -> hanya batang itu tampil, legend lainnya tercoret
+  UPCT_SER.forEach((x,i)=>{ unitPctVis[i] = (k==='all') || x.k===k; });
+  renderUnitPct();
+});
 
 /* ---------- SPEEDOMETER KARTU SKOR ---------- */
 function speedometer(label, amount, reference, basis, cls){
@@ -2807,7 +2892,7 @@ const GAUGES = {
   'un-skki':   {amount:UNT.skki,  reference:UNT.skki,  basis:'Dari total SKKI unit'},
   'un-kon':    {amount:UNT.kon,   reference:UNT.skki,  basis:'Dari SKKI terbit'},
   'un-rb':     {amount:UNT.rb,    reference:UNT.kon,   basis:'Dari terkontrak'},
-  'un-sisa':   {amount:UNT.sisa,  reference:UNT.kon,   basis:'Dari komitmen'}
+  'un-sisa':   {amount:UNT.sisa,  reference:UNT.kon,   basis:'Dari terkontrak'}
 };
 
 document.querySelectorAll('.card[data-g]').forEach(card=>{
@@ -2824,6 +2909,6 @@ document.querySelectorAll('.card[data-g]').forEach(card=>{
 
 /* ---------- INIT SORTABLE TABLES ---------- */
 document.querySelectorAll('table').forEach(t=>makeTableSortable(t, false));
-  </script>
+</script>
 </body>
 </html>

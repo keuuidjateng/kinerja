@@ -367,7 +367,7 @@
     }
     .chart-toolbar label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       color: var(--grey);
       white-space: nowrap;
     }
@@ -406,7 +406,7 @@
     .leg i {
       width: 11px;
       height: 10px;
-      border-radius: 2px;
+      border-radius: 0;
       display: inline-block;
     }
     .leg-hint {
@@ -463,6 +463,32 @@
       outline: 2px solid var(--teal);
       outline-offset: 2px;
     }
+
+    /* TOMBOL "TAMPILKAN SEMUA" (donut): muncul hanya saat ada legend yang tercoret */
+    .donut-showall {
+      display: block;
+      margin: 8px auto 2px;
+      padding: 6px 16px;
+      border: 1px solid #0b645e;
+      border-radius: 0;
+      background: #0b645e;
+      color: #fff;
+      font: 400 12px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      transition: background-color .2s, color .2s;
+    }
+    /* hover: transparan 70% (opasitas 30%), teks gelap agar kontras */
+    .donut-showall:hover {
+      background: rgba(11, 100, 94, 0.3);
+      color: var(--navy-d);
+    }
+    .donut-showall:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+    .donut-showall[hidden] {
+      display: none;
+    }
     .ai-donut-popup {
       position: fixed;
       z-index: 10000;
@@ -478,22 +504,15 @@
       border: 1px solid var(--line);
       box-shadow: 0 3px 10px rgba(8, 30, 54, .22);
     }
-    .ai-donut-popup strong {
+    .ai-donut-popup .popup-title {
       display: block;
       margin-bottom: 4px;
       font-size: 12px;
-    }
-    .ai-donut-popup .popup-value {
-      display: flex;
-      align-items: center;
-      gap: 7px;
       font-weight: 700;
     }
-    .ai-donut-popup .popup-swatch {
-      width: 10px;
-      height: 10px;
-      flex: 0 0 10px;
-      border-radius: 1px;
+    .ai-donut-popup .popup-value {
+      display: block;
+      font-weight: 400;
     }
 
     /* KELOMPOK GRAFIK */
@@ -809,7 +828,8 @@
     }
     @media print {
       .tabs,
-      .chart-toolbar {
+      .chart-toolbar,
+      .donut-showall {
         display: none;
       }
       .panel {
@@ -916,7 +936,7 @@
             <div class="grp-head">
               <span>Year On Year Pendapatan Usaha</span>
               <div class="chart-toolbar">
-                <label for="grpRevSort">Urutkan berdasarkan:</label>
+                <label for="grpRevSort">Urutkan</label>
                 <select id="grpRevSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="c">Realisasi s.d. 31-Okt-26</option>
@@ -944,7 +964,7 @@
             <div class="grp-head">
               <span>Year On Year Beban Usaha</span>
               <div class="chart-toolbar">
-                <label for="grpExpSort">Urutkan berdasarkan:</label>
+                <label for="grpExpSort">Urutkan</label>
                 <select id="grpExpSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="c">Realisasi s.d. 31-Okt-26</option>
@@ -968,7 +988,7 @@
           <div class="box-head">
             <h3 id="devTitle">Deviasi YoY Pendapatan Usaha</h3>
             <div class="chart-toolbar">
-              <label for="devSort">Urutkan berdasarkan:</label>
+              <label for="devSort">Urutkan</label>
               <select id="devSort">
                 <option value="all" selected>Semua parameter</option>
                 <option value="a">Deviasi (Rp Miliar)</option>
@@ -982,7 +1002,7 @@
           <div class="box-head">
             <h3 id="begTitle">Deviasi YoY Beban Usaha</h3>
             <div class="chart-toolbar">
-              <label for="begSort">Urutkan berdasarkan:</label>
+              <label for="begSort">Urutkan</label>
               <select id="begSort">
                 <option value="all" selected>Semua parameter</option>
                 <option value="a">Deviasi (Rp Miliar)</option>
@@ -1047,7 +1067,7 @@
             <div class="grp-head">
               <span>Year On Year Aset</span>
               <div class="chart-toolbar">
-                <label for="grpAsetSort">Urutkan berdasarkan:</label>
+                <label for="grpAsetSort">Urutkan</label>
                 <select id="grpAsetSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="c">Realisasi s.d. 31-Okt-26</option>
@@ -1076,7 +1096,7 @@
             <div class="grp-head">
               <span>Year On Year Pendanaan</span>
               <div class="chart-toolbar">
-                <label for="grpDanaSort">Urutkan berdasarkan:</label>
+                <label for="grpDanaSort">Urutkan</label>
                 <select id="grpDanaSort">
                   <option value="all" selected>Semua parameter</option>
                   <option value="c">Realisasi s.d. 31-Okt-26</option>
@@ -1344,6 +1364,7 @@
     Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
     Chart.defaults.color = '#41526B';
     Chart.defaults.font.size = 11;
+    Chart.defaults.font.weight = 'normal';
 
     const C = {
       pln: '#0B2E4F',
@@ -1428,8 +1449,28 @@
     ];
 
     function toolbar(selId, opts) {
-      return `<div class="chart-toolbar"><label for="${selId}">Urutkan berdasarkan:</label>
+      return `<div class="chart-toolbar"><label for="${selId}">Urutkan</label>
     <select id="${selId}">${opts.map(([v, t], i) => `<option value="${v}"${i === 0 ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
+    }
+
+    /* Opsi "Sesuai legend": tampil di isian dropdown saat ada legend yang tercoret, sehingga memilih
+       "Semua parameter" dari daftar yang terbuka selalu menghasilkan perubahan dan grafik kembali tampil semua */
+    function ensureCustomOption(sel) {
+      if (!sel || sel.querySelector('option[value="custom"]')) return;
+      const o = document.createElement('option');
+      o.value = 'custom';
+      o.textContent = 'Sesuai legend';
+      o.disabled = true;
+      sel.appendChild(o);
+    }
+    function markCustom(sel) {
+      if (sel && sel.value !== 'custom') {
+        sel.dataset.prev = sel.value;
+        sel.value = 'custom';
+      }
+    }
+    function selVal(sel) {
+      return sel.value === 'custom' ? (sel.dataset.prev || sel.options[0].value) : sel.value;
     }
 
     function bindSort(selId, fn) {
@@ -1606,6 +1647,11 @@
           inner: a0.innerRadius
         };
         if (chart._donut) {
+          const sa = chart._donut.showAll;
+          if (sa) {
+            const anyHidden = chart.data.labels.some((_, i) => !chart.getDataVisibility(i));
+            if (sa.hidden === anyHidden) sa.hidden = !anyHidden;
+          }
           document.querySelectorAll('#' + chart._donut.legend + ' button').forEach(button => {
             const visible = chart.getDataVisibility(+button.dataset.i);
             button.classList.toggle('off', !visible);
@@ -1622,7 +1668,7 @@
     /* warna pop-up & kontras teks */
     const ALPHA_POPUP = 0.75;
     const hexRgb = h => {
-    h = String(h).replace('#', '');
+      h = String(h).replace('#', '');
       if (h.length === 3) h = h.split('').map(c => c + c).join('');
       const n = parseInt(h.slice(0, 6), 16);
       return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -1637,7 +1683,7 @@
       return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
     };
     const lumHex = h => {
-    const c = hexRgb(h).map(v => {
+      const c = hexRgb(h).map(v => {
         v /= 255;
         return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
       });
@@ -1672,8 +1718,7 @@
         hue: rgbaStr(color, ALPHA_POPUP),
         text: out.text,
         veil: out.veil ? rgbaStr(out.veilHex, out.veil) : null,
-        edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65),
-        swatch: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.8)
+        edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65)
       };
     }
 
@@ -1711,17 +1756,14 @@
       }
       const color = chart.data.datasets[0].backgroundColor[point.dataIndex] || C.pln;
       const skin = popupSkin(color, cfg.colors);
-      const title = document.createElement('strong');
+      const title = document.createElement('div');
+      title.className = 'popup-title';
       title.textContent = point.label;
       const row = document.createElement('div');
       row.className = 'popup-value';
-      const swatch = document.createElement('i');
-      swatch.className = 'popup-swatch';
       const value = document.createElement('span');
-      value.textContent = (cfg.metric || 'Nilai') + ': ' + fmtRpV(point.raw) + ' (' + fmtN1(pctFn(point.raw, cfg.total)) + '% ' + cfg.basis + ')';
-      swatch.style.background = skin.swatch;
-      swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-      row.append(swatch, value);
+      value.textContent = (cfg.metric || 'Nilai') + ': ' + fmtRpV(point.raw) + ' (' + fmtN1(pctFn(point.raw, cfg.total)) + '%)';
+      row.append(value);
       box.replaceChildren(title, row);
       box.style.backgroundColor = skin.hue;
       box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
@@ -1790,6 +1832,22 @@
         const mid = (a.startAngle + a.endAngle) / 2;
         setDonutHover(ch, i, { x: a.x + a.outerRadius * Math.cos(mid), y: a.y + a.outerRadius * Math.sin(mid) });
       };
+      /* tombol "Tampilkan Semua": di bawah teks "(Klik legend ...)", hanya muncul saat ada legend yang tercoret */
+      const showAll = document.createElement('button');
+      showAll.type = 'button';
+      showAll.className = 'donut-showall';
+      showAll.textContent = 'Tampilkan Semua';
+      showAll.hidden = true;
+      const hint = legEl.nextElementSibling;
+      (hint && hint.classList.contains('leg-hint') ? hint : legEl).after(showAll);
+      showAll.onclick = () => {
+        setDonutHover(ch, -1, null);
+        labels.forEach((_, i) => {
+          if (!ch.getDataVisibility(i)) ch.toggleDataVisibility(i);
+        });
+        ch.update('none');
+      };
+      ch._donut.showAll = showAll;
       legEl.onmouseover = highlight;
       legEl.onmouseleave = () => setDonutHover(ch, -1, null);
       legEl.addEventListener('focusin', highlight);
@@ -1805,7 +1863,7 @@
        gap=true : di ujung batang yang lebih pendek ditambahkan batang selisih (arsiran tebal)
                   sampai ke ujung batang yang lebih panjang; batang selisih ini adalah
                   parameter "Deviasi (Rp)" pada dropdown. */
-    function groupChart(containerId, name, items, mode, gap) {
+    function groupChart(containerId, name, items, mode, gap, goodWhenUp) {
       const cid = 'gc' + containerId.slice(3), selId = containerId + 'Sort', legendId = containerId + 'Leg';
       const solid = mode === 'gold' ? C.gold : C.pln;
       const soft = mode === 'gold' ? 'rgba(201,162,39,.35)' : 'rgba(11,46,79,.35)';
@@ -1813,31 +1871,39 @@
       document.getElementById(containerId).innerHTML =
         `<div class="mini-chart"><h4>${name}: 31 Okt 2025 vs 31 Okt 2026 <span id="${cid}Unit"></span></h4><div style="position:relative;height:${h}px"><canvas id="${cid}"></canvas></div></div>`;
       const selEl = document.getElementById(selId), legEl = document.getElementById(legendId);
+      ensureCustomOption(selEl);
+      /* warna arsiran deviasi per item (hijau = menguntungkan, merah = tidak menguntungkan):
+         goodWhenUp = true  (Pendapatan, Aset, Pendanaan): 2025 > 2026 -> merah, selain itu hijau
+         goodWhenUp = false (Beban Usaha)                : 2025 > 2026 -> hijau, selain itu merah */
+      const devColor = x => ((x.c >= x.p) === goodWhenUp ? C.green : C.red);
+      const devColors = [C.red, C.green].filter(k => items.some(x => devColor(x) === k));
+      const devSwatch = devColors.length === 1
+        ? hatchCss(devColors[0])
+        : devColors.map((k, i) => `${hatchCss(k)} ${i === 0 ? 'left' : 'right'} / 50% 100% no-repeat`).join(',');
       const series = [
         { label: 's.d. 31-Okt-26', css: solid },
         { label: 's.d. 31-Okt-25', css: soft }
       ];
-      if (gap) series.push({ label: 'Deviasi (Rp)', css: hatchCss(solid) });
+      if (gap) series.push({ label: 'Deviasi (Rp)', css: devSwatch });
       let vis = series.map(() => true);
       const drawLegend = () => {
         legEl.innerHTML = series.map((x, i) => `<span data-i="${i}" class="${vis[i] ? '' : 'off'}"><i style="background:${x.css}"></i>${x.label}</span>`).join('');
       };
-      /* batang selisih: warna mengikuti batang yang lebih pendek, dibedakan dengan arsiran tebal */
-      const gapFillSolid = hatch(solid, 'rgba(255,255,255,.62)');   /* 2026 (pekat) yang lebih kecil */
-      const gapFillSoft = hatch(soft, solid);                        /* 2025 (transparan) yang lebih kecil */
-      const bar = (label, data, bg, stack, hidden) => ({
+      /* batang selisih: arsiran tebal berwarna hijau/merah menurut aturan di atas */
+      const gapSolid = x => hatch(devColor(x), 'rgba(255,255,255,.62)');   /* 2026 (pekat) yang lebih kecil */
+      const gapSoft = x => hatch(rgbaStr(devColor(x), .35), devColor(x));  /* 2025 (transparan) yang lebih kecil */
+      const bar = (label, data, bg, stack, hidden, border = solid) => ({
         label,
         data,
         backgroundColor: bg,
-        borderColor: solid,
+        borderColor: border,
         borderWidth: 1,
-        borderRadius: 3,
         maxBarThickness: 20,
         stack,
         hidden
       });
       function draw() {
-        const val = selEl.value, sk = val === 'all' ? 'c' : val;
+        const val = selVal(selEl), sk = val === 'all' ? 'c' : val;
         const list = [...items].sort((a, b) => GRP_SORT[sk](b) - GRP_SORT[sk](a));
         const s = scaleFor(list.flatMap(x => [x.p, x.c]));
         const onlyV = gap && vis[2] && !vis[0] && !vis[1];
@@ -1847,18 +1913,17 @@
           ds.push({
             label: 'Deviasi (Rp)',
             data: list.map(x => x.v / s.d),
-            backgroundColor: list.map(x => x.c < x.p ? gapFillSolid : gapFillSoft),
-            borderColor: solid,
+            backgroundColor: list.map(x => x.c < x.p ? gapSolid(x) : gapSoft(x)),
+            borderColor: list.map(devColor),
             borderWidth: 1,
-            borderRadius: 3,
             maxBarThickness: 26,
             stack: 'g'
           });
         } else {
           ds.push(bar('s.d. 31-Okt-26', list.map(x => x.c / s.d), solid, 'y26', !vis[0]));
-          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.c < x.p ? (x.p - x.c) / s.d : null), gapFillSolid, 'y26', !vis[2]));
+          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.c < x.p ? (x.p - x.c) / s.d : null), list.map(gapSolid), 'y26', !vis[2], list.map(devColor)));
           ds.push(bar('s.d. 31-Okt-25', list.map(x => x.p / s.d), soft, 'y25', !vis[1]));
-          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.p <= x.c ? (x.c - x.p) / s.d : null), gapFillSoft, 'y25', !vis[2]));
+          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.p <= x.c ? (x.c - x.p) / s.d : null), list.map(gapSoft), 'y25', !vis[2], list.map(devColor)));
         }
         if (charts[cid]) charts[cid].destroy();
         charts[cid] = new Chart(document.getElementById(cid), {
@@ -1881,8 +1946,8 @@
               }
             },
             scales: {
-              x: { grid: { color: C.gridc }, stacked: gap || onlyV, ticks: { callback: x => nfDec.format(x) } },
-              y: { grid: { display: false }, stacked: gap || onlyV }
+              x: { grid: { color: C.gridc }, stacked: gap || onlyV, ticks: { font: { weight: 'normal' }, callback: x => nfDec.format(x) } },
+              y: { grid: { display: false }, stacked: gap || onlyV, ticks: { font: { weight: 'normal' } } }
             }
           }
         });
@@ -1902,6 +1967,7 @@
         if (!t) return;
         const i = +t.dataset.i;
         if (vis[i] && vis.filter(Boolean).length === 1) return;      /* minimal satu seri tetap tampil */
+        markCustom(selEl);                                            /* dropdown menampilkan "Sesuai legend" */
         vis[i] = !vis[i];
         drawLegend();
         draw();
@@ -1926,7 +1992,7 @@
         type: 'bar',
         data: {
           labels: items.map(x => x.k),
-          datasets: [{ data: items.map(x => pctMode ? x.pct : x.v / s.d), backgroundColor: color, borderRadius: 3, maxBarThickness: 26 }]
+          datasets: [{ data: items.map(x => pctMode ? x.pct : x.v / s.d), backgroundColor: color, maxBarThickness: 26 }]
         },
         options: {
           responsive: true,
@@ -1942,8 +2008,8 @@
             }
           },
           scales: {
-            x: { grid: { color: C.gridc }, ticks: { callback: v => nfDec.format(v) + (pctMode ? '%' : '') } },
-            y: { grid: { display: false } }
+            x: { grid: { color: C.gridc }, ticks: { font: { weight: 'normal' }, callback: v => nfDec.format(v) + (pctMode ? '%' : '') } },
+            y: { grid: { display: false }, ticks: { font: { weight: 'normal' } } }
           }
         }
       });
@@ -1996,7 +2062,7 @@
           iv('Penyambungan', L['Penyambungan Pelanggan']),
           iv('Lain-lain', L['Lain-lain'])
         ];
-        groupChart('grpRev', 'Item Pendapatan Usaha', revItems, 'navy', true);
+        groupChart('grpRev', 'Item Pendapatan Usaha', revItems, 'navy', true, true);
 
         /* Kelompok Item Beban Usaha — satu grafik, induk saja */
         const begItems = [
@@ -2007,7 +2073,7 @@
           iv('Administrasi', L['Administrasi']),
           iv('Lainnya', L['Lainnya (sewa, BBM, dll.)'])
         ];
-        groupChart('grpExp', 'Item Beban Usaha', begItems, 'gold', true);
+        groupChart('grpExp', 'Item Beban Usaha', begItems, 'gold', true, false);
 
         /* Deviasi YoY Pendapatan — navy, dengan dropdown Urutkan */
         devChartInit('devChart', 'devSort', 'devTitle', 'Deviasi YoY Pendapatan Usaha', revItems, C.pln, false);
@@ -2048,7 +2114,7 @@
           iv('Properti Investasi', N['Properti Investasi']),
           iv('Aset Tidak Lancar Lainnya', N['Aset Tidak Lancar Lainnya'])
         ];
-        groupChart('grpAset', 'Item Aset', asetItems, 'navy', true);
+        groupChart('grpAset', 'Item Aset', asetItems, 'navy', true, true);
 
         /* Kelompok Item Pendanaan — satu grafik, induk saja, format sama dengan Year On Year Beban Usaha */
         const danaItems = [
@@ -2057,7 +2123,7 @@
           iv('Ekuitas', N['EKUITAS']),
           iv('Liabilitas Jangka Pendek', N['LIABILITAS JANGKA PENDEK'])
         ];
-        groupChart('grpDana', 'Item Pendanaan', danaItems, 'gold', true);
+        groupChart('grpDana', 'Item Pendanaan', danaItems, 'gold', true, true);
 
         /* Deviasi YoY Aset — bawah kolom kiri, navy */
         devBox('devAsetBox', 'Deviasi YoY Aset', asetItems, C.pln);
