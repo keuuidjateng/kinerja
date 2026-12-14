@@ -631,6 +631,85 @@
         color: var(--navy-d);
       }
 
+      .ctrl-left {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+
+      .ms {
+        position: relative;
+      }
+
+      .ms-btn {
+        display: block;
+        width: auto;
+        min-width: 200px;
+        padding: 7px 30px 7px 10px;
+        font-size: 12.5px;
+        font-family: inherit;
+        text-align: left;
+        white-space: nowrap;
+        border: 1px solid #CCD3DB;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+        border-radius: 4px;
+        color: var(--navy-d);
+        cursor: pointer;
+      }
+
+      .ms-btn:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 1px;
+      }
+
+      .ms-panel {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 0;
+        z-index: 30;
+        min-width: 100%;
+        max-height: 280px;
+        overflow-y: auto;
+        padding: 4px 0;
+        background: #fff;
+        border: 1px solid #CCD3DB;
+        border-radius: 4px;
+        box-shadow: 0 4px 14px rgba(8, 30, 54, .16);
+      }
+
+      .ms-panel[hidden] {
+        display: none;
+      }
+
+      .ms-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px 5px 10px;
+        font-size: 12.5px;
+        color: var(--navy-d);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .chart-toolbar .ms-item {
+        font-size: 12.5px;
+        color: var(--navy-d);
+      }
+
+      .ms-item:hover {
+        background: #EEF2F6;
+      }
+
+      .ms-item input {
+        margin: 0;
+        width: 14px;
+        height: 14px;
+        accent-color: var(--teal);
+        cursor: pointer;
+      }
+
       .box-head .chart-toolbar {
         margin: 0;
       }
@@ -1475,13 +1554,14 @@
             <div style="text-align:center"><button type="button" id="unitDonutShowAll" class="btn-show-all" hidden>Tampilkan Semua</button></div>
           </div>
 
-          <div class="note">% Bayar = Realisasi Bayar ÷ Nilai SKKO unit. % Disburse = Realisasi Bayar ÷ Total AKO (<span id="akoLbl"></span>) sesuai definisi lembar sumber. Grafik tidak menyertakan UID agar skala unit UP3/UP2D terbaca; angka UID tersedia di tabel.</div>
+          <div class="note">% Bayar = Realisasi Bayar ÷ Nilai SKKO unit. % Disburse = Realisasi Bayar ÷ Total AKO (<span id="akoLbl"></span>) sesuai definisi lembar sumber. Grafik menyertakan UID (ditulis “UID Jawa Tengah”; pada tabel tertulis nama lengkap UID Jawa Tengah &amp; D.I. Yogyakarta). Karena skala UID jauh di atas unit lain, gunakan tooltip atau tabel untuk membaca angka UP3/UP2D.</div>
         </div>
 
         <div class="section">
           <div class="box">
             <h3>SKKO vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (Rp Miliar)</h3>
             <div class="ctrl-row">
+              <div class="ctrl-left">
               <div class="chart-toolbar"><label for="unitBarSort">Urutkan</label>
                 <select id="unitBarSort">
                   <option value="all" selected>Semua parameter</option>
@@ -1492,6 +1572,13 @@
                   <option value="sisa">Sisa Belum Terbayar</option>
                   <option value="custom" disabled>Sesuai legend</option>
                 </select>
+              </div>
+              <div class="chart-toolbar"><label id="unitPickLbl">Unit</label>
+                <div class="ms" id="unitPick">
+                  <button type="button" class="ms-btn" id="unitPickBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="unitPickLbl unitPickBtn">Semua unit</button>
+                  <div class="ms-panel" id="unitPickPanel" hidden></div>
+                </div>
+              </div>
               </div>
               <div class="leg-wrap">
                 <div class="leg" id="ubarLeg"></div>
@@ -1632,7 +1719,8 @@
         const fi = v => v.toLocaleString('id-ID', { maximumFractionDigits: 0 });
         const pct = (a, b) => b > 0 ? a / b * 100 : 0;
         const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
-        const short = n => n;
+        const UID_FULL = 'UID Jawa Tengah & D.I. Yogyakarta';
+        const short = n => n === UID_FULL ? 'UID Jawa Tengah' : n;
         const mod2 = a => {
           a = a % (2 * Math.PI);
           return a < 0 ? a + 2 * Math.PI : a;
@@ -1642,7 +1730,7 @@
         /* ================= DATA ================= */
         /* [kode, nama, nilaiAO, nilaiSKKO, prkTotal, prkTerkontrak, notaDinas, nilaiTerkontrak, permintaanBayar, realisasiBayar] */
         const PROG_RAW = [
-          ["AGA", "Administrasi Niaga", 339012722171, 338568827231, 59, 54, 925593244, 326243645122, 257629929670, 239500996502],
+          ["AGA", "Administrasi Niaga", 339012722171, 338568827231, 59, 54, 925593244, 326243645122, 257629929682, 239500996515],
           ["BBM", "Bahan Bakar dan Pelumas", 3293728000, 1494575007, 2, 1, 149850000, 1189556757, 1481722397, 1479157822],
           ["INS", "Pemeliharaan Instalasi", 802233378991, 732964056823, 65, 64, 8521553648, 679680595340, 549160367798, 516488905786],
           ["KIT", "Pemeliharaan Instalasi Pembangkit", 6698563345, 6698563345, 1, 1, 0, 990216348, 990216348, 990216348],
@@ -1656,7 +1744,7 @@
         ];
         /* [unit, nilaiSKKO, prkTotal, prkTerkontrak, notaDinas, nilaiTerkontrak, permintaanBayar, realisasiBayar] */
         const UNIT_RAW = [
-          ["UID Jawa Tengah", 1294779041855, 48, 38, 0, 1131262073442, 939390731223, 874091022988],
+          ["UID Jawa Tengah & D.I. Yogyakarta", 1294779041855, 48, 38, 0, 1131262073442, 939390731223, 874091022988],
           ["UP3 Kudus", 24711376908, 23, 23, 5752616477, 16088103813, 11690369711, 11683437136],
           ["UP3 Surakarta", 16405952101, 22, 22, 0, 14334894991, 14051639655, 13749344734],
           ["UP3 Yogyakarta", 2705400872, 20, 17, 0, 2754687333, 2220812947, 2220812947],
@@ -1670,7 +1758,7 @@
           ["UP3 Cilacap", 12222012000, 22, 22, 0, 11276457027, 9622646640, 9463710893],
           ["UP3 Grobogan", 8914219871, 22, 22, 1676139520, 6149776868, 4696681127, 4692557885],
           ["UP3 Sukoharjo", 11210235566, 22, 22, 0, 9342284910, 7221904800, 7221904800],
-          ["UP2D Jawa Tengah", 40279651908, 20, 19, 1287309564, 29913593187, 27540525941, 27540525941]
+          ["UP2D Jateng & DIY", 40279651908, 20, 19, 1287309564, 29913593187, 27540525941, 27540525941]
         ];
 
         const PROG = PROG_RAW.map((x, i) => {
@@ -1751,7 +1839,7 @@
           SDM = P('SDM'), BBM = P('BBM'), SEW = P('SEWAAHG');
         const U_ = n => UNITS.find(d => d.name === n);
         const KD = U_('UP3 Kudus'), SMG = U_('UP3 Semarang'), YOG = U_('UP3 Yogyakarta'), SKA = U_('UP3 Surakarta'),
-          CLP = U_('UP3 Cilacap'), UP2D = U_('UP2D Jawa Tengah');
+          CLP = U_('UP3 Cilacap'), UP2D = U_('UP2D Jateng & DIY');
 
         const top2Real = [...PROG].sort((a, b) => b.real - a.real).slice(0, 2);
         const top2Share = pct(sum(top2Real, d => d.real), T.real);
@@ -1762,6 +1850,20 @@
         const weak = [...PROG].filter(d => d.disb < 40).sort((a, b) => a.disb - b.disb);
         const reqOver = PROG.filter(d => d.req > d.commit);
         const lowReqUnits = [...SUBS].sort((a, b) => a.reqCom - b.reqCom);
+        const rpFull = v => 'Rp' + Math.round(Math.abs(v)).toLocaleString('id-ID');
+        const reconciled = Math.abs(diffReal) < 1e6 && Math.abs(diffReq) < 1e6;
+        const uidSisaShare = pct(UID.sisa, U.sisa);
+        const uidBackShare = pct(UID.backlog, U.backlog);
+        const lowBill = SUBS.filter(d => d.reqCom < 65).sort((a, b) => a.reqCom - b.reqCom);
+        const lowBillCommit = sum(lowBill, d => d.commit), lowBillReq = sum(lowBill, d => d.req), lowBillReal = sum(lowBill, d => d.real);
+        const notaTop = [...PROG].sort((a, b) => b.nota - a.nota)[0];
+        const notaUnits = SUBS.filter(d => d.nota > 0).sort((a, b) => pct(b.nota, b.commit) - pct(a.nota, a.commit));
+        const backlogProg = [...PROG].sort((a, b) => b.backlog - a.backlog);
+        const lowCommitUnits = [...SUBS].sort((a, b) => a.commitPct - b.commitPct);
+        const MONTHS_DONE = 10;
+        const runRate = T.real / MONTHS_DONE;
+        const needRate = (T.skko - T.real) / (12 - MONTHS_DONE);
+        const projEnd = pct(T.real + runRate * (12 - MONTHS_DONE), T.skko);
         const prkRemainProg = PROG.filter(d => d.prk - d.terk > 0);
         const prkRemainUnit = UNITS.filter(d => d.prk - d.terk > 0);
         const prkRemainTotal = T.prk - T.terk;
@@ -2050,7 +2152,7 @@
           id: 'donutFx',
           beforeLayout(chart) {
             chart.options.layout.padding = { left: 8, right: 8, top: 8, bottom: 8 };
-            chart.options.radius = chart.canvas.id === 'donutChart' ? Math.min(chart.width * 0.42, chart.height * 0.44) : Math.min(chart.width * 0.28, chart.height * 0.36);
+            chart.options.radius = chart.canvas.id === 'donutChart' ? Math.min(chart.width * 0.42, chart.height * 0.44) : Math.min(chart.width * (chart.width < 520 ? 0.2 : 0.28), chart.height * 0.36);
           },
           afterEvent(chart, args) {
             const st = chart._dfx;
@@ -2297,13 +2399,67 @@
                 }
                 if (chosen.length === L.length) solution = result;
               }
-              if (!solution) {
-                chart._layoutFailed = true;
-                ctx.restore();
-                return;
-              }
+              /* Cadangan bila penata otomatis gagal (mis. layar sempit dengan banyak irisan kecil bersebelahan):
+                 label disusun dalam dua kolom (kanan/kiri) berurutan menurut sudut irisan, dengan garis penunjuk bersiku */
+              const fallbackLayout = () => {
+                const colW = Math.max(52, Math.min(130, W / 2 - R - 30));
+                const GAP = 3;
+                const prep = o => {
+                  const raw = String(labels[o.i]);
+                  o.text = isProgram ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : raw;
+                  const lines = [];
+                  let line = '';
+                  o.text.split(/\s+/).forEach(word => {
+                    const next = line ? line + ' ' + word : word;
+                    if (line && ctx.measureText(next).width > colW) {
+                      lines.push(line);
+                      line = word;
+                    } else line = next;
+                  });
+                  if (line) lines.push(line);
+                  o.fb = { lines, width: Math.max(...lines.map(t => ctx.measureText(t).width)) + 4, height: lines.length * lineHeight };
+                };
+                L.forEach(prep);
+                const cols = { right: [], left: [] };
+                L.forEach(o => {
+                  const rightSide = o.vis ? Math.cos(o.mid) >= 0 : true;
+                  o.fb.want = o.vis ? cy + R * Math.sin(o.mid) : H - pad;
+                  cols[rightSide ? 'right' : 'left'].push(o);
+                });
+                Object.keys(cols).forEach(side => {
+                  const col = cols[side].sort((a, b) => a.fb.want - b.fb.want);
+                  let prev = pad - GAP;
+                  col.forEach(o => {
+                    o.fb.top = Math.max(o.fb.want - o.fb.height / 2, prev + GAP);
+                    prev = o.fb.top + o.fb.height;
+                  });
+                  let next = H - pad + GAP;
+                  for (let k = col.length - 1; k >= 0; k--) {
+                    const o = col[k];
+                    o.fb.top = Math.max(pad, Math.min(o.fb.top, next - GAP - o.fb.height));
+                    next = o.fb.top;
+                  }
+                });
+                const colMax = { right: 0, left: 0 };
+                Object.keys(cols).forEach(side => cols[side].forEach(o => { colMax[side] = Math.max(colMax[side], o.fb.width); }));
+                return L.map(o => {
+                  const f = o.fb, right = o.vis ? Math.cos(o.mid) >= 0 : true;
+                  let xL = right ? Math.max(cx + R + 24, W - pad - colMax.right) : Math.min(cx - R - 24, pad + colMax.left) - f.width;
+                  xL = Math.max(pad, Math.min(xL, W - pad - f.width));
+                  const ty = f.top + f.height / 2;
+                  const p0 = o.vis ? { x: cx + R * Math.cos(o.mid), y: cy + R * Math.sin(o.mid) } : { x: xL, y: ty };
+                  const el = o.vis ? { x: cx + (R + 12) * Math.cos(o.mid), y: cy + (R + 12) * Math.sin(o.mid) } : p0;
+                  const p1 = o.vis ? { x: right ? xL - GAP : xL + f.width + GAP, y: ty } : p0;
+                  return {
+                    p0, p1, lines: f.lines, text: o.text, height: f.height, side: right ? 'right' : 'left', vis: o.vis,
+                    tx: xL + f.width / 2, ty, xL, xR: xL + f.width, yT: f.top, yB: f.top + f.height,
+                    path: o.vis ? [p0, el, p1] : [p0, p1]
+                  };
+                });
+              };
+              if (!solution) solution = fallbackLayout();
               chart._layoutFailed = false;
-              L.forEach((o, i) => Object.assign(o, solution[i], { path: [solution[i].p0, solution[i].p1] }));
+              L.forEach((o, i) => Object.assign(o, solution[i], { path: solution[i].path || [solution[i].p0, solution[i].p1] }));
               chart._labelLayout = {
                 key,
                 items: L.map(o => ({
@@ -2442,7 +2598,7 @@
           box.style.backgroundColor = popupColor + '26';
           box.style.borderColor = popupColor + '99';
           const value = document.createElement('span');
-          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw) + ' (' + pc(pct(point.raw, M(SUBS_REAL))) + ')';
+          value.textContent = 'Realisasi Bayar: ' + fmtMil(point.raw) + ' (' + pc(pct(point.raw, M(U.real))) + ')';
           row.append(value);
           box.replaceChildren(title, row);
           box.style.display = 'block';
@@ -2656,7 +2812,7 @@
               datasets: [{
                 data: values,
                 backgroundColor: colors,
-                glowColors: colors.map((c, i) => id === 'unitDonutChart' && labels[i] === 'UP2D Jawa Tengah' ? '#000000' : c),
+                glowColors: colors.map((c, i) => id === 'unitDonutChart' && labels[i] === 'UP2D Jateng & DIY' ? '#000000' : c),
                 borderColor: '#FFFFFF',
                 borderWidth: 2,
                 hoverOffset: 10
@@ -2664,12 +2820,18 @@
             },
             options: {
               responsive: true, maintainAspectRatio: false, animation: false, cutout,
+              /* Bila satu irisan mendominasi (UID), putar donut agar irisan-irisan kecil berkumpul di sisi kanan (jam 3)
+                 sehingga label tersusun vertikal dan garis penunjuknya tidak saling bersilangan */
+              rotation: (() => {
+                const tot = values.reduce((a, b) => a + b, 0), f0 = tot > 0 ? values[0] / tot : 0;
+                return id === 'unitDonutChart' && f0 >= 0.5 ? -90 - 180 * f0 : 0;
+              })(),
               layout: { padding: 8 },
               plugins: {
                 legend: { display: false }, tooltip: {
                   enabled: false, external: id === 'unitDonutChart' ? externalUnitTooltip : externalAoDonutTooltip, callbacks: {
                     label: c => c.label + ': ' + fmtMil(c.raw),
-                    labelColor: c => id === 'unitDonutChart' && c.label === 'UP2D Jawa Tengah' ? {
+                    labelColor: c => id === 'unitDonutChart' && c.label === 'UP2D Jateng & DIY' ? {
                       backgroundColor: '#000000',
                       borderColor: '#000000',
                       borderWidth: 1
@@ -3038,7 +3200,7 @@
         const TEMUAN = [
           {
             cls: 'warn', h: `Penyerapan kas baru ${pc(pct(T.real, T.skko))} dari SKKO`,
-            p: `Realisasi bayar ${rp(T.real)} dari Nilai SKKO ${rp(T.skko)}. Sekitar ${rp(T.skko - T.real)} belum terealisasi, dan ${rp(T.sisa)} di antaranya belum masuk nilai komitmen sama sekali. Dengan sisa tahun berjalan, kecepatan pencairan akan menentukan capaian akhir.`
+            p: `Realisasi bayar ${rp(T.real)} dari Nilai SKKO ${rp(T.skko)}. Sekitar ${rp(T.skko - T.real)} belum terealisasi, dan ${rp(T.sisa)} di antaranya belum masuk nilai komitmen sama sekali. Sebagai ilustrasi sederhana, rata-rata pencairan Januari–Oktober ${rp(runRate)} per bulan; bila laju itu berlanjut, realisasi akhir tahun sekitar ${pc(projEnd, 1)} SKKO. Menutup seluruh SKKO dalam dua bulan tersisa menuntut ${rp(needRate)} per bulan (${(needRate / runRate).toLocaleString('id-ID', { maximumFractionDigits: 1 })}× laju saat ini).`
           },
           {
             cls: 'warn', h: `Realisasi bertumpu pada ${top2Real[0].code} dan ${top2Real[1].code} (${pc(top2Share)})`,
@@ -3049,12 +3211,15 @@
             p: `${weak.map(d => `${d.code} (${pc(d.disb)})`).join(', ')} realisasinya di bawah 40% SKKO. ${TUL.code} baru memiliki ${TUL.terk} dari ${TUL.prk} PRK terkontrak. ${KIT.code} hanya memiliki satu PRK dengan komitmen ${rp(KIT.commit)} dari SKKO ${rp(KIT.skko)}. ${SDM.code} sudah mengontrak seluruh PRK (${SDM.terk}/${SDM.prk}), tetapi nilai komitmennya baru ${pc(SDM.commitPct)} dari SKKO.`
           },
           {
-            cls: 'danger', h: `Backlog ${rp(T.backlog)}, ${pc(pct(UID.backlog, U.backlog))} berada di UID`,
-            p: `Permintaan bayar ${rp(T.req)} belum seluruhnya terealisasi, dengan backlog ${rp(T.backlog)} atau ${pc(pct(T.backlog, T.req))} dari permintaan. Di tab AO Per Unit, UID menyisakan ${rp(UID.backlog)}, sedangkan 14 unit UP3/UP2D hanya ${rp(SUBS_BACK)}. Di tab program, ${INS.code} (${rp(INS.backlog)}) dan ${AGA.code} (${rp(AGA.backlog)}) menyumbang ${pc(backlogTop2Share)} backlog.`
+            cls: 'danger', h: `Backlog ${rp(T.backlog)}, ${pc(uidBackShare)} berada di UID`,
+            p: `Permintaan bayar ${rp(T.req)} belum seluruhnya terealisasi, dengan backlog ${rp(T.backlog)} atau ${pc(pct(T.backlog, T.req))} dari permintaan. Di tab AO Per Unit, UID menyisakan ${rp(UID.backlog)} (realisasi baru ${pc(pct(UID.real, UID.req))} dari permintaan UID), sedangkan 14 unit UP3/UP2D hanya ${rp(SUBS_BACK)} (${pc(pct(SUBS_REAL, SUBS_REQ))} dari permintaannya sudah terealisasi). Di tab program, ${INS.code} (${rp(INS.backlog)}) dan ${AGA.code} (${rp(AGA.backlog)}) menyumbang ${pc(backlogTop2Share)} backlog.`
           },
-          {
+          reconciled ? {
+            cls: 'ok', h: `Tab Program dan tab AO Per Unit sudah sinkron`,
+            p: `Total Nilai SKKO (${rp(T.skko)}), komitmen (${rp(T.commit)}), permintaan bayar (${rp(T.req)}), realisasi bayar (${rp(T.real)}), dan backlog (${rp(T.backlog)}) sama di kedua tab. Selisih hanya ${rpFull(diffReal)} pada realisasi dan ${rpFull(diffReq)} pada permintaan, yang dapat diabaikan (kemungkinan pembulatan di lembar sumber). Dengan demikian tidak ada lagi item lunas yang tercatat di program tetapi belum terpetakan ke unit.`
+          } : {
             cls: 'danger', h: `Selisih ${rp(diffReal)} antar tab terjadi pada item yang sudah dibayar`,
-            p: `Realisasi dan permintaan bayar di tab Program lebih besar ${rp(diffReal)} dibanding tab AO Per Unit, dengan nilai selisih permintaan yang persis sama (${rp(diffReq)}). Selisih backlog nol (${rp(T.backlog)} di kedua tab). Pola ini menunjukkan ada item lunas yang tercatat di program, tetapi belum terpetakan ke unit.`
+            p: `Realisasi dan permintaan bayar di tab Program lebih besar ${rp(diffReal)} dibanding tab AO Per Unit, dengan nilai selisih permintaan ${rp(diffReq)}. Pola ini menunjukkan ada item lunas yang tercatat di program, tetapi belum terpetakan ke unit.`
           },
           {
             cls: 'danger', h: `Permintaan bayar melampaui komitmen di ${reqOver.length} program`,
@@ -3070,15 +3235,19 @@
           },
           {
             cls: 'warn', h: `Gap terbesar ada di tahap Komitmen → Permintaan Bayar`,
-            p: `Permintaan bayar baru ${pc(pct(T.req, T.commit))} dari total komitmen di tab program (selisih ${rp(T.commit - T.req)}). Di tab unit, selisihnya ${rp(U.commit - U.req)} karena permintaan kedua tab berbeda ${rp(diffReq)}. Komitmen yang belum ditagihkan merupakan cadangan percepatan terbesar.`
+            p: `Permintaan bayar baru ${pc(pct(T.req, T.commit))} dari total komitmen (selisih ${rp(T.commit - T.req)}), sedangkan realisasi sudah ${pc(pct(T.real, T.req))} dari permintaan yang masuk. Pencairan atas tagihan yang diajukan relatif lancar, sehingga komitmen yang belum ditagihkan merupakan cadangan percepatan terbesar.`
           },
           {
-            cls: 'warn', h: `UID menguasai ${pc(pct(UID.skko, U.skko))} dari Nilai SKKO`,
-            p: `Satu baris UID (${rp(UID.skko)}) menentukan hampir seluruh capaian keseluruhan. 14 unit UP3/UP2D hanya mengelola ${rp(SUBS_SKKO)}, dengan realisasi ${rp(SUBS_REAL)} (${pc(pct(SUBS_REAL, SUBS_SKKO))} dari SKKO subunit). Pemisahan UID menjadi item per unit akan memudahkan pemantauan.`
+            cls: 'warn', h: `${short(UID.name)} menguasai ${pc(pct(UID.skko, U.skko))} dari Nilai SKKO`,
+            p: `Satu baris UID (${UID.name}, ${rp(UID.skko)}) memegang ${pc(pct(UID.real, U.real))} realisasi, ${pc(uidSisaShare)} sisa SKKO (${rp(UID.sisa)}), ${pc(uidBackShare)} backlog, dan ${UID.prk - UID.terk} dari ${prkRemainTotal} PRK yang belum terkontrak. Capaian UID (${pc(UID.disb)} dari SKKO) praktis menentukan capaian keseluruhan (${pc(pct(T.real, T.skko))}). 14 unit UP3/UP2D hanya mengelola ${rp(SUBS_SKKO)} dengan realisasi ${rp(SUBS_REAL)} (${pc(pct(SUBS_REAL, SUBS_SKKO))} dari SKKO subunit). Pemisahan UID menjadi item per unit akan memudahkan pemantauan.`
           },
           {
-            cls: 'danger', h: `${short(KD.name)} hanya mengajukan ${pc(KD.reqCom)} dari komitmennya`,
-            p: `${KD.name} baru mengajukan ${rp(KD.req)} dari komitmen ${rp(KD.commit)}, tetapi realisasinya sudah ${pc(pct(KD.real, KD.req))} dari permintaan yang masuk. Masalahnya ada pada pengajuan tagihan, bukan pada proses pencairan. Rasio permintaan terendah berikutnya: ${lowReqUnits.slice(1, 4).map(d => `${short(d.name)} (${pc(d.reqCom, 1)})`).join(', ')}.`
+            cls: 'danger', h: `${lowBill.length} UP3 baru menagih di bawah 65% komitmennya`,
+            p: `${lowBill.map(d => `${short(d.name)} (${pc(d.reqCom, 1)})`).join(', ')} baru mengajukan ${rp(lowBillReq)} dari komitmen ${rp(lowBillCommit)}, selisih ${rp(lowBillCommit - lowBillReq)}. Realisasi sudah ${pc(pct(lowBillReal, lowBillReq))} dari permintaan yang masuk, sehingga masalahnya ada pada pengajuan tagihan, bukan pada proses pencairan. Realisasi terhadap SKKO di unit-unit ini hanya ${pc(Math.min(...lowBill.map(d => d.disb)), 1)}–${pc(Math.max(...lowBill.map(d => d.disb)), 1)}. ${short(lowBill[0].name)} paling rendah${lowBill[0].nota > 0 ? ` dan ${rp(lowBill[0].nota)} komitmennya masih berupa nota dinas` : ''}.`
+          },
+          {
+            cls: 'warn', h: `${short(lowCommitUnits[0].name)} komitmen terendah, sisa SKKO terbesar di antara UP3/UP2D`,
+            p: `${short(lowCommitUnits[0].name)} baru berkomitmen ${pc(lowCommitUnits[0].commitPct)} dari SKKO dengan sisa ${rp(lowCommitUnits[0].sisa)}, dan ${lowCommitUnits[0].prk - lowCommitUnits[0].terk} dari ${lowCommitUnits[0].prk} PRK belum terkontrak. Unit berikutnya: ${lowCommitUnits.slice(1, 3).map(d => `${short(d.name)} (${pc(d.commitPct, 1)})`).join(', ')}. Ruang kontrak di unit ini perlu dijadwalkan agar tidak menumpuk di akhir tahun.`
           },
           {
             cls: 'warn', h: `${short(YOG.name)} komitmen melampaui SKKO`,
@@ -3086,11 +3255,15 @@
           },
           {
             cls: 'warn', h: `Status unit: ${uBad.length} perlu percepatan dan ${uWarn.length} perlu monitoring`,
-            p: `${uBad.map(d => short(d.name)).join(', ') || 'Tidak ada'} masuk "Perlu Percepatan". ${uWarn.map(d => short(d.name)).join(', ')} masuk "Perlu Monitoring". ${high80} dari ${UNITS.length} unit sudah berkomitmen minimal 80% SKKO, sehingga masalah utama bergeser dari kontrak ke penagihan dan pencairan.`
+            p: `${uBad.map(d => short(d.name)).join(', ') || 'Tidak ada'} masuk \"Perlu Percepatan\". ${uWarn.map(d => short(d.name)).join(', ')} masuk \"Perlu Monitoring\". ${high80} dari ${UNITS.length} unit sudah berkomitmen minimal 80% SKKO, sehingga masalah utama bergeser dari kontrak ke penagihan dan pencairan.`
           },
           {
             cls: 'warn', h: `${prkRemainTotal} item PRK belum terkontrak`,
             p: `${T.terk} dari ${T.prk} PRK terkontrak (${pc(pct(T.terk, T.prk))}). Di tingkat program: ${prkRemainProg.map(d => `${d.code} (${d.prk - d.terk})`).join(', ')}. Di tingkat unit: ${prkRemainUnit.map(d => `${short(d.name)} (${d.prk - d.terk})`).join(', ')}. ${TUL.code} dan ${KIT.code} termasuk yang paling kritis karena realisasinya rendah.`
+          },
+          {
+            cls: 'warn', h: `Nota Dinas ${rp(T.nota)} belum berbentuk SPK, ${pc(pct(notaTop.nota, T.nota))} di ${notaTop.code}`,
+            p: `Nota dinas hanya ${pc(pct(T.nota, T.commit))} dari total komitmen, tetapi ${notaTop.code} memegang ${rp(notaTop.nota)}. Di tingkat unit, porsi nota dinas terbesar ada di ${notaUnits.slice(0, 3).map(d => `${short(d.name)} (${rp(d.nota)}, ${pc(pct(d.nota, d.commit), 1)} dari komitmennya)`).join(', ')}. Komitmen yang masih berupa nota dinas perlu segera dikonversi menjadi SPK karena menjadi dasar pengajuan tagihan.`
           }
         ];
 
@@ -3306,7 +3479,9 @@
         }
 
         /* ================= UNIT TAB ================= */
-        const UNIT_ABBR = {'UP3 Kudus':'UP3 KDS','UP3 Semarang':'UP3 SMG','UP3 Pekalongan':'UP3 PKL','UP3 Tegal':'UP3 TGL','UP3 Grobogan':'UP3 GBO','UP3 Purwokerto':'UP3 PWT','UP3 Cilacap':'UP3 CLP','UP3 Magelang':'UP3 MGL','UP3 Klaten':'UP3 KLT','UP3 Salatiga':'UP3 SLT','UP3 Sukoharjo':'UP3 SKH','UP3 Surakarta':'UP3 SKA','UP3 Yogyakarta':'UP3 YGY','UP2D Jawa Tengah':'UP2D JATENG'};
+        const UNIT_ABBR = {'UP3 Kudus':'UP3 KDS','UP3 Semarang':'UP3 SMG','UP3 Pekalongan':'UP3 PKL','UP3 Tegal':'UP3 TGL','UP3 Grobogan':'UP3 GBO','UP3 Purwokerto':'UP3 PWT','UP3 Cilacap':'UP3 CLP','UP3 Magelang':'UP3 MGL','UP3 Klaten':'UP3 KLT','UP3 Salatiga':'UP3 SLT','UP3 Sukoharjo':'UP3 SKH','UP3 Surakarta':'UP3 SKA','UP3 Yogyakarta':'UP3 YGY','UP2D Jateng & DIY':'UP2D JATENG','UID Jawa Tengah & D.I. Yogyakarta':'UID JATENG'};
+        /* Penulisan nama unit (sumbu mendatar & drop menu Unit): UID/UP2D/UP3 tetap kapital, kata lain huruf kecil dengan huruf pertama kapital */
+        const unitMenuName = d => (UNIT_ABBR[d.name] || d.name).split(' ').map(w => ['UID', 'UP2D', 'UP3'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
         /* SKKO vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (batang tegak bertumpuk; mengikuti grafik investasi) */
         const UBAR_SER = [
           { k: 'skko', label: 'Nilai SKKO', color: '#0B2E4F', stack: 'skko', f: d => M(d.skko) },
@@ -3324,11 +3499,12 @@
         }
         function renderUnitBar() {
           const v = S.ubar.vis;
-          const arr = [...SUBS].sort((a, b) => unitBarSortValue(b, v) - unitBarSortValue(a, v));
+          const picked = S.ubar.sel;
+          const arr = UNITS.filter(d => !picked || picked.has(d.name)).sort((a, b) => unitBarSortValue(b, v) - unitBarSortValue(a, v));
           mkChart('unitBarChart', {
             type: 'bar',
             data: {
-              labels: arr.map(d => UNIT_ABBR[d.name] || d.name),
+              labels: arr.map(unitMenuName),
               datasets: UBAR_SER.map((x, i) => ({
                 label: x.label, data: arr.map(x.f), stack: x.stack,
                 backgroundColor: x.color, borderColor: x.color, borderWidth: 0,
@@ -3365,7 +3541,7 @@
         function renderUnitPct() {
           const key = selVal('unitPctSort', 'all');
           const get = d => key === 'pctRb' ? d.disb : pct(d.terkVal, d.skko);
-          const arr = [...SUBS].sort((a, b) => get(b) - get(a));
+          const arr = [...UNITS].sort((a, b) => get(b) - get(a));
           const v = S.upct.vis;
           const SER = [
             { label: '% Terkontrak thd SKKO', color: C.pln, f: d => +pct(d.terkVal, d.skko).toFixed(2) },
@@ -3404,7 +3580,7 @@
 
         function renderUnitSisa() {
           const sisaOf = d => d.skko - d.terkVal;
-          const arr = [...SUBS].sort((a, b) => sisaOf(b) - sisaOf(a));
+          const arr = [...UNITS].sort((a, b) => sisaOf(b) - sisaOf(a));
           mkChart('unitSisaChart', {
             type: 'bar',
             data: {
@@ -3426,8 +3602,8 @@
         }
 
         function renderUnitDonut() {
-          const arr = [...SUBS].sort((a, b) => b.real - a.real);
-          mkDonut('unitDonutChart', arr.map(d => short(d.name)), arr.map(d => M(d.real)), arr.map(d => d.color), rp(SUBS_REAL), 'Total ' + SUBS.length + ' Unit', '58%');
+          const arr = [...UNITS].sort((a, b) => b.real - a.real);
+          mkDonut('unitDonutChart', arr.map(d => short(d.name)), arr.map(d => M(d.real)), arr.map(d => d.color), rp(U.real), 'Total ' + UNITS.length + ' Unit', '58%');
         }
 
         function renderUnitTable() {
@@ -3456,8 +3632,8 @@
 
           const REKOM = [
             {
-              k: 'Rekomendasi 01 · Kejar Pengajuan Tagihan UP3 Kudus',
-              p: `Ajukan tagihan atas komitmen ${rp(KD.commit)} yang baru diajukan ${rp(KD.req)} (${pc(KD.reqCom, 1)}). Pastikan BAST dan dokumen penagihan lengkap, lalu tetapkan target rasio permintaan terhadap komitmen minimal 75% per triwulan (usulan). Realisasi Kudus sudah ${pc(pct(KD.real, KD.req))} dari permintaan, sehingga pengajuan adalah titik percepatan utama.`
+              k: `Rekomendasi 01 · Kejar Pengajuan Tagihan ${short(lowBill[0].name)} dan ${lowBill.length - 1} UP3 Lain`,
+              p: `Ajukan tagihan atas komitmen yang belum ditagihkan: ${lowBill.map(d => `${short(d.name)} ${rp(d.commit - d.req)}`).join(', ')} (total ${rp(lowBillCommit - lowBillReq)}). Pastikan BAST dan dokumen penagihan lengkap, lalu tetapkan target rasio permintaan terhadap komitmen minimal 75% per triwulan (usulan). Realisasi di unit-unit ini sudah ${pc(pct(lowBillReal, lowBillReq))} dari permintaan, sehingga pengajuan adalah titik percepatan utama.`
             },
             {
               k: 'Rekomendasi 02 · Verifikasi Permintaan di Atas Komitmen & Baseline Yogyakarta',
@@ -3465,11 +3641,11 @@
             },
             {
               k: 'Rekomendasi 03 · Tuntaskan Backlog INS & AGA',
-              p: `${INS.code} dan ${AGA.code} menyisakan backlog ${rp(INS.backlog + AGA.backlog)} (${pc(backlogTop2Share)} dari total). Pecah backlog per tagihan berdasarkan umur (0–30, 31–90, dan >90 hari), identifikasi hambatan (BAST, invoice, persetujuan), dan tetapkan target penyelesaian mingguan untuk tagihan berumur di atas 90 hari.`
+              p: `${INS.code} dan ${AGA.code} menyisakan backlog ${rp(INS.backlog + AGA.backlog)} (${pc(backlogTop2Share)} dari total); ${backlogProg[2].code} menyusul dengan ${rp(backlogProg[2].backlog)}. Pecah backlog per tagihan berdasarkan umur (0–30, 31–90, dan >90 hari), identifikasi hambatan (BAST, invoice, persetujuan), dan tetapkan target penyelesaian mingguan untuk tagihan berumur di atas 90 hari.`
             },
             {
-              k: 'Rekomendasi 04 · Rekonsiliasi Dua Tab & Backlog UID',
-              p: `Cocokkan item penyebab selisih realisasi dan permintaan sebesar ${rp(diffReal)} yang belum terpetakan ke unit. Setelah itu telusuri backlog UID ${rp(UID.backlog)} per item, unit, dan periode, lalu tetapkan satu sumber data untuk tab program dan tab unit.`
+              k: 'Rekomendasi 04 · Telusuri Backlog UID & Jaga Sinkronisasi Dua Tab',
+              p: `Backlog UID ${rp(UID.backlog)} (${pc(uidBackShare)} dari total) perlu ditelusuri per item, unit pelaksana, dan periode, lalu tetapkan target penyelesaiannya. ${reconciled ? `Data tab program dan tab unit sudah sinkron (selisih ${rpFull(diffReal)} pada realisasi); pertahankan satu sumber data agar tetap konsisten.` : `Cocokkan item penyebab selisih realisasi dan permintaan sebesar ${rp(diffReal)} yang belum terpetakan ke unit, lalu tetapkan satu sumber data untuk tab program dan tab unit.`}`
             },
             {
               k: 'Rekomendasi 05 · Percepat atau Revisi Kontrak KIT & TUL',
@@ -3477,19 +3653,27 @@
             },
             {
               k: 'Rekomendasi 06 · Kontrakkan Sisa PTL, INS, SRN, dan UP2D',
-              p: `Ketiga program menyisakan ${rp(sum(topSisa, d => d.sisa))} (${pc(topSisaShare)} dari total sisa). Untuk ${PTL.code}, periksa apakah volume pembelian tenaga listrik masih sesuai rencana, karena permintaannya sudah sama dengan realisasi. Di tingkat unit, UP2D Jawa Tengah menyisakan ${rp(UP2D.sisa)}, terbesar di antara 14 UP3/UP2D; jadwalkan kontraknya.`
+              p: `Ketiga program menyisakan ${rp(sum(topSisa, d => d.sisa))} (${pc(topSisaShare)} dari total sisa). Untuk ${PTL.code}, periksa apakah volume pembelian tenaga listrik masih sesuai rencana, karena permintaannya sudah sama dengan realisasi. Di tingkat unit, ${short(UP2D.name)} menyisakan ${rp(UP2D.sisa)}, terbesar di antara 14 UP3/UP2D; jadwalkan kontraknya.`
             },
             {
-              k: 'Rekomendasi 07 · Tuntaskan PRK yang Belum Terkontrak',
-              p: `${prkRemainTotal} item PRK belum terkontrak. Prioritaskan UID (${UID.prk - UID.terk} item) dan program dengan sisa terbanyak: ${prkRemainProg.filter(d => d.prk - d.terk >= 2).map(d => `${d.code} (${d.prk - d.terk})`).join(', ')}. Tetapkan status setiap item (lelang, belum dimulai, atau ditunda) dan laporkan setiap bulan.`
+              k: 'Rekomendasi 07 · Tuntaskan Sisa SKKO & PRK UID',
+              p: `UID menyimpan sisa SKKO ${rp(UID.sisa)} (${pc(uidSisaShare)} dari total) dan ${UID.prk - UID.terk} dari ${prkRemainTotal} PRK yang belum terkontrak. Susun rencana kontrak per PRK UID dengan tanggal target. Selain UID, prioritaskan program dengan PRK tersisa terbanyak: ${prkRemainProg.filter(d => d.prk - d.terk >= 2).map(d => `${d.code} (${d.prk - d.terk})`).join(', ')}. Tetapkan status setiap item (lelang, belum dimulai, atau ditunda) dan laporkan setiap bulan.`
             },
             {
-              k: 'Rekomendasi 08 · Validasi AO terhadap SKKO',
+              k: 'Rekomendasi 08 · Konversi Nota Dinas Menjadi SPK',
+              p: `Nota dinas ${rp(T.nota)} masih belum berbentuk SPK, ${pc(pct(notaTop.nota, T.nota))} di antaranya di ${notaTop.code} (${rp(notaTop.nota)}). Tetapkan tenggat konversi ke SPK untuk setiap nota dinas, dimulai dari ${short(notaUnits[0].name)} (${rp(notaUnits[0].nota)}) dan ${short(notaUnits[1].name)} (${rp(notaUnits[1].nota)}) yang porsi nota dinasnya terbesar terhadap komitmen unit.`
+            },
+            {
+              k: 'Rekomendasi 09 · Tetapkan Target Pencairan Bulanan',
+              p: `Dengan rata-rata pencairan ${rp(runRate)} per bulan, proyeksi linear akhir tahun hanya sekitar ${pc(projEnd, 1)} SKKO (ilustrasi). Tetapkan target pencairan bulanan per program dan unit, dimulai dari ${INS.code}, ${AGA.code}, dan UID yang menguasai porsi realisasi terbesar, lalu evaluasi mingguan hingga akhir tahun.`
+            },
+            {
+              k: 'Rekomendasi 10 · Validasi AO terhadap SKKO',
               p: `AO ${SDM.code} sebesar ${rp(SDM.ao)} dibandingkan SKKO ${rp(SDM.skko)}, dan ${PTL.code} serta ${BBM.code} juga berselisih besar. Konfirmasi definisi AO dan SKKO di sumber data, dokumentasikan alasan selisih, dan jangan membandingkan persentase AO dengan SKKO secara langsung.`
             },
             {
-              k: 'Rekomendasi 09 · Standarkan Definisi & Pantau Bulanan',
-              p: `Samakan definisi % Realisasi (÷ SKKO di tab program, ÷ AKO di tab unit) dan ambang status di seluruh laporan. Lengkapi data bulanan AO agar tren pencairan dapat dipantau seperti pada dashboard investasi, dan tampilkan seluruh angka dalam satu basis yang konsisten.`
+              k: 'Rekomendasi 11 · Standarkan Definisi & Pantau Bulanan',
+              p: `Samakan definisi % Realisasi (÷ SKKO di tab program, ÷ AKO di tab unit) dan ambang status di seluruh laporan, serta cocokkan kolom % Bayar dan % Disburse di lembar sumber unit dengan angka rupiahnya (dashboard ini menghitung ulang dari nilai rupiah). Lengkapi data bulanan AO agar tren pencairan dapat dipantau seperti pada dashboard investasi, dan tampilkan seluruh angka dalam satu basis yang konsisten.`
             }
           ];
           document.getElementById('recGrid').innerHTML = REKOM.map(r => `<div class="reco-card"><div class="k">${r.k}</div><p>${r.p}</p></div>`).join('');
@@ -3500,9 +3684,10 @@
     • <b>Total komitmen</b> = Nota Dinas + Terkontrak; <b>Sisa SKKO</b> = Nilai SKKO − Total Komitmen.<br>
     • <b>Sisa Belum Terbayar</b> pada grafik unit = Nilai Terkontrak − Realisasi Bayar. Angka ini berbeda dengan Sisa SKKO dan tidak boleh dijumlahkan dengannya.<br>
     • <b>Footer "TOTAL AO"</b> pada lembar sumber (${rpT(AO_FOOTER)}) berbeda dengan jumlah Nilai AO 11 program (${rpT(T.ao)}). Lingkup kedua angka perlu dikonfirmasi.<br>
-    • <b>Total SKKO dan total komitmen</b> sama di kedua tab; selisih hanya pada realisasi dan permintaan bayar (${rp(diffReal)}), dengan backlog yang tetap sama.<br>
+    • <b>Total SKKO, komitmen, permintaan, dan realisasi</b> sama di kedua tab; selisih hanya ${rpFull(diffReal)} pada realisasi dan ${rpFull(diffReq)} pada permintaan bayar, sehingga backlog tetap sama.<br>
+    • <b>% Bayar dan % Disburse</b> pada tab unit dihitung ulang dari nilai rupiah. Sebagian angka % di lembar sumber berbeda dari hasil hitung (contoh: UID % Bayar 55,87% vs ${pc(UID.disb)}; UP3 Kudus 21,02% vs ${pc(KD.disb)}; total % Bayar 56,02% vs ${pc(pct(U.real, U.skko))}; total % Disburse 24,87% vs ${pc(pct(U.real, AKO))}), sehingga perlu dikonfirmasi.<br>
     • <b>Status</b> adalah ambang batas yang diasumsikan: program — Perlu Percepatan bila realisasi &lt; 20% atau PRK &lt; 50%, Perlu Monitoring bila realisasi &lt; 60% atau komitmen &lt; 50%; unit — Perlu Percepatan bila % bayar &lt; 30%, Perlu Monitoring bila % bayar &lt; 60% atau komitmen &gt; 100%.<br>
-    • <b>Grafik unit</b> tidak menyertakan UID agar skala unit UP3/UP2D terbaca; seluruh angka UID tersedia di tabel.
+    • <b>Grafik unit</b> menyertakan UID dengan label “UID Jawa Tengah” (nama lengkap di tabel: UID Jawa Tengah &amp; D.I. Yogyakarta). Skala UID jauh di atas unit lain, sehingga angka UP3/UP2D lebih mudah dibaca melalui tooltip dan tabel.
     </div>`;
         }
 
@@ -3658,6 +3843,41 @@
 
         renderUnitCards();
         renderUnitBar();
+        /* Drop menu pilihan unit (multi-pilih, dengan check box); nama = nama data di sumbu mendatar,
+           selain UID/UP2D/UP3 ditulis huruf kecil dengan huruf pertama kapital */
+        (function () {
+          const menuName = unitMenuName;
+          const btn = document.getElementById('unitPickBtn'), panel = document.getElementById('unitPickPanel'), wrap = document.getElementById('unitPick');
+          S.ubar.sel = new Set(UNITS.map(d => d.name));
+          panel.innerHTML = `<label class="ms-item"><input type="checkbox" id="unitPickAll" checked><span>Semua unit</span></label>` +
+            UNITS.map((d, i) => `<label class="ms-item"><input type="checkbox" value="${i}" checked><span>${menuName(d)}</span></label>`).join('');
+          const allBox = document.getElementById('unitPickAll');
+          const boxes = [...panel.querySelectorAll('input[value]')];
+          const setOpen = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+          const refreshText = () => {
+            const n = S.ubar.sel.size;
+            btn.textContent = n === UNITS.length ? 'Semua unit' : n === 1 ? menuName(UNITS.find(d => S.ubar.sel.has(d.name))) : n + ' unit dipilih';
+          };
+          btn.addEventListener('click', () => setOpen(panel.hidden));
+          document.addEventListener('click', e => { if (!wrap.contains(e.target)) setOpen(false); });
+          document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
+          panel.addEventListener('change', e => {
+            const cb = e.target;
+            if (cb === allBox) {
+              /* "Semua unit": seluruh unit tercentang kembali dan seluruh nama data muncul */
+              UNITS.forEach(u => S.ubar.sel.add(u.name));
+              boxes.forEach(b => { b.checked = true; });
+            } else {
+              const d = UNITS[+cb.value];
+              if (cb.checked) S.ubar.sel.add(d.name);
+              else if (S.ubar.sel.size > 1) S.ubar.sel.delete(d.name);
+              else cb.checked = true; /* minimal satu unit tetap tampil */
+            }
+            allBox.checked = S.ubar.sel.size === UNITS.length;
+            refreshText();
+            renderUnitBar();
+          });
+        })();
         document.getElementById('unitBarSort').addEventListener('change', e => {
           const v = e.target.value;
           UBAR_SER.forEach((x, i) => S.ubar.vis[i] = (v === 'all') ? true : (x.k === v));

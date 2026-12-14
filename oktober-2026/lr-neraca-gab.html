@@ -348,6 +348,7 @@
       border-radius: 4px;
       color: var(--navy-d);
       outline: none;
+      font-weight: 400;
     }
     select:focus {
       border-color: var(--teal);
@@ -390,6 +391,7 @@
       font-size: 11.5px;
       color: var(--text2);
       justify-content: flex-end;
+      font-weight: 400;
     }
     .leg span {
       display: inline-flex;
@@ -413,6 +415,7 @@
       font-size: 10.5px;
       font-style: italic;
       color: var(--grey);
+      font-weight: 400;
     }
     .leg-left {
       display: flex;
@@ -1858,11 +1861,53 @@
 
     /* ---------- GRAFIK BATANG ---------- */
     const GRP_SORT = { c: x => x.c, p: x => x.p, v: x => x.v, pct: x => x.pct };
+    const VIS_IDX = { c: 0, p: 1, v: 2 };
+
+    /* jumlah nilai batang yang tampil pada satu tumpukan (stack) di baris tertentu */
+    function stackSum(chart, row, st) {
+      return chart.data.datasets.reduce((a, ds, j) =>
+        (ds.stack === st && chart.isDatasetVisible(j) && ds.data[row] > 0) ? a + ds.data[row] : a, 0);
+    }
+
+    /* Label di ujung batang: nilai tumpukan + persentase terhadap total seluruh tumpukan sejenis yang tampil */
+    const groupTotals = {
+      id: 'groupTotals',
+      afterDatasetsDraw(chart, args, opts) {
+        if (!opts || !opts.s) return;
+        const s = opts.s, ctx = chart.ctx;
+        const labels = chart.data.labels, dss = chart.data.datasets;
+        const stacks = [...new Set(dss.map(d => d.stack))];
+        const grand = {};
+        stacks.forEach(st => { grand[st] = labels.reduce((a, _, r) => a + stackSum(chart, r, st), 0); });
+        ctx.save();
+        ctx.font = '400 11px Arial, Helvetica, sans-serif';
+        ctx.fillStyle = C.pln;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        labels.forEach((_, row) => {
+          stacks.forEach(st => {
+            const tot = stackSum(chart, row, st);
+            if (!tot) return;
+            let end = null, y = null;
+            dss.forEach((ds, j) => {
+              if (ds.stack !== st || !chart.isDatasetVisible(j) || !(ds.data[row] > 0)) return;
+              const el = chart.getDatasetMeta(j).data[row];
+              if (!el) return;
+              end = end === null ? el.x : Math.max(end, el.x);
+              y = el.y;
+            });
+            if (end === null) return;
+            const share = grand[st] ? tot / grand[st] * 100 : 0;
+            ctx.fillText(s.nf.format(tot / s.d) + ' ' + s.ab + ' (' + fmtPct(share) + ')', end + 7, y);
+          });
+        });
+        ctx.restore();
+      }
+    };
 
     /* Satu grafik YoY untuk seluruh item satu kelompok: legend HTML klik-able + dropdown Urutkan.
-       gap=true : di ujung batang yang lebih pendek ditambahkan batang selisih (arsiran tebal)
-                  sampai ke ujung batang yang lebih panjang; batang selisih ini adalah
-                  parameter "Deviasi (Rp)" pada dropdown. */
+       gap=true : selisih ditampilkan sebagai batang arsiran (Deviasi) sampai ke ujung batang yang lebih pendek.
+                  Batang selisih tampil bila kedua tahun tampil; bila hanya Deviasi yang tampil, dari nol. */
     function groupChart(containerId, name, items, mode, gap, goodWhenUp) {
       const cid = 'gc' + containerId.slice(3), selId = containerId + 'Sort', legendId = containerId + 'Leg';
       const solid = mode === 'gold' ? C.gold : C.pln;
@@ -1890,69 +1935,89 @@
         legEl.innerHTML = series.map((x, i) => `<span data-i="${i}" class="${vis[i] ? '' : 'off'}"><i style="background:${x.css}"></i>${x.label}</span>`).join('');
       };
       /* batang selisih: arsiran tebal berwarna hijau/merah menurut aturan di atas */
-      const gapSolid = x => hatch(devColor(x), 'rgba(255,255,255,.62)');   /* 2026 (pekat) yang lebih kecil */
-      const gapSoft = x => hatch(rgbaStr(devColor(x), .35), devColor(x));  /* 2025 (transparan) yang lebih kecil */
-      const bar = (label, data, bg, stack, hidden, border = solid) => ({
+      const gapSolid = x => hatch(devColor(x), 'rgba(255,255,255,.62)');
+      const gapSoft = x => hatch(rgbaStr(devColor(x), .35), devColor(x));
+      const bar = (label, data, bg, stack, border) => ({
         label,
         data,
         backgroundColor: bg,
-        borderColor: border,
+        borderColor: border || solid,
         borderWidth: 1,
+        borderRadius: 0,
         maxBarThickness: 20,
-        stack,
-        hidden
+        stack
       });
+
+      /* Urutan mengikuti parameter yang tampil: bila batang/legend tertentu tercoret, urutan memakai batang yang tampil */
+      function effKey(val) {
+        if (val === 'pct') return 'pct';
+        const order = val === 'p' ? ['p', 'c', 'v'] : val === 'v' ? ['v', 'c', 'p'] : ['c', 'p', 'v'];
+        return order.find(k => vis[VIS_IDX[k]]) || 'c';
+      }
+
       function draw() {
-        const val = selVal(selEl), sk = val === 'all' ? 'c' : val;
-        const list = [...items].sort((a, b) => GRP_SORT[sk](b) - GRP_SORT[sk](a));
+        const val = selVal(selEl);
+        const key = effKey(val);
+        const list = [...items].sort((a, b) => GRP_SORT[key](b) - GRP_SORT[key](a));
         const s = scaleFor(list.flatMap(x => [x.p, x.c]));
-        const onlyV = gap && vis[2] && !vis[0] && !vis[1];
+        const devOnly = gap && vis[2] && !vis[0] && !vis[1];
+        const showGap = gap && vis[2] && vis[0] && vis[1];
         const ds = [];
-        if (onlyV) {
-          /* hanya batang deviasi: tetap dari nol, arsiran mengikuti warna batang yang lebih pendek */
+        if (devOnly) {
           ds.push({
             label: 'Deviasi (Rp)',
             data: list.map(x => x.v / s.d),
             backgroundColor: list.map(x => x.c < x.p ? gapSolid(x) : gapSoft(x)),
             borderColor: list.map(devColor),
             borderWidth: 1,
+            borderRadius: 0,
             maxBarThickness: 26,
             stack: 'g'
           });
         } else {
-          ds.push(bar('s.d. 31-Okt-26', list.map(x => x.c / s.d), solid, 'y26', !vis[0]));
-          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.c < x.p ? (x.p - x.c) / s.d : null), list.map(gapSolid), 'y26', !vis[2], list.map(devColor)));
-          ds.push(bar('s.d. 31-Okt-25', list.map(x => x.p / s.d), soft, 'y25', !vis[1]));
-          if (gap) ds.push(bar('Deviasi (Rp)', list.map(x => x.p <= x.c ? (x.c - x.p) / s.d : null), list.map(gapSoft), 'y25', !vis[2], list.map(devColor)));
+          if (vis[0]) ds.push(bar('s.d. 31-Okt-26', list.map(x => x.c / s.d), solid, 'y26'));
+          if (showGap) ds.push(bar('Deviasi (Rp)', list.map(x => x.c < x.p ? (x.p - x.c) / s.d : null), list.map(gapSolid), 'y26', list.map(devColor)));
+          if (vis[1]) ds.push(bar('s.d. 31-Okt-25', list.map(x => x.p / s.d), soft, 'y25'));
+          if (showGap) ds.push(bar('Deviasi (Rp)', list.map(x => x.p <= x.c ? (x.c - x.p) / s.d : null), list.map(gapSoft), 'y25', list.map(devColor)));
         }
         if (charts[cid]) charts[cid].destroy();
         charts[cid] = new Chart(document.getElementById(cid), {
           type: 'bar',
           data: { labels: list.map(x => x.k), datasets: ds },
+          plugins: [groupTotals],
           options: {
             responsive: true,
             maintainAspectRatio: false,
             indexAxis: 'y',
+            layout: { padding: { right: 150 } },
             plugins: {
               legend: { display: false },
+              groupTotals: { s },
               tooltip: {
                 callbacks: {
+                  title: items => items[0].label,
                   label: c => {
-                    const x = list[c.dataIndex];
-                    if (c.dataset.label === 'Deviasi (Rp)') return 'Deviasi (Rp): Rp' + s.nf.format(Math.abs(x.v) / s.d) + ' ' + s.ab + ' (' + fmtPct(x.pct) + ')';
-                    return c.dataset.label + ': Rp' + s.nf.format(c.raw) + ' ' + s.ab;
+                    const st = stackSum(c.chart, c.dataIndex, c.dataset.stack);
+                    const porsi = st ? c.raw / st * 100 : 0;
+                    return c.dataset.label + ': ' + s.nf.format(c.raw) + ' ' + s.ab + ' (' + fmtPct(porsi) + ')';
+                  },
+                  footer: items => {
+                    const d = items[0];
+                    const st = stackSum(d.chart, d.dataIndex, d.dataset.stack);
+                    return 'Total batang: ' + s.nf.format(st) + ' ' + s.ab;
                   }
                 }
               }
             },
             scales: {
-              x: { grid: { color: C.gridc }, stacked: gap || onlyV, ticks: { font: { weight: 'normal' }, callback: x => nfDec.format(x) } },
-              y: { grid: { display: false }, stacked: gap || onlyV, ticks: { font: { weight: 'normal' } } }
+              x: { stacked: true, grid: { color: C.gridc }, ticks: { font: { weight: 'normal' }, callback: x => nfDec.format(x) } },
+              y: { stacked: true, grid: { display: false }, ticks: { font: { weight: 'normal' } } }
             }
           }
         });
         document.getElementById(cid + 'Unit').textContent = '(Rp ' + s.u + ')';
       }
+      /* klik dropdown: tampilkan seri sesuai pilihan */
       const sync = val => {
         const only = !gap ? -1 : (val === 'c' ? 0 : val === 'p' ? 1 : val === 'v' ? 2 : -1);
         vis = series.map((x, i) => only === -1 ? true : i === only);
@@ -1992,7 +2057,7 @@
         type: 'bar',
         data: {
           labels: items.map(x => x.k),
-          datasets: [{ data: items.map(x => pctMode ? x.pct : x.v / s.d), backgroundColor: color, maxBarThickness: 26 }]
+          datasets: [{ data: items.map(x => pctMode ? x.pct : x.v / s.d), backgroundColor: color, borderRadius: 0, maxBarThickness: 26 }]
         },
         options: {
           responsive: true,
@@ -2205,7 +2270,7 @@
     const done = {};
 
     function open(t) {
-    if (init[t] && !done[t]) {
+      if (init[t] && !done[t]) {
         done[t] = 1;
         init[t]()
       }
@@ -2273,7 +2338,7 @@
     }
 
     document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', function() {
+      btn.addEventListener('click', function () {
         restoring = false;
         if (!activateTab(this.dataset.tab)) return;
         scrollTopNow();
@@ -2294,7 +2359,7 @@
       if (!pos) {
         resetToFirstTab();
         return;
-      }          // bukan refresh -> tab paling kiri
+      }
       if (!activateTab(pos.tab)) activateTab(FIRST_TAB);
       if (!pos.y) return;
       const y = pos.y, go = () => window.scrollTo(0, y);

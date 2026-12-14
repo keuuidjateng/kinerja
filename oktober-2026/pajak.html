@@ -173,7 +173,7 @@
 
     /* POP-UP GRAFIK */
     .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
-    .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px;font-weight:400}
+    .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px;font-weight:700}
     .popup-value{display:block;font-weight:400}
 
     /* RESPONSIVE */
@@ -578,7 +578,7 @@ function renderCumulative(selected){
       },
       scales:{
         x:{grid:{display:false}},
-        y:{grid:{color:C.grid||'#E7E9EC'},ticks:{callback:v=>'Rp'+fmt(v/1e9,0)}}
+        y:{grid:{color:C.grid||'#E7E9EC'},ticks:{font:{weight:'normal'},callback:v=>'Rp'+fmt(v/1e9,0)}}
       }
     },
     plugins:[cumGuidePlugin]
@@ -684,16 +684,17 @@ function renderTrend(selected,valid){
 }
 function syncTrendSel(){
   const sel=$('trendSort'),on=TREND_KEYS.filter(k=>!TREND_HIDDEN.has(k[1]));
-  if(on.length===TREND_KEYS.length&&TREND.sel==='all') sel.value='all';
+  if(on.length===TREND_KEYS.length){TREND.sel='all';setSelAll(sel);}
   else if(on.length===1&&TREND.sel===on[0][0]) sel.value=on[0][0];
-  else sel.value='custom';
+  else markCustom(sel);
 }
 (function(){
   const sel=$('trendSort');
-  sel.innerHTML='<option value="all" selected>Semua parameter</option>'+TREND_KEYS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')+'<option value="custom" disabled>Sesuai legend</option>';
+  sel.innerHTML='<option value="all" selected>Semua parameter</option>'+TREND_KEYS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('');
   sel.addEventListener('change',()=>{
     const v=sel.value;
     if(v==='custom') return;
+    sel.querySelector('option[value="custom"]')?.remove();
     TREND.sel=v;
     TREND_HIDDEN.clear();
     if(v!=='all') TREND_KEYS.forEach(k=>{if(k[0]!==v) TREND_HIDDEN.add(k[1]);});
@@ -1211,7 +1212,7 @@ function ppnExternalTooltip({chart,tooltip}){
   const row=document.createElement('div');
   row.className='popup-value';
   const cf=chart.options.plugins.ppnCenter||{total:T.ppn,suffix:'dari total PPN YTD'};
-  row.textContent=bn(point.raw)+' ('+pct(point.raw/cf.total*100)+' '+cf.suffix+')';
+  row.textContent=bn(point.raw)+' ('+pct(point.raw/cf.total*100)+')';
   box.replaceChildren(title,row);
   box.style.backgroundColor=skin.hue;
   box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
@@ -1314,6 +1315,19 @@ function ppnSyncLegend(ch){
 const STK_KEYS=['op','inv','p22','p23','p15','p42'];
 const STK_NAMES=['PPN Operasi','PPN Investasi','PPh 22','PPh 23','PPh 15','PPh 4(2)'];
 const STK_COLORS=[C.teal,C.navy,C.gold,'#2877A8',C.purple,'#8D9AAC'];
+/* Isian drop menu: muncul "Sesuai legend" hanya saat ada batang/legend yang tidak tampil; "Semua parameter" mengembalikan semua */
+function markCustom(sel){
+  if(!sel.querySelector('option[value="custom"]')){
+    const o=document.createElement('option');
+    o.value='custom';o.textContent='Sesuai legend';o.disabled=true;
+    sel.appendChild(o);
+  }
+  sel.value='custom';
+}
+function setSelAll(sel){
+  sel.value='all';
+  sel.querySelector('option[value="custom"]')?.remove();
+}
 function stackLabelTexts(st){
   const idx=st.vis.map((v,i)=>v?i:-1).filter(i=>i>=0);
   const vt=it=>idx.reduce((s,i)=>s+it.vals[i],0);
@@ -1385,13 +1399,13 @@ function stackedChart(cfg){
   const leg=document.getElementById(cfg.legId);
   leg.innerHTML=names.map((n,i)=>`<span data-i="${i}"><i style="background:${colors[i]}"></i>${n}</span>`).join('');
   const sel=document.getElementById(cfg.selId);
-  sel.innerHTML=`<option value="all" selected>${cfg.allLabel||'Semua parameter'}</option>`+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')+'<option value="custom" disabled>Sesuai legend</option>';
+  sel.innerHTML=`<option value="all" selected>${cfg.allLabel||'Semua parameter'}</option>`+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
   /* isian drop menu menyesuaikan kondisi legend; "Semua parameter" dari daftar yang terbuka selalu memicu perubahan dan menampilkan semua batang */
   function syncSel(){
     const on=st.vis.filter(Boolean).length,only=st.vis.indexOf(true);
-    if(on===names.length&&st.sel==='all') sel.value='all';
+    if(on===names.length) setSelAll(sel);
     else if(on===1&&st.sel===only) sel.value=String(only);
-    else sel.value='custom';
+    else markCustom(sel);
   }
   function apply(){
     const list=[...cfg.items],
@@ -1418,12 +1432,14 @@ function stackedChart(cfg){
     const i=+s.dataset.i;
     if(st.vis[i]&&st.vis.filter(Boolean).length===1) return;
     st.vis[i]=!st.vis[i];
+    if(st.vis.every(Boolean)) st.sel='all';
     apply();
     syncSel();
   };
   sel.addEventListener('change',()=>{
     const v=sel.value;
     if(v==='custom') return;
+    sel.querySelector('option[value="custom"]')?.remove();
     st.sel=v==='all'?'all':+v;
     st.vis=names.map((_,i)=>v==='all'||i===+v);
     apply();

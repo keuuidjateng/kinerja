@@ -26,938 +26,189 @@
       --purple: #7656A6;
       --text2: #41526B;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: #20304A;
-      background: var(--bg);
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    button,
-    select,
-    input {
-      font-family: inherit;
-    }
-
-    select {
-      width: 100%;
-      border: 1px solid #CCD3DB;
-      background: #fff;
-      border-radius: 4px;
-      padding: 10px 11px;
-      color: var(--navy-d);
-      outline: none;
-    }
-
-    select:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px rgba(14, 124, 123, .10);
-    }
-
-    .wrap {
-      max-width: 1380px;
-      margin: auto;
-      padding: 0 28px 70px;
-    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #20304A; background: var(--bg); line-height: 1.5; font-size: 14px; }
+    button, select, input { font-family: inherit; }
+    select { width: 100%; border: 1px solid #CCD3DB; background: #fff; border-radius: 4px; padding: 10px 11px; color: var(--navy-d); outline: none; }
+    select:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(14, 124, 123, .10); }
+    .wrap { max-width: 1380px; margin: auto; padding: 0 28px 70px; }
 
     /* HEADER */
-    .hero {
-      background: radial-gradient(circle at 80% 20%, rgba(21, 154, 152, .18), transparent 32%), linear-gradient(135deg, var(--navy-d), var(--navy) 60%, var(--navy-soft));
-      color: #fff;
-      padding: clamp(28px, 4.2vw, 40px) 0 clamp(24px, 3.4vw, 34px);
-    }
-
-    .hero-inner {
-      max-width: 1380px;
-      margin: auto;
-      padding: 0 28px;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: clamp(1.5px, .28vw, 3px);
-      font-size: clamp(9.5px, 1.05vw, 11px);
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: clamp(9px, 1.2vw, 13px);
-    }
-
-    .hero h1 {
-      font-family: Arial, serif;
-      font-size: clamp(22px, 3.4vw, 36px);
-      margin: 0 0 10px;
-      line-height: 1.2;
-      max-width: 920px;
-      overflow-wrap: break-word;
-    }
-
-    .sub {
-      font-size: clamp(12.5px, 1.3vw, 14px);
-      color: #CBD6E4;
-      max-width: 1000px;
-      margin: 0 0 clamp(14px, 1.9vw, 20px);
-    }
-
-    .metabar {
-      display: flex;
-      gap: clamp(14px, 2.8vw, 30px);
-      flex-wrap: wrap;
-      border-top: 1px solid #ffffff2e;
-      padding-top: clamp(10px, 1.3vw, 14px);
-    }
-
-    .metabar div {
-      font-size: clamp(10.5px, 1.1vw, 11.5px);
-      color: #B9C6D6;
-    }
-
-    .metabar strong {
-      display: block;
-      color: #fff;
-      font-family: Arial, serif;
-      font-size: clamp(16px, 2.1vw, 22px);
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .hero { background: radial-gradient(circle at 80% 20%, rgba(21, 154, 152, .18), transparent 32%), linear-gradient(135deg, var(--navy-d), var(--navy) 60%, var(--navy-soft)); color: #fff; padding: clamp(28px, 4.2vw, 40px) 0 clamp(24px, 3.4vw, 34px); }
+    .hero-inner { max-width: 1380px; margin: auto; padding: 0 28px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: clamp(1.5px, .28vw, 3px); font-size: clamp(9.5px, 1.05vw, 11px); color: var(--gold); font-weight: 700; margin-bottom: clamp(9px, 1.2vw, 13px); }
+    .hero h1 { font-family: Arial, serif; font-size: clamp(22px, 3.4vw, 36px); margin: 0 0 10px; line-height: 1.2; max-width: 920px; overflow-wrap: break-word; }
+    .sub { font-size: clamp(12.5px, 1.3vw, 14px); color: #CBD6E4; max-width: 1000px; margin: 0 0 clamp(14px, 1.9vw, 20px); }
+    .metabar { display: flex; gap: clamp(14px, 2.8vw, 30px); flex-wrap: wrap; border-top: 1px solid #ffffff2e; padding-top: clamp(10px, 1.3vw, 14px); }
+    .metabar div { font-size: clamp(10.5px, 1.1vw, 11.5px); color: #B9C6D6; }
+    .metabar strong { display: block; color: #fff; font-family: Arial, serif; font-size: clamp(16px, 2.1vw, 22px); font-weight: 700; margin-top: 2px; }
 
     /* TABS */
-    .tabs {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 2px 8px #0000000b;
-    }
-
-    .tabbar {
-      max-width: 1380px;
-      margin: auto;
-      padding: 0 28px;
-      display: flex;
-      gap: 3px;
-      overflow-x: auto;
-    }
-
-    .tab {
-      border: 0;
-      background: transparent;
-      padding: 15px 18px;
-      font-weight: 700;
-      color: #607086;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .tab svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .tab:hover {
-      color: var(--navy-d);
-      background: #D9E9F7;
-    }
-
-    .tab.active {
-      background: var(--navy);
-      color: #fff;
-      border-bottom-color: var(--gold);
-    }
+    .tabs { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px #0000000b; }
+    .tabbar { max-width: 1380px; margin: auto; padding: 0 28px; display: flex; gap: 3px; overflow-x: auto; }
+    .tab { border: 0; background: transparent; padding: 15px 18px; font-weight: 700; color: #607086; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+    .tab svg { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tab:hover { color: var(--navy-d); background: #D9E9F7; }
+    .tab.active { background: var(--navy); color: #fff; border-bottom-color: var(--gold); }
 
     /* PANELS & SECTIONS */
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .section {
-      padding: 34px 0 5px;
-    }
-
-    .section-title {
-      font-family: Arial, serif;
-      font-size: 23px;
-      color: var(--navy-d);
-      margin: 0 0 5px;
-      display: flex;
-      align-items: baseline;
-      gap: 11px;
-    }
-
-    .num {
-      color: var(--gold);
-      font-size: 14px;
-    }
-
-    .rule {
-      height: 3px;
-      width: 55px;
-      background: var(--gold);
-      margin: 12px 0 20px;
-    }
-
-    .intro {
-      color: #41526B;
-      margin-bottom: 20px;
-      max-width: 1100px;
-    }
-
-    .sub-title {
-      font-family: Arial, serif;
-      font-size: 17px;
-      color: var(--navy-d);
-      margin: 0 0 14px;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section { padding: 34px 0 5px; }
+    .section-title { font-family: Arial, serif; font-size: 23px; color: var(--navy-d); margin: 0 0 5px; display: flex; align-items: baseline; gap: 11px; }
+    .num { color: var(--gold); font-size: 14px; }
+    .rule { height: 3px; width: 55px; background: var(--gold); margin: 12px 0 20px; }
+    .intro { color: #41526B; margin-bottom: 20px; max-width: 1100px; }
+    .sub-title { font-family: Arial, serif; font-size: 17px; color: var(--navy-d); margin: 0 0 14px; }
 
     /* KPI */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 20px 0;
-    }
-
-    .cards.cards-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .card {
-      background: #E8EEF5;
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--navy);
-      border-radius: 4px;
-      padding: 16px;
-      min-height: 132px;
-      box-shadow: 0 1px 4px rgba(11, 46, 79, .03);
-    }
-
-    .card.teal {
-      background: #E3F1F0;
-      border-top-color: var(--teal);
-    }
-
-    .card.gold {
-      background: #F8F1DC;
-      border-top-color: var(--gold);
-    }
-
-    .card.green {
-      background: #E4F1EA;
-      border-top-color: var(--green);
-    }
-
-    .card.red {
-      background: #F9E9E7;
-      border-top-color: var(--red);
-    }
-
-    .card-score {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 8px 0;
-    }
-
-    .card-score .value {
-      margin: 0;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .card-gauge {
-      width: 112px;
-      flex: 0 0 112px;
-      text-align: center;
-    }
-
-    .card-gauge svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .gauge-basis {
-      font-size: 9px;
-      color: var(--grey);
-      line-height: 1.3;
-      margin-top: 2px;
-    }
-
-    .label {
-      text-transform: uppercase;
-      letter-spacing: .8px;
-      font-size: 10.5px;
-      color: var(--grey);
-      font-weight: 700;
-    }
-
-    .value {
-      font-family: Arial, serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy-d);
-      margin: 7px 0;
-    }
-
-    .delta {
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pos {
-      color: var(--green);
-    }
-
-    .neg {
-      color: var(--red);
-    }
-
-    .neutral {
-      color: var(--grey);
-    }
-
-    .small {
-      font-size: 11px;
-      color: var(--grey);
-    }
-
-    /* KARTU SKOR BERTUMPUK (speedometer di atas, nilai rupiah di bawah) */
-    .card-stack .card-score {
-      flex-direction: column-reverse;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 4px;
-    }
-
-    .card-stack .card-gauge {
-      width: 150px;
-      flex: 0 0 auto;
-      margin: 0 auto;
-    }
-
-    .card-stack .value {
-      text-align: center;
-      margin: 0;
-    }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+    .cards.cards-2 { grid-template-columns: repeat(2, 1fr); }
+    .card { background: #E8EEF5; border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 4px; padding: 16px; min-height: 132px; box-shadow: 0 1px 4px rgba(11, 46, 79, .03); min-width: 0; }
+    .card.teal { background: #E3F1F0; border-top-color: var(--teal); }
+    .card.gold { background: #F8F1DC; border-top-color: var(--gold); }
+    .card.green { background: #E4F1EA; border-top-color: var(--green); }
+    .card.red { background: #F9E9E7; border-top-color: var(--red); }
+    .card-score { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+    .card-score .value { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .card-gauge { width: 112px; flex: 0 0 112px; text-align: center; }
+    .card-gauge svg { display: block; width: 100%; height: auto; }
+    .gauge-basis { font-size: 9px; color: var(--grey); line-height: 1.3; margin-top: 2px; }
+    .label { text-transform: uppercase; letter-spacing: .8px; font-size: 10.5px; color: var(--grey); font-weight: 700; }
+    .value { font-family: Arial, serif; font-size: 22px; font-weight: 700; color: var(--navy-d); margin: 7px 0; }
+    .delta { font-size: 12px; font-weight: 700; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .neutral { color: var(--grey); }
+    .small { font-size: 11px; color: var(--grey); }
+    .card-stack .card-score { flex-direction: column-reverse; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+    .card-stack .card-gauge { width: 150px; flex: 0 0 auto; margin: 0 auto; }
+    .card-stack .value { text-align: center; margin: 0; }
 
     /* GRID / BOX */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .grid-wide {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      gap: 16px;
-    }
-
-    .split {
-      align-items: stretch;
-    }
-
-    .split-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .split-col > .box {
-      margin: 0;
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .split-col > .callout {
-      margin: 0;
-    }
-
-    .split-col > .cards {
-      margin: 0;
-    }
-
-    .box {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 17px;
-      margin: 16px 0;
-      box-shadow: 0 1px 4px rgba(11, 46, 79, .025);
-      min-width: 0;
-    }
-
-    .box h3 {
-      margin: 0 0 12px;
-      font-family: Arial, serif;
-      color: var(--navy-d);
-      font-size: 17px;
-    }
-
-    .box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .box-head h3 {
-      margin: 0;
-    }
-
-    .chart {
-      height: 360px;
-      position: relative;
-    }
-
-    .chart.small-chart {
-      height: 320px;
-    }
-
-    .chart.tall {
-      height: 460px;
-    }
-
-    .chart.fill {
-      height: auto;
-      flex: 1 1 auto;
-      min-height: 200px;
-      position: relative;
-    }
-
-    .chart-caption {
-      font-size: 11.5px;
-      color: var(--grey);
-      margin: -6px 0 10px;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-wide { display: grid; grid-template-columns: 1.35fr .65fr; gap: 16px; }
+    .split { align-items: stretch; }
+    .split-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .split-col > .box { margin: 0; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .split-col > .callout { margin: 0; }
+    .split-col > .cards { margin: 0; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 17px; margin: 16px 0; box-shadow: 0 1px 4px rgba(11, 46, 79, .025); min-width: 0; }
+    .box h3 { margin: 0 0 12px; font-family: Arial, serif; color: var(--navy-d); font-size: 17px; }
+    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .box-head h3 { margin: 0; }
+    .chart { height: 360px; position: relative; }
+    .chart.small-chart { height: 320px; }
+    .chart.bars { height: 480px; }
+    .chart.donut-box { height: 300px; }
+    .chart-caption { font-size: 11.5px; color: var(--grey); margin: -6px 0 10px; }
 
     /* CHART TOOLBAR (dropdown Urutkan) */
-    .chart-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 10px;
-      justify-content: flex-start;
-    }
+    .chart-toolbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; justify-content: flex-start; }
+    .chart-toolbar label { font-size: 12px; font-weight: 400; color: var(--grey); white-space: nowrap; }
+    .chart-toolbar select { width: auto; min-width: 200px; padding: 7px 10px; font-size: 12.5px; font-weight: 400; }
+    .box-head .chart-toolbar { margin: 0; }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin: 2px 0 10px; }
+    .ctrl-row .chart-toolbar { margin: 0; }
 
-    .chart-toolbar label {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--grey);
-      white-space: nowrap;
-    }
+    /* LEGEND BATANG (klik = tampil/sembunyi) */
+    .leg-wrap { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; gap: 2px; }
+    .leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--text2); justify-content: flex-end; }
+    .leg span { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; transition: opacity .2s; }
+    .leg span.off { text-decoration: line-through; opacity: .4; }
+    .leg i { width: 11px; height: 10px; border-radius: 2px; display: inline-block; }
+    .leg-hint { font-size: 10.5px; font-style: italic; color: var(--grey); }
 
-    .chart-toolbar select {
-      width: auto;
-      min-width: 200px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-    }
-
-    .box-head .chart-toolbar {
-      margin: 0;
-    }
-
-    .ctrl-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 2px 0 10px;
-    }
-
-    .ctrl-row .chart-toolbar {
-      margin: 0;
-    }
-
-    /* LEGEND (klik untuk tampil/sembunyi) */
-    .leg-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      margin-left: auto;
-      gap: 2px;
-    }
-
-    .leg {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-      font-size: 11.5px;
-      color: var(--text2);
-      justify-content: flex-end;
-    }
-
-    .leg span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      user-select: none;
-      transition: opacity .2s;
-    }
-
-    .leg span.off {
-      text-decoration: line-through;
-      opacity: .4;
-    }
-
-    .leg i {
-      width: 11px;
-      height: 10px;
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .leg-hint {
-      font-size: 10.5px;
-      font-style: italic;
-      color: var(--grey);
-    }
-
-    /* LEGEND DONUT (format "Komposisi Nilai AI Per Program") */
-    .ai-donut-legend {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px 12px;
-      margin: 12px 0 6px;
-    }
-
-    .ai-donut-legend button {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      border: 0;
-      background: none;
-      padding: 3px;
-      text-align: left;
-      font: 400 10px Arial, sans-serif;
-      color: var(--text2);
-      cursor: pointer;
-    }
-
-    .ai-donut-legend button span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .ai-donut-legend i {
-      width: 10px;
-      height: 10px;
-      flex: 0 0 10px;
-      margin-top: 1px;
-      border-radius: 2px;
-    }
-
-    .ai-donut-legend button.off {
-      opacity: .4;
-      text-decoration: line-through;
-    }
-
-    .ai-donut-legend button:focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 2px;
-    }
-
-    .ai-donut-popup {
-      position: fixed;
-      z-index: 10000;
-      display: none;
-      pointer-events: none;
-      width: max-content;
-      max-width: 250px;
-      border-radius: 5px;
-      padding: 10px 12px;
-      font: 12px/1.45 Arial, Helvetica, sans-serif;
-      color: var(--navy-d);
-      background: rgba(255, 255, 255, .7);
-      border: 1px solid var(--line);
-      box-shadow: 0 3px 10px rgba(8, 30, 54, .22);
-    }
-
-    .ai-donut-popup strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 12px;
-    }
-
-    .ai-donut-popup .popup-value {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 400;
-    }
+    /* LEGEND DONUT (tetap di posisi, yang tercoret hanya diberi gaya .off) */
+    .ai-donut-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 12px; margin: 12px 0 6px; }
+    .ai-donut-legend button { display: flex; align-items: flex-start; gap: 7px; border: 0; background: none; padding: 3px; text-align: left; font: 400 10px Arial, sans-serif; color: var(--text2); cursor: pointer; }
+    .ai-donut-legend button span { min-width: 0; overflow-wrap: anywhere; }
+    .ai-donut-legend i { width: 10px; height: 10px; flex: 0 0 10px; margin-top: 1px; border-radius: 2px; }
+    .ai-donut-legend button.off { opacity: .4; text-decoration: line-through; }
+    .ai-donut-legend button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .donut-showall { display: block; margin: 8px auto 2px; padding: 6px 16px; border: 1px solid #0b645e; border-radius: 0; background: #0b645e; color: #fff; font: 400 12px Arial, Helvetica, sans-serif; cursor: pointer; transition: background-color .2s, color .2s; }
+    .donut-showall:hover { background: rgba(11, 100, 94, .3); color: var(--navy-d); }
+    .donut-showall:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .donut-showall[hidden] { display: none; }
+    .ai-donut-popup { position: fixed; z-index: 10000; display: none; pointer-events: none; width: max-content; max-width: 250px; border-radius: 5px; padding: 10px 12px; font: 12px/1.45 Arial, Helvetica, sans-serif; color: var(--navy-d); background: rgba(255, 255, 255, .7); border: 1px solid var(--line); box-shadow: 0 3px 10px rgba(8, 30, 54, .22); }
+    .ai-donut-popup strong { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; }
+    .ai-donut-popup .popup-value { display: block; font-weight: 400; }
 
     /* TABLE */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin: 0;
-      min-width: 700px;
-    }
-
-    th {
-      background: var(--navy-d);
-      color: #fff;
-      text-align: right;
-      padding: 10px;
-      white-space: nowrap;
-      cursor: pointer;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-
-    th:first-child,
-    td:first-child {
-      text-align: left;
-    }
-
-    th:nth-child(2) {
-      text-align: left;
-    }
-
-    th:hover {
-      background: var(--navy-soft);
-    }
-
-    th .sort-ic {
-      display: inline-block;
-      margin-left: 6px;
-      opacity: .5;
-      font-size: 10px;
-    }
-
-    th.sort-asc .sort-ic,
-    th.sort-desc .sort-ic {
-      opacity: 1;
-      color: var(--gold);
-    }
-
-    td {
-      padding: 8px 9px;
-      border-bottom: 1px solid var(--lgrey);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    td:nth-child(2) {
-      text-align: left;
-    }
-
-    tbody tr:nth-child(even) {
-      background: #F6F8FA;
-    }
-
-    tbody tr:hover {
-      background: #EEF6F6;
-    }
-
-    tbody tr.highlight td {
-      background: #F7EFDC;
-    }
-
-    tbody tr.alert td {
-      background: #F6E5E4;
-    }
-
-    tr.total td {
-      font-weight: 700;
-      background: #EEF2F6;
-      border-top: 1.5px solid var(--navy);
-    }
-
-    .unit-name {
-      font-weight: 700;
-      color: var(--navy-d);
-    }
-
-    .val-diff {
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .val-ok {
-      color: var(--green);
-      font-weight: 700;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 0; min-width: 700px; }
+    th { background: var(--navy-d); color: #fff; text-align: right; padding: 10px; white-space: nowrap; cursor: pointer; position: sticky; top: 0; z-index: 2; }
+    th:first-child, td:first-child { text-align: left; }
+    th:nth-child(2) { text-align: left; }
+    th:hover { background: var(--navy-soft); }
+    th .sort-ic { display: inline-block; margin-left: 6px; opacity: .5; font-size: 10px; }
+    th.sort-asc .sort-ic, th.sort-desc .sort-ic { opacity: 1; color: var(--gold); }
+    td { padding: 8px 9px; border-bottom: 1px solid var(--lgrey); text-align: right; white-space: nowrap; }
+    td:nth-child(2) { text-align: left; }
+    tbody tr:nth-child(even) { background: #F6F8FA; }
+    tbody tr:hover { background: #EEF6F6; }
+    tbody tr.highlight td { background: #F7EFDC; }
+    tbody tr.alert td { background: #F6E5E4; }
+    tr.total td { font-weight: 700; background: #EEF2F6; border-top: 1.5px solid var(--navy); }
+    .val-diff { color: var(--red); font-weight: 700; }
+    .val-ok { color: var(--green); font-weight: 700; }
 
     /* INSIGHTS */
-    .insight-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .ins {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--navy);
-      border-radius: 2px;
-      padding: 18px 20px;
-    }
-
-    .ins.ok {
-      border-left-color: var(--green);
-    }
-
-    .ins.warn {
-      border-left-color: var(--gold);
-    }
-
-    .ins.danger {
-      border-left-color: var(--red);
-    }
-
-    .ins-title {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .ins.ok .ins-title {
-      color: var(--green);
-    }
-
-    .ins.warn .ins-title {
-      color: #A87F12;
-    }
-
-    .ins.danger .ins-title {
-      color: var(--red);
-    }
-
-    .ins-text {
-      font-size: 14px;
-      color: var(--navy-d);
-      line-height: 1.55;
-    }
+    .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    .ins { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 2px; padding: 18px 20px; }
+    .ins.ok { border-left-color: var(--green); }
+    .ins.warn { border-left-color: var(--gold); }
+    .ins.danger { border-left-color: var(--red); }
+    .ins-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .ins.ok .ins-title { color: var(--green); }
+    .ins.warn .ins-title { color: #A87F12; }
+    .ins.danger .ins-title { color: var(--red); }
+    .ins-text { font-size: 14px; color: var(--navy-d); line-height: 1.55; }
 
     /* CALLOUT */
-    .callout {
-      padding: 15px 18px;
-      background: #F4F0DF;
-      border-left: 4px solid var(--gold);
-      border-radius: 2px;
-      margin: 18px 0;
-      color: #4A3E14;
-    }
-
-    .callout.blue {
-      background: #EAF1F8;
-      border-left-color: var(--navy);
-      color: #1E3350;
-    }
-
-    .callout.teal {
-      background: #E8F5F4;
-      border-left-color: var(--teal);
-      color: #164B4A;
-    }
-
-    .callout.red {
-      background: #FBEEEC;
-      border-left-color: var(--red);
-      color: #5C2119;
-    }
-
-    .reco {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin: 18px 0;
-    }
-
-    .reco-card {
-      background: var(--navy-d);
-      color: #fff;
-      border-radius: 4px;
-      padding: 18px;
-    }
-
-    .reco-card .k {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .reco-card p {
-      font-size: 12.5px;
-      color: #DCE4EE;
-      margin: 8px 0 0;
-    }
+    .callout { padding: 15px 18px; background: #F4F0DF; border-left: 4px solid var(--gold); border-radius: 2px; margin: 18px 0; color: #4A3E14; }
+    .callout.blue { background: #EAF1F8; border-left-color: var(--navy); color: #1E3350; }
+    .callout.teal { background: #E8F5F4; border-left-color: var(--teal); color: #164B4A; }
+    .callout.red { background: #FBEEEC; border-left-color: var(--red); color: #5C2119; }
+    .reco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+    .reco-card { background: var(--navy-d); color: #fff; border-radius: 4px; padding: 18px; }
+    .reco-card .k { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+    .reco-card p { font-size: 12.5px; color: #DCE4EE; margin: 8px 0 0; }
 
     /* FOOTER */
-    .footer {
-      background: var(--navy-d);
-      color: #B9C6D6;
-      padding: 25px 0;
-      font-size: 11px;
-    }
-
-    .footer .wrap {
-      padding-bottom: 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .footer { background: var(--navy-d); color: #B9C6D6; padding: 25px 0; font-size: 11px; }
+    .footer .wrap { padding-bottom: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     /* RESPONSIVE */
     @media (max-width:1050px) {
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .grid-wide {
-        grid-template-columns: 1fr;
-      }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .grid-wide { grid-template-columns: 1fr; }
     }
-
-    /* Ukuran grafik donut dibuat tetap agar kedua donut identik */
-    .chart.fill.donut-fixed {
-      height: 300px;
-      min-height: 0;
-      flex: 0 0 300px;
-    }
-
-    /* Tombol "Tampilkan Semua" (muncul hanya saat ada legend tercoret) */
-    .show-all-slot {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 36px;
-      margin-top: 6px;
-    }
-
-    .show-all-btn {
-      font: 400 12px Arial, Helvetica, sans-serif;
-      color: #FFFFFF;
-      background: #0B6E6E;
-      border: 1px solid #0B6E6E;
-      border-radius: 4px;
-      padding: 6px 14px;
-      cursor: pointer;
-      transition: background .15s, color .15s;
-    }
-
-    .show-all-btn:hover {
-      background: rgba(11, 110, 110, .3);
-      color: #081E36;
-    }
-
-    .show-all-btn[hidden] {
-      display: none;
-    }
-
     @media (max-width:850px) {
-      .grid,
-      .reco,
-      .insight-grid {
-        grid-template-columns: 1fr;
-      }
-      .chart {
-        height: 300px;
-      }
-      .chart.tall {
-        height: 380px;
-      }
-      .chart.fill {
-        height: auto;
-        min-height: 260px;
-      }
+      .grid, .reco, .insight-grid { grid-template-columns: 1fr; }
+      .chart { height: 300px; }
+      .chart.bars { height: 440px; }
     }
-
     @media (max-width:600px) {
-      .wrap,
-      .hero-inner,
-      .tabbar {
-        padding-left: 15px;
-        padding-right: 15px;
-      }
-      .cards {
-        grid-template-columns: 1fr;
-      }
-      .cards.cards-2 {
-        grid-template-columns: 1fr;
-      }
-      .section {
-        padding-top: 26px;
-      }
+      .wrap, .hero-inner, .tabbar { padding-left: 15px; padding-right: 15px; }
+      .cards, .cards.cards-2 { grid-template-columns: 1fr; }
+      .section { padding-top: 26px; }
+      .ai-donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media print {
-      .tabs,
-      .chart-toolbar {
-        display: none;
-      }
-      .panel {
-        display: block!important;
-      }
-      .hero {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .tabs, .chart-toolbar { display: none; }
+      .panel { display: block !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">
-        Laporan Internal · Piutang dan Piutang Ragu-Ragu (Anaudited) · Strictly Private &amp; Confidential
-      </div>
+      <div class="eyebrow">Laporan Internal · Piutang dan Piutang Ragu-Ragu (Anaudited) · Strictly Private &amp; Confidential</div>
       <h1 id="heroTitle">Piutang dan Piutang Ragu-Ragu (PRR)</h1>
-      <p class="sub">
-        Dashboard interaktif monitoring sebaran Piutang, Piutang Ragu-Ragu, konsentrasi per UP3, serta perbedaan
-        pencatatan SAP dan AP2T.
-      </p>
+      <p class="sub">Dashboard interaktif monitoring sebaran Piutang, Piutang Ragu-Ragu, konsentrasi per UP3, serta perbedaan pencatatan SAP dan AP2T.</p>
       <div class="metabar">
         <div>Total Piutang SAP<strong>Rp2.704,35 M</strong></div>
         <div>Total Piutang AP2T<strong>Rp2.704,35 M</strong></div>
@@ -971,28 +222,15 @@
   <nav class="tabs">
     <div class="tabbar">
       <button class="tab active" data-tab="piutang">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7"/>
-          <rect x="14" y="3" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/>
-          <rect x="14" y="14" width="7" height="7"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
         Piutang
       </button>
       <button class="tab" data-tab="ragu">
-        <svg viewBox="0 0 24 24">
-          <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/>
-          <line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Piutang Ragu-Ragu
       </button>
       <button class="tab" data-tab="analisis">
-        <svg viewBox="0 0 24 24">
-          <path d="M9 18h6"/>
-          <path d="M10 22h4"/>
-          <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
         Analisis &amp; Rekomendasi
       </button>
     </div>
@@ -1048,8 +286,14 @@
                   </select>
                 </div>
               </div>
+              <div class="ctrl-row">
+                <div class="leg-wrap">
+                  <div class="leg" id="piBarLeg"></div>
+                  <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+                </div>
+              </div>
               <div class="chart-caption">Nilai dalam Miliar Rupiah, diurutkan dari nominal terbesar ke terkecil.</div>
-              <div class="chart fill"><canvas id="piutangBarChart"></canvas></div>
+              <div class="chart bars"><canvas id="piutangBarChart"></canvas></div>
             </div>
             <div class="cards cards-2">
               <div class="card card-stack" data-g="pi-t1">
@@ -1067,17 +311,14 @@
 
           <div class="split-col">
             <div class="callout">
-              <b>Konsentrasi Top 5: 60,55%.</b> Lima UP3 terbesar memiliki total piutang sebesar Rp1.637,51 Miliar dari
-              total Rp2.704,35 Miliar.
+              <b>Konsentrasi Top 5: 60,55%.</b> Lima UP3 terbesar memiliki total piutang sebesar Rp1.637,51 Miliar dari total Rp2.704,35 Miliar.
             </div>
             <div class="box">
               <h3>Komposisi Top 5 vs Lainnya</h3>
-              <div class="chart fill donut-fixed"><canvas id="piutangDonut"></canvas></div>
+              <div class="chart donut-box"><canvas id="piutangDonut"></canvas></div>
               <div id="piutangLegend" class="ai-donut-legend" aria-label="Legend komposisi piutang per UP3"></div>
-              <div class="leg-hint" style="text-align:center">
-                (Klik legend untuk menampilkan atau menyembunyikan grafik)
-              </div>
-              <div class="show-all-slot"><button type="button" id="piutangShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
+              <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              <button type="button" id="piutangShowAll" class="donut-showall" hidden>Tampilkan Semua</button>
             </div>
           </div>
         </div>
@@ -1086,14 +327,10 @@
       <div class="section">
         <h2 class="section-title"><span class="num">02</span>Rincian Piutang per UP3</h2>
         <div class="rule"></div>
-        <p class="intro">
-          SAP dan AP2T memiliki total pencatatan yang sama. Baris emas = Top 5. Klik header kolom untuk mengurutkan.
-        </p>
+        <p class="intro">SAP dan AP2T memiliki total pencatatan yang sama. Baris emas = Top 5. Klik header kolom untuk mengurutkan.</p>
         <div class="table-wrap">
           <table id="piutangTable">
-            <thead>
-              <tr><th>Rank</th><th>UP3</th><th>SAP</th><th>AP2T</th><th>Selisih</th><th>Kontribusi</th></tr>
-            </thead>
+            <thead><tr><th>Rank</th><th>UP3</th><th>SAP</th><th>AP2T</th><th>Selisih</th><th>Kontribusi</th></tr></thead>
             <tbody></tbody>
             <tfoot></tfoot>
           </table>
@@ -1138,11 +375,12 @@
           <div class="split-col">
             <div class="box">
               <div class="box-head">
-                <h3>Sebaran PRR SAP — 12 UP3</h3>
+                <h3>Sebaran PRR — 12 UP3</h3>
                 <div class="chart-toolbar">
                   <label for="prrBarSort">Urutkan</label>
                   <select id="prrBarSort">
                     <option value="all" selected>Semua parameter</option>
+                    <option value="sap">PRR SAP</option>
                     <option value="ap2t">PRR AP2T</option>
                     <option value="selisih">Selisih SAP–AP2T</option>
                   </select>
@@ -1154,10 +392,8 @@
                   <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
                 </div>
               </div>
-              <div class="chart-caption">
-                Nilai dalam Miliar Rupiah. Bagian merah pada bar menunjukkan selisih SAP–AP2T.
-              </div>
-              <div class="chart fill"><canvas id="prrBarChart"></canvas></div>
+              <div class="chart-caption">Nilai dalam Miliar Rupiah. Batang PRR SAP disandingkan dengan tumpukan PRR AP2T dan selisih SAP–AP2T.</div>
+              <div class="chart bars"><canvas id="prrBarChart"></canvas></div>
             </div>
             <div class="cards cards-2">
               <div class="card card-stack" data-g="prr-t1">
@@ -1175,17 +411,14 @@
 
           <div class="split-col">
             <div class="callout">
-              <b>Konsentrasi Top 5: 79,65%.</b> Lima UP3 terbesar memiliki PRR SAP sebesar Rp17,42 Miliar dari total
-              Rp21,87 Miliar.
+              <b>Konsentrasi Top 5: 79,65%.</b> Lima UP3 terbesar memiliki PRR SAP sebesar Rp17,42 Miliar dari total Rp21,87 Miliar.
             </div>
             <div class="box">
               <h3>Komposisi Top 5 vs Lainnya</h3>
-              <div class="chart fill donut-fixed"><canvas id="prrDonut"></canvas></div>
+              <div class="chart donut-box"><canvas id="prrDonut"></canvas></div>
               <div id="prrLegend" class="ai-donut-legend" aria-label="Legend komposisi PRR per UP3"></div>
-              <div class="leg-hint" style="text-align:center">
-                (Klik legend untuk menampilkan atau menyembunyikan grafik)
-              </div>
-              <div class="show-all-slot"><button type="button" id="prrShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
+              <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              <button type="button" id="prrShowAll" class="donut-showall" hidden>Tampilkan Semua</button>
             </div>
           </div>
         </div>
@@ -1194,15 +427,10 @@
       <div class="section">
         <h2 class="section-title"><span class="num">04</span>Rincian Piutang Ragu-Ragu per UP3</h2>
         <div class="rule"></div>
-        <p class="intro">
-          Nilai dalam Miliar Rupiah. Baris merah menunjukkan selisih SAP–AP2T. Baris emas = Top 5. Klik header kolom
-          untuk mengurutkan.
-        </p>
+        <p class="intro">Nilai dalam Miliar Rupiah. Baris merah menunjukkan selisih SAP–AP2T. Baris emas = Top 5. Klik header kolom untuk mengurutkan.</p>
         <div class="table-wrap">
           <table id="prrTable">
-            <thead>
-              <tr><th>Rank</th><th>UP3</th><th>SAP</th><th>AP2T</th><th>Selisih</th><th>Kontribusi</th></tr>
-            </thead>
+            <thead><tr><th>Rank</th><th>UP3</th><th>SAP</th><th>AP2T</th><th>Selisih</th><th>Kontribusi</th></tr></thead>
             <tbody></tbody>
             <tfoot></tfoot>
           </table>
@@ -1240,9 +468,7 @@
                 <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
               </div>
             </div>
-            <div class="chart-caption">
-              Diurutkan dari kontribusi piutang terbesar. Selisih kedua bar menunjukkan konsentrasi risiko.
-            </div>
+            <div class="chart-caption">Diurutkan dari kontribusi piutang terbesar. Selisih kedua bar menunjukkan konsentrasi risiko.</div>
             <div class="chart small-chart"><canvas id="shareChart"></canvas></div>
           </div>
         </div>
@@ -1251,60 +477,35 @@
         <div class="insight-grid">
           <div class="ins ok">
             <div class="ins-title">01 — Pencatatan Piutang Konsisten, Namun Perlu Verifikasi Sumber</div>
-            <div class="ins-text">
-              Total piutang Rp2.704,35 M tercatat identik pada SAP dan AP2T di seluruh 12 UP3. Kesamaan ini baik, tetapi
-              juga berarti AP2T belum tentu menjadi pembanding yang independen. Sumber data AP2T perlu dipastikan.
-            </div>
+            <div class="ins-text">Total piutang Rp2.704,35 M tercatat identik pada SAP dan AP2T di seluruh 12 UP3. Kesamaan ini baik, tetapi juga berarti AP2T belum tentu menjadi pembanding yang independen. Sumber data AP2T perlu dipastikan.</div>
           </div>
           <div class="ins warn">
             <div class="ins-title">02 — Konsentrasi Top 5 Piutang Tinggi</div>
-            <div class="ins-text">
-              Semarang, Kudus, Surakarta, Tegal, dan Pekalongan menguasai 60,55% piutang (Rp1.637,51 M). Risiko
-              penagihan terpusat pada lima unit ini.
-            </div>
+            <div class="ins-text">Semarang, Kudus, Surakarta, Tegal, dan Pekalongan menguasai 60,55% piutang (Rp1.637,51 M). Risiko penagihan terpusat pada lima unit ini.</div>
           </div>
           <div class="ins warn">
             <div class="ins-title">03 — Semarang Dominan</div>
-            <div class="ins-text">
-              Piutang Semarang Rp547,23 M (20,24%) atau sekitar 1,57 kali Kudus, UP3 terbesar kedua. Satu UP3 ini setara
-              lebih dari seperlima total piutang.
-            </div>
+            <div class="ins-text">Piutang Semarang Rp547,23 M (20,24%) atau sekitar 1,57 kali Kudus, UP3 terbesar kedua. Satu UP3 ini setara lebih dari seperlima total piutang.</div>
           </div>
           <div class="ins">
             <div class="ins-title">04 — Sebaran Tujuh UP3 Lainnya</div>
-            <div class="ins-text">
-              Tujuh UP3 lainnya menyumbang 39,45% piutang, dengan kisaran Rp119,63 M (Magelang) hingga Rp174,57 M
-              (Grobogan). Tidak ada satu pun yang mendominasi, sehingga akumulasinya perlu dipantau bersama.
-            </div>
+            <div class="ins-text">Tujuh UP3 lainnya menyumbang 39,45% piutang, dengan kisaran Rp119,63 M (Magelang) hingga Rp174,57 M (Grobogan). Tidak ada satu pun yang mendominasi, sehingga akumulasinya perlu dipantau bersama.</div>
           </div>
           <div class="ins">
             <div class="ins-title">05 — PRR Kecil Terhadap Piutang</div>
-            <div class="ins-text">
-              PRR SAP Rp21,87 M setara 0,81% dari total piutang. Nilainya relatif kecil, tetapi rasio ini menjadi
-              pembanding wajar antar UP3 dan indikator kualitas penagihan.
-            </div>
+            <div class="ins-text">PRR SAP Rp21,87 M setara 0,81% dari total piutang. Nilainya relatif kecil, tetapi rasio ini menjadi pembanding wajar antar UP3 dan indikator kualitas penagihan.</div>
           </div>
           <div class="ins danger">
             <div class="ins-title">06 — Selisih PRR Hanya di Tegal</div>
-            <div class="ins-text">
-              Selisih SAP–AP2T Rp2,30 M (10,50% dari PRR SAP) seluruhnya berasal dari Tegal. AP2T mencatat 35,27% dari
-              nilai SAP Tegal, atau selisih 64,73% dari PRR SAP Tegal.
-            </div>
+            <div class="ins-text">Selisih SAP–AP2T Rp2,30 M (10,50% dari PRR SAP) seluruhnya berasal dari Tegal. AP2T mencatat 35,27% dari nilai SAP Tegal, atau selisih 64,73% dari PRR SAP Tegal.</div>
           </div>
           <div class="ins warn">
             <div class="ins-title">07 — PRR Lebih Terkonsentrasi daripada Piutang</div>
-            <div class="ins-text">
-              Lima UP3 terbesar menguasai 79,65% PRR, lebih tinggi dibanding 60,55% piutang. Tujuh UP3 lainnya hanya
-              20,35% PRR, padahal memegang 39,45% piutang. Risiko ragu-ragu terkonsentrasi pada lebih sedikit unit.
-            </div>
+            <div class="ins-text">Lima UP3 terbesar menguasai 79,65% PRR, lebih tinggi dibanding 60,55% piutang. Tujuh UP3 lainnya hanya 20,35% PRR, padahal memegang 39,45% piutang. Risiko ragu-ragu terkonsentrasi pada lebih sedikit unit.</div>
           </div>
           <div class="ins danger">
             <div class="ins-title">08 — Rasio PRR per UP3 Bervariasi</div>
-            <div class="ins-text">
-              Rasio tertinggi di Pekalongan (1,55%), Tegal (1,50%), Semarang (1,12%), dan Kudus (1,00%), di atas
-              rata-rata 0,81%. Rasio terendah di Klaten (0,19%), Cilacap (0,29%), dan Purwokerto (0,34%). Surakarta,
-              piutang terbesar ketiga, hanya 0,45%.
-            </div>
+            <div class="ins-text">Rasio tertinggi di Pekalongan (1,55%), Tegal (1,50%), Semarang (1,12%), dan Kudus (1,00%), di atas rata-rata 0,81%. Rasio terendah di Klaten (0,19%), Cilacap (0,29%), dan Purwokerto (0,34%). Surakarta, piutang terbesar ketiga, hanya 0,45%.</div>
           </div>
         </div>
       </div>
@@ -1314,79 +515,24 @@
         <div class="rule"></div>
 
         <div class="reco">
-          <div class="reco-card">
-            <div class="k">Rekomendasi 1 · Rekonsiliasi Tegal</div>
-            <p>
-              Telusuri selisih Rp2,30 M per pelanggan dan per dokumen. Periksa cut-off dan pemetaan akun AP2T, lalu
-              tetapkan batas waktu penyelesaian sebelum penutupan periode.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 2 · Validasi Sumber AP2T</div>
-            <p>
-              Pastikan AP2T merupakan sub-ledger independen dan bukan salinan SAP. Lakukan sampling per UP3 untuk
-              membuktikan kesesuaian nilai secara transaksi.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 3 · Uji Kecukupan PRR</div>
-            <p>
-              Bandingkan PRR dengan umur piutang di Pekalongan, Tegal, dan Semarang. Pastikan cadangan ragu-ragu sudah
-              mencerminkan risiko, mengingat rasio mereka di atas rata-rata.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 4 · Kaji Rasio PRR Rendah</div>
-            <p>
-              Tinjau Surakarta (piutang Rp326,68 M, PRR Rp1,48 M) serta Klaten, Cilacap, dan Purwokerto. Pastikan tidak
-              terjadi under-provision pada unit dengan piutang besar.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 5 · Fokus Penagihan Top 5</div>
-            <p>
-              Prioritaskan monitoring aging, status penagihan, dan komitmen pembayaran pada lima UP3 yang menguasai
-              60,55% piutang, dimulai dari Semarang.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 6 · Pantau Tujuh UP3 Lainnya</div>
-            <p>
-              Tujuh UP3 menyumbang 39,45% piutang. Lakukan review berkala agar akumulasi saldo di kelompok ini tidak
-              membesar tanpa terdeteksi.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 7 · Tambah Dimensi Aging</div>
-            <p>
-              Dataset belum memuat umur piutang dan tren periodik. Tambahkan aging bucket dan tren bulanan agar analisis
-              PRR berbasis kualitas, bukan hanya nominal.
-            </p>
-          </div>
-          <div class="reco-card">
-            <div class="k">Rekomendasi 8 · Ambang Batas (Threshold)</div>
-            <p>
-              Tetapkan aturan alert: selisih SAP–AP2T harus nol, dan rasio PRR yang menyimpang jauh dari rata-rata
-              (misalnya di atas 1,0%) memicu review wajib.
-            </p>
-          </div>
+          <div class="reco-card"><div class="k">Rekomendasi 1 · Rekonsiliasi Tegal</div><p>Telusuri selisih Rp2,30 M per pelanggan dan per dokumen. Periksa cut-off dan pemetaan akun AP2T, lalu tetapkan batas waktu penyelesaian sebelum penutupan periode.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 2 · Validasi Sumber AP2T</div><p>Pastikan AP2T merupakan sub-ledger independen dan bukan salinan SAP. Lakukan sampling per UP3 untuk membuktikan kesesuaian nilai secara transaksi.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 3 · Uji Kecukupan PRR</div><p>Bandingkan PRR dengan umur piutang di Pekalongan, Tegal, dan Semarang. Pastikan cadangan ragu-ragu sudah mencerminkan risiko, mengingat rasio mereka di atas rata-rata.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 4 · Kaji Rasio PRR Rendah</div><p>Tinjau Surakarta (piutang Rp326,68 M, PRR Rp1,48 M) serta Klaten, Cilacap, dan Purwokerto. Pastikan tidak terjadi under-provision pada unit dengan piutang besar.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 5 · Fokus Penagihan Top 5</div><p>Prioritaskan monitoring aging, status penagihan, dan komitmen pembayaran pada lima UP3 yang menguasai 60,55% piutang, dimulai dari Semarang.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 6 · Pantau Tujuh UP3 Lainnya</div><p>Tujuh UP3 menyumbang 39,45% piutang. Lakukan review berkala agar akumulasi saldo di kelompok ini tidak membesar tanpa terdeteksi.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 7 · Tambah Dimensi Aging</div><p>Dataset belum memuat umur piutang dan tren periodik. Tambahkan aging bucket dan tren bulanan agar analisis PRR berbasis kualitas, bukan hanya nominal.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 8 · Ambang Batas (Threshold)</div><p>Tetapkan aturan alert: selisih SAP–AP2T harus nol, dan rasio PRR yang menyimpang jauh dari rata-rata (misalnya di atas 1,0%) memicu review wajib.</p></div>
         </div>
 
-        <div class="callout blue">
-          <b>Catatan Metodologi:</b> Rasio PRR dihitung terhadap saldo piutang SAP per UP3. Persentase kontribusi
-          dihitung terhadap total masing-masing dataset. Analisis ini bersifat deskriptif dan belum menguji umur maupun
-          kualitas piutang, karena data aging tidak tersedia pada input.
-        </div>
+        <div class="callout blue"><b>Catatan Metodologi:</b> Rasio PRR dihitung terhadap saldo piutang SAP per UP3. Persentase kontribusi dihitung terhadap total masing-masing dataset. Analisis ini bersifat deskriptif dan belum menguji umur maupun kualitas piutang, karena data aging tidak tersedia pada input.</div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <div>
-        <b>Sumber data:</b> Data Piutang dan Piutang Ragu-Ragu yang diberikan pada input dashboard. Dashboard ini
-        merupakan alat analisis internal dan tidak menggantikan laporan keuangan resmi/audited.
-      </div>
+      <div><b>Sumber data:</b> Data Piutang dan Piutang Ragu-Ragu yang diberikan pada input dashboard. Dashboard ini merupakan alat analisis internal dan tidak menggantikan laporan keuangan resmi/audited.</div>
       <div>UID Jawa Tengah<br>Seluruh angka disajikan dalam Rupiah/Miliar sesuai label masing-masing.</div>
     </div>
   </footer>
@@ -1409,7 +555,6 @@
       { up3:"GROBOGAN",   sap:174571513090, ap2t:174571513090 },
       { up3:"SUKOHARJO",  sap:167177148739, ap2t:167177148739 }
     ];
-
     const PRR = [
       { up3:"KUDUS",      sap:3483783180, ap2t:3483783180 },
       { up3:"SURAKARTA",  sap:1478118859, ap2t:1478118859 },
@@ -1437,10 +582,9 @@
     const OTHER_COLOR = '#E7E9EC';
 
     Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
-    Chart.defaults.color = C.text2;
     Chart.defaults.font.size = 11;
     Chart.defaults.font.weight = 'normal';
-    Chart.defaults.scale.ticks.font = {weight:'normal'};
+    Chart.defaults.color = C.text2;
 
     const M = v => v/1e9;
     const pct = (a,b) => b>0 ? (a/b*100) : 0;
@@ -1449,63 +593,10 @@
     const fmtMiliar = v => 'Rp' + fmtID(M(v),2) + ' M';
     const fmtPct = (v,d=2) => fmtID(v,d) + '%';
     const nameCase = s => s.charAt(0) + s.slice(1).toLowerCase();
-    const gridX = {grid:{color:C.grid},ticks:{callback:v=>v.toLocaleString('id-ID')}};
-
+    const gridX = {grid:{color:C.grid}, ticks:{autoSkip:false, callback:v=>v.toLocaleString('id-ID')}};
     const charts = {};
 
-    /* ---------- LEGEND HTML UNTUK GRAFIK BATANG (klik = transparan/sembunyi) ---------- */
-    const LEGDEF = {};
-    function togArr(a,i){
-      if(a[i] && a.filter(Boolean).length===1) return false;
-      a[i] = !a[i]; return true;
-    }
-    const LEGVIS = {};
-    function defLegend(chartKey, el, series){
-      LEGDEF[chartKey] = {el, series};
-      if(!LEGVIS[el]) LEGVIS[el] = series.map(()=>true);
-    }
-    function legParam(chartKey, map, val){
-      const d = LEGDEF[chartKey]; if(!d) return;
-      const only = map[val];
-      LEGVIS[d.el] = d.series.map((x,i)=> only === -1 ? true : i === only);
-    }
-    function legVis(chartKey){
-      const d = LEGDEF[chartKey];
-      return (d && LEGVIS[d.el]) || [];
-    }
-    /* Legend dicoret -> dropdown terkait menampilkan "Sesuai legend", sehingga memilih "Semua parameter"
-       dari daftar selalu memicu reset meski opsi itu sebelumnya sudah terpilih */
-    const LEG_SORT = {prrBarLeg:'prrBarSort', shareLeg:'shareSort'};
-    function markLegCustom(legId){
-      const sel = document.getElementById(LEG_SORT[legId]); if(!sel) return;
-      if(sel.value !== 'custom'){ sel.dataset.prev = sel.value; sel.value = 'custom'; }
-    }
-    Object.values(LEG_SORT).forEach(id=>{
-      const sel = document.getElementById(id);
-      if(sel && !sel.querySelector('option[value="custom"]')){
-        const o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
-        sel.appendChild(o);
-      }
-    });
-    function legSet(chartKey){
-      const d = LEGDEF[chartKey]; if(!d) return;
-      const c = charts[chartKey]; if(!c) return;
-      const el = document.getElementById(d.el);
-      const v = LEGVIS[d.el];
-      el.innerHTML = d.series.map((x,i)=>
-        `<span data-i="${i}" class="${v[i]?'':'off'}"><i style="background:${x.color}"></i>${x.label}</span>`
-      ).join('');
-      el.onclick = e=>{
-        const t = e.target.closest('span[data-i]'); if(!t) return;
-        if(!togArr(v, +t.dataset.i)) return;
-        markLegCustom(d.el);
-        legSet(chartKey);
-      };
-      v.forEach((on,i)=>c.setDatasetVisibility(i,on));
-      c.update('none');
-    }
-
-    /* ---------- DATA TURUNAN (diurutkan terbesar ke terkecil) ---------- */
+    /* ---------- DATA TURUNAN ---------- */
     const piSorted = PIUTANG.map(x=>({...x, name:nameCase(x.up3)})).sort((a,b)=>b.sap-a.sap);
     const prrSorted = PRR.map(x=>({...x, name:nameCase(x.up3)})).sort((a,b)=>b.sap-a.sap);
     const piTotal = sum(piSorted,x=>x.sap);
@@ -1513,14 +604,60 @@
     const prrTotal = sum(prrSorted,x=>x.sap);
     const prrTotalAP2T = sum(prrSorted,x=>x.ap2t);
 
+    /* ---------- LEGEND BATANG (klik = tampil/sembunyi) ----------
+       Legend dicoret atau pilihan dropdown berubah -> dropdown menampilkan "Sesuai legend".
+       Memilih "Semua parameter" dari daftar selalu mengembalikan semua batang. */
+    const LEG = {};
+    function legReg(key, elId, selId, series, render){
+      LEG[key] = {el:elId, sel:selId, series, vis:series.map(()=>true), render};
+    }
+    function ensureCustom(selId){
+      const s = document.getElementById(selId);
+      if(s && !s.querySelector('option[value="custom"]')){
+        const o = document.createElement('option');
+        o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+        s.appendChild(o);
+      }
+    }
+    function setCustom(selId){
+      ensureCustom(selId);
+      const s = document.getElementById(selId);
+      if(s) s.value = 'custom';
+    }
+    function initSel(selId){
+      ensureCustom(selId);
+      const s = document.getElementById(selId);
+      if(s) s.value = 'all';
+    }
+    function legParam(key, map, val){
+      const d = LEG[key]; const only = map[val];
+      d.vis = d.series.map((_,i)=> only === -1 || i === only);
+    }
+    function legToggle(key, i){
+      const d = LEG[key];
+      if(d.vis[i] && d.vis.filter(Boolean).length === 1) return;
+      d.vis[i] = !d.vis[i];
+      setCustom(d.sel);
+      d.render('custom');
+    }
+    function legDraw(key){
+      const d = LEG[key];
+      const el = document.getElementById(d.el);
+      el.innerHTML = d.series.map((x,i)=>
+        `<span data-i="${i}" class="${d.vis[i]?'':'off'}"><i style="background:${x.color}"></i>${x.label}</span>`
+      ).join('');
+      el.onclick = e=>{
+        const t = e.target.closest('span[data-i]'); if(!t) return;
+        legToggle(key, +t.dataset.i);
+      };
+    }
+
     /* ---------- TAB SWITCHING ---------- */
     const HERO_TITLES = {
       piutang: 'Piutang dan Piutang Ragu-Ragu (PRR)',
       ragu: 'Piutang Ragu-Ragu Rp21,87 Miliar — Selisih Rp2,30 Miliar Seluruhnya di UP3 Tegal',
       analisis: 'Analisis & Rekomendasi Piutang dan Piutang Ragu-Ragu'
     };
-    const TAB_KEY = 'piutangPRR.activeTab';
-
     function activateTab(name){
       const btn = document.querySelector('.tab[data-tab="'+name+'"]');
       const panel = document.getElementById(name);
@@ -1533,52 +670,37 @@
       setTimeout(()=>Object.values(charts).forEach(c=>c && c.resize()),100);
       return true;
     }
-    /* ---------- PERILAKU TAB, REFRESH & KELUAR HALAMAN ----------
-       1. Buka file / kembali ke halaman (tutup window, tombol back, pindah file) -> tab paling kiri, posisi paling atas.
-       2. Refresh (F5 / reload) -> tetap di tab yang sedang tampil dan di posisi scroll yang sama.
-       3. Pindah tab -> halaman tab tujuan tampil dari atas.
-       sessionStorage dipakai (bukan localStorage) agar state tidak terbawa ke kunjungan berikutnya. */
+    /* Perilaku tab: buka/kembali -> tab paling kiri dari atas; refresh -> tab & posisi tetap;
+       pindah tab -> tampil dari atas. sessionStorage dipakai agar tidak terbawa ke kunjungan berikutnya. */
     const DEFAULT_TAB = 'piutang';
     const SS_TAB = 'piutangPRR.activeTab';
-    const SS_Y   = 'piutangPRR.scrollY';
-
+    const SS_Y = 'piutangPRR.scrollY';
     function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
     function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
     function ssDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
-
-    /* Scroll dikelola manual agar browser tidak memulihkan posisi lama saat back/forward */
     if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
-
-    function currentTab(){
-      const b = document.querySelector('.tab.active');
-      return b ? b.dataset.tab : DEFAULT_TAB;
-    }
+    function currentTab(){ const b = document.querySelector('.tab.active'); return b ? b.dataset.tab : DEFAULT_TAB; }
     function saveScroll(){
       ssSet(SS_TAB, currentTab());
       ssSet(SS_Y, String(window.pageYOffset || document.documentElement.scrollTop || 0));
     }
     function resetToDefault(){
-      activateTab(DEFAULT_TAB);
-      ssDel(SS_TAB); ssDel(SS_Y);
-      window.scrollTo(0,0);
+      activateTab(DEFAULT_TAB); ssDel(SS_TAB); ssDel(SS_Y); window.scrollTo(0,0);
     }
-
     document.querySelectorAll('.tab').forEach(btn=>{
       btn.addEventListener('click',function(){
         activateTab(this.dataset.tab);
-        window.scrollTo(0,0);               /* pindah tab: tampil dari atas */
+        window.scrollTo(0,0);
         ssSet(SS_TAB, this.dataset.tab);
         ssSet(SS_Y, '0');
       });
     });
-
     let scrollTick = null;
     window.addEventListener('scroll',function(){
       if(scrollTick) return;
       scrollTick = setTimeout(()=>{ scrollTick = null; saveScroll(); }, 120);
     },{passive:true});
     window.addEventListener('pagehide', saveScroll);
-
     (function initTabState(){
       let isReload = false;
       try{
@@ -1586,25 +708,18 @@
         if(nav) isReload = nav.type === 'reload';
         else if(performance.navigation) isReload = performance.navigation.type === 1;
       }catch(e){}
-
       const savedTab = ssGet(SS_TAB);
       if(isReload && savedTab && activateTab(savedTab)){
-        /* refresh: kembali ke tab & posisi scroll yang sama */
         const y = parseInt(ssGet(SS_Y),10) || 0;
         const restore = ()=>window.scrollTo(0,y);
         restore();
         requestAnimationFrame(restore);
         window.addEventListener('load', ()=>{ restore(); setTimeout(restore,150); });
       }else{
-        /* buka pertama kali / kembali dari halaman lain: tab paling kiri, dari atas */
         resetToDefault();
       }
     })();
-
-    /* Kembali lewat tombol back dengan bfcache (halaman dipulihkan utuh): paksa ke tab paling kiri */
-    window.addEventListener('pageshow', function(e){
-      if(e.persisted){ resetToDefault(); }
-    });
+    window.addEventListener('pageshow', function(e){ if(e.persisted){ resetToDefault(); } });
 
     /* ---------- SORTABLE TABLES ---------- */
     const parseCell = t => {
@@ -1618,8 +733,7 @@
       headers.forEach((th,col)=>{
         th.title = 'Klik untuk mengurutkan';
         const ic = document.createElement('span');
-        ic.className = 'sort-ic';
-        ic.textContent = '↕';
+        ic.className = 'sort-ic'; ic.textContent = '↕';
         th.appendChild(ic);
         th.addEventListener('click',()=>{
           const tbody = table.tBodies[0];
@@ -1643,10 +757,10 @@
       });
     }
 
-    /* ---------- DONUT KOMPOSISI (format mengikuti "Komposisi Nilai AI Per Program") ---------- */
+    /* ---------- DONUT ---------- */
+    const DON = {};
     const mod2 = a => { a = a % (2*Math.PI); return a < 0 ? a + 2*Math.PI : a; };
     const alphaHex = a => Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
-
     function pulseLoop(chart){
       if(chart._pulseRaf) return;
       const step = () => {
@@ -1657,26 +771,12 @@
       };
       chart._pulseRaf = requestAnimationFrame(step);
     }
-
-    const DMAP = {
-      piutangDonut:{legend:'piutangLegend', popup:'piutangDonutPopup', info:null, showAll:'piutangShowAll'},
-      prrDonut:{legend:'prrLegend', popup:'prrDonutPopup', info:null, showAll:'prrShowAll'}
-    };
-    function syncShowAll(chart){
-      const m = DMAP[chart.canvas.id]; if(!m) return;
-      const b = document.getElementById(m.showAll); if(!b) return;
-      let hid = false;
-      for(let i=0;i<chart.data.labels.length;i++) if(!chart.getDataVisibility(i)) hid = true;
-      b.hidden = !hid;
-    }
-
     function hideDonutPopup(chart){
-      const m = DMAP[chart.canvas.id]; if(!m) return;
-      const box = document.getElementById(m.popup);
-      if(box){ box.style.display = 'none'; box.setAttribute('aria-hidden','true'); }
+      const d = DON[chart.canvas.id]; if(!d) return;
+      const box = document.getElementById(d.popupId);
+      if(box){ box.style.display='none'; box.setAttribute('aria-hidden','true'); }
     }
-
-    function setDonutHover(chart,hit,p){
+    function setDonutHover(chart, hit, p){
       const st = chart._dfx;
       const vis = hit >= 0 && chart.getDataVisibility(hit);
       const want = (vis && st) ? hit : -1;
@@ -1684,7 +784,7 @@
       if(want === (chart._dhover ?? -1)){
         if(want >= 0){
           chart.setActiveElements([{datasetIndex:0,index:want}]);
-          chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p || {x:0,y:0});
+          chart.tooltip.setActiveElements([{datasetIndex:0,index:want}], p || {x:0,y:0});
           chart.draw();
         }
         return;
@@ -1692,20 +792,19 @@
       chart._dhover = want;
       if(want >= 0){
         chart.setActiveElements([{datasetIndex:0,index:want}]);
-        chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p || {x:0,y:0});
+        chart.tooltip.setActiveElements([{datasetIndex:0,index:want}], p || {x:0,y:0});
         const ds = chart.data.datasets[0];
         chart._pulse = {i:want, color:(ds.glowColors || ds.backgroundColor)[want]};
         pulseLoop(chart);
       } else {
         chart.setActiveElements([]);
-        chart.tooltip.setActiveElements([],{x:0,y:0});
+        chart.tooltip.setActiveElements([], {x:0,y:0});
         chart._pulse = null;
         hideDonutPopup(chart);
       }
       chart.update('none');
     }
-
-    function drawDonutGlow(chart,ctx,arcs){
+    function drawDonutGlow(chart, ctx, arcs){
       const pl = chart._pulse;
       if(!pl || pl.i === undefined || !arcs[pl.i]) return;
       const ha = arcs[pl.i], now = performance.now();
@@ -1717,7 +816,34 @@
         ctx.lineWidth = 1; ctx.strokeStyle = pl.color+alphaHex(a*0.5); ctx.stroke();
       }
     }
-
+    /* Legend donut: semua item tetap di posisi kisinya; yang tercoret hanya diberi gaya .off */
+    function donutSync(d){
+      const ch = d.chart;
+      const key = d.buttons.map((_,i)=> ch.getDataVisibility(i) ? '1' : '0').join('');
+      if(key === d.key) return;
+      d.key = key;
+      let hidden = false;
+      d.buttons.forEach((b,i)=>{
+        const on = ch.getDataVisibility(i);
+        if(!on) hidden = true;
+        b.classList.toggle('off', !on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      d.showAll.hidden = !hidden;
+    }
+    function donutToggle(d, i){
+      const ch = d.chart;
+      if(ch.getDataVisibility(i) && d.items.filter((_,k)=>ch.getDataVisibility(k)).length === 1) return;
+      setDonutHover(ch, -1, null);
+      ch.toggleDataVisibility(i);
+      ch.update('none');
+    }
+    function donutShowAll(d){
+      const ch = d.chart;
+      d.items.forEach((_,i)=>{ if(!ch.getDataVisibility(i)) ch.toggleDataVisibility(i); });
+      setDonutHover(ch, -1, null);
+      ch.update('none');
+    }
     const centerTextPlugin = {
       id:'centerText',
       afterDraw(chart){
@@ -1734,33 +860,32 @@
         ctx.font = `700 ${fs}px Arial, Helvetica, sans-serif`;
         while(ctx.measureText(val).width > maxW && fs > 8){ fs--; ctx.font = `700 ${fs}px Arial, Helvetica, sans-serif`; }
         ctx.fillStyle = C.navy; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(val,x,y+fs*0.35);
+        ctx.fillText(val, x, y+fs*0.35);
         const lab = cv.dataset.label;
         if(lab){
           const fl = Math.max(9,Math.round(fs*0.42));
-          ctx.font = `600 ${fl}px Arial, Helvetica, sans-serif`;
+          ctx.font = `400 ${fl}px Arial, Helvetica, sans-serif`;
           ctx.fillStyle = '#6B7280';
-          ctx.fillText(lab.toUpperCase(),x,y-fs*0.85);
+          ctx.fillText(lab.toUpperCase(), x, y-fs*0.85);
         }
         ctx.restore();
       }
     };
-
     const donutFx = {
       id:'donutFx',
       beforeLayout(chart){
         chart.options.layout.padding = {left:8,right:8,top:8,bottom:8};
         chart.options.radius = Math.min(chart.width*0.42, chart.height*0.44);
       },
-      afterEvent(chart,args){
+      afterEvent(chart, args){
         const st = chart._dfx; if(!st) return;
         const e = args.event;
         if(e.type === 'mouseout'){ setDonutHover(chart,-1,null); return; }
         if(e.x == null) return;
         const p = {x:e.x, y:e.y};
         let hit = -1;
-        const dx = p.x-st.cx, dy = p.y-st.cy, d = Math.hypot(dx,dy);
-        if(d >= st.inner && d <= st.R+8){
+        const dx = p.x-st.cx, dy = p.y-st.cy, dd = Math.hypot(dx,dy);
+        if(dd >= st.inner && dd <= st.R+8){
           const a = Math.atan2(dy,dx);
           for(const A of st.arcs){
             if(!A.vis) continue;
@@ -1768,40 +893,25 @@
           }
         }
         if(e.type === 'click' && e.native && e.native.pointerType === 'touch'){
-          setDonutHover(chart, hit, p);
-          return;
+          setDonutHover(chart, hit, p); return;
         }
         if(e.type === 'click'){
-          if(hit >= 0){
-            hideDonutPopup(chart);
-            chart.setActiveElements([]);
-            chart.tooltip.setActiveElements([],{x:0,y:0});
-            chart._pulse = null; chart._dhover = -1;
-            chart.toggleDataVisibility(hit);
-            chart.update();
-          }
+          if(hit >= 0 && DON[chart.canvas.id]) donutToggle(DON[chart.canvas.id], hit);
           return;
         }
-        setDonutHover(chart,hit,p);
+        setDonutHover(chart, hit, p);
       },
       afterDraw(chart){
         const arcs = chart.getDatasetMeta(0).data;
         if(!arcs.length) return;
         const a0 = arcs[0];
         chart._dfx = {
-          arcs:arcs.map((a,i)=>({
-            i, s:a.startAngle, e:a.endAngle,
-            vis:chart.getDataVisibility(i) && a.endAngle > a.startAngle
-          })),
+          arcs: arcs.map((a,i)=>({i, s:a.startAngle, e:a.endAngle, vis:chart.getDataVisibility(i) && a.endAngle > a.startAngle})),
           cx:a0.x, cy:a0.y, R:a0.outerRadius, inner:a0.innerRadius
         };
-        const m = DMAP[chart.canvas.id];
-        if(m) document.querySelectorAll('#'+m.legend+' button[data-i]').forEach(button=>{
-          const visible = chart.getDataVisibility(+button.dataset.i);
-          button.classList.toggle('off',!visible); button.setAttribute('aria-pressed',String(visible));
-        });
-        syncShowAll(chart);
-        const ctx = chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
+        const d = DON[chart.canvas.id];
+        if(d && d.buttons) donutSync(d);
+        const ctx = chart.ctx; ctx.save(); drawDonutGlow(chart, ctx, arcs); ctx.restore();
       }
     };
 
@@ -1813,26 +923,14 @@
     const rgbHex = a => '#' + a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
     const mixHex = (a,b,t) => { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map((v,i)=>v+(B[i]-v)*t)); };
     const rgbaStr = (h,a) => { const c = hexRgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
-    const lumHex = h => {
-      const c = hexRgb(h).map(v => {
-        v /= 255;
-        return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4);
-      });
-      return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
-      };
-    const contrastHex = (a,b) => {
-      const l1 = lumHex(a), l2 = lumHex(b);
-      return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
-    };
-
+    const lumHex = h => { const c = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+      return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; };
+    const contrastHex = (a,b) => { const l1 = lumHex(a), l2 = lumHex(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
     const VEILS = [0,0.06,0.12,0.18,0.24,0.30,0.36,0.42];
-    const BACKDROPS = ['#FFFFFF','#E8EEF5','#000000','#20304A'].concat(PALETTE,[OTHER_COLOR]);
-    function popupSkin(color){
+    function popupSkin(color, colors){
       const white = '#FFFFFF', ink = '#081E36';
-      const wajah = (veil, veilHex, bg) => {
-        const dasar = mixHex(bg, color, ALPHA_POPUP);
-        return veil ? mixHex(dasar, veilHex, veil) : dasar;
-      };
+      const BACKDROPS = ['#FFFFFF','#E8EEF5','#000000','#20304A'].concat(PALETTE,[OTHER_COLOR], colors || []);
+      const wajah = (veil, veilHex, bg) => { const dasar = mixHex(bg, color, ALPHA_POPUP); return veil ? mixHex(dasar, veilHex, veil) : dasar; };
       let out = null;
       [[ink, white], [white, ink]].forEach(pair => {
         const txt = pair[0], veilHex = pair[1];
@@ -1847,36 +945,37 @@
       if(!out) out = { text:white, veilHex:ink, veil:0.42, gain:0 };
       return { hue: rgbaStr(color, ALPHA_POPUP), text: out.text,
                veil: out.veil ? rgbaStr(out.veilHex, out.veil) : null,
-               edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65),
-               swatch: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.8) };
+               edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65) };
     }
-
     function externalDonutTooltip({chart, tooltip}){
-      const m = DMAP[chart.canvas.id]; if(!m) return;
-      let box = document.getElementById(m.popup);
+      const d = DON[chart.canvas.id]; if(!d) return;
+      let box = document.getElementById(d.popupId);
       if(!box){
-        box = document.createElement('div'); box.id = m.popup; box.className = 'ai-donut-popup';
-        box.setAttribute('role','tooltip'); document.body.appendChild(box);
+        box = document.createElement('div');
+        box.id = d.popupId; box.className = 'ai-donut-popup';
+        box.setAttribute('role','tooltip');
+        document.body.appendChild(box);
         const reposition = ()=>{
-          const active = box._chartRef;
-          if(active) externalDonutTooltip({chart:active, tooltip:active.tooltip});
+          const c = box._chartRef;
+          if(c && (c._dhover ?? -1) >= 0) externalDonutTooltip({chart:c, tooltip:c.tooltip});
         };
-        window.addEventListener('scroll', reposition, true); window.addEventListener('resize', reposition);
+        window.addEventListener('scroll', reposition, true);
+        window.addEventListener('resize', reposition);
       }
       box._chartRef = chart;
       const point = tooltip.dataPoints && tooltip.dataPoints[0];
       if((chart._dhover ?? -1) < 0 || !point || chart.canvas.offsetParent === null){
         box.style.display = 'none'; box.setAttribute('aria-hidden','true'); return;
       }
-      const color = chart.data.datasets[0].backgroundColor[point.dataIndex] || C.navy;
-      const skin = popupSkin(color);
-      const info = m.info[point.dataIndex];
+      const colors = chart.data.datasets[0].backgroundColor;
+      const skin = popupSkin(colors[point.dataIndex] || C.navy, colors);
+      const info = d.info[point.dataIndex];
       const title = document.createElement('strong');
       title.textContent = info.label;
-      const row = document.createElement('div'); row.className = 'popup-value';
-      const value = document.createElement('span');
-      value.textContent = info.text;
-      row.append(value); box.replaceChildren(title, row);
+      const row = document.createElement('div');
+      row.className = 'popup-value';
+      row.textContent = info.text;
+      box.replaceChildren(title, row);
       box.style.backgroundColor = skin.hue;
       box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
       box.style.color = skin.text;
@@ -1895,33 +994,37 @@
       ];
       const fits = q=>q.x>=8 && q.y>=8 && q.x+w<=vw-8 && q.y+h<=vh-8;
       const position = choices.find(fits) || choices[0];
-      box.style.left = position.x + 'px'; box.style.top = position.y + 'px'; box.dataset.side = position.side;
+      box.style.left = position.x + 'px'; box.style.top = position.y + 'px';
+      box.dataset.side = position.side;
     }
-
-    function makeDonut(canvasId, sorted, key, cfg){
-      const total = sum(sorted,x=>x[key]);
-      const top5 = sorted.slice(0,5);
-      const others = sorted.slice(5);
-      const othersVal = sum(others,x=>x[key]);
+    function makeDonut(cfg){
+      const cv = document.getElementById(cfg.canvas);
+      const total = sum(cfg.sorted, x=>x[cfg.key]);
+      const top5 = cfg.sorted.slice(0,5), others = cfg.sorted.slice(5);
+      const othersVal = sum(others, x=>x[cfg.key]);
       const items = [
-        ...top5.map(x=>({label:x.name, rp:x[key], pctv:pct(x[key],total)})),
-        {label: others.length + ' UP3 lainnya', rp:othersVal, pctv:pct(othersVal,total)}
-      ];
+        ...top5.map(x=>({label:x.name, rp:x[cfg.key]})),
+        {label: others.length + ' UP3 lainnya', rp:othersVal}
+      ].map(it=>({...it, pctv:pct(it.rp,total)}));
       const colors = [...PALETTE, OTHER_COLOR];
-      DMAP[canvasId].info = items.map(it=>({
-        label:it.label,
-        text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+')'
-      }));
-      const cv = document.getElementById(canvasId);
+      const legendEl = document.getElementById(cfg.legend);
+      const d = {
+        items, key:'', buttons:null, chart:null,
+        info: items.map(it=>({label:it.label, text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+')'})),
+        popupId: 'popup-' + cfg.canvas,
+        grid: legendEl,
+        showAll: document.getElementById(cfg.showAll)
+      };
+      DON[cfg.canvas] = d;
       cv.dataset.center = fmtMiliar(total);
       cv.dataset.label = cfg.center;
-      const chart = new Chart(cv, {
+      d.chart = new Chart(cv, {
         type:'doughnut',
         data:{
           labels: items.map(x=>x.label),
           datasets:[{
-            data:items.map(x=>+M(x.rp).toFixed(2)),
-            backgroundColor:colors, glowColors:colors,
+            data: items.map(x=>+M(x.rp).toFixed(4)),
+            backgroundColor: colors, glowColors: colors,
             borderColor:'#FFFFFF', borderWidth:2, hoverOffset:10
           }]
         },
@@ -1932,75 +1035,98 @@
         },
         plugins:[centerTextPlugin, donutFx]
       });
-      charts[canvasId] = chart;
-      const legendEl = document.getElementById(DMAP[canvasId].legend);
-      legendEl.innerHTML = items.map((it,i)=>
-        `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${colors[i]}"></i><span>${it.label}</span></button>`
-      ).join('');
-      legendEl.onclick = e=>{
-        const button = e.target.closest('button[data-i]'); if(!button) return;
-        setDonutHover(chart,-1,null);
-        chart.toggleDataVisibility(+button.dataset.i);
-        chart.update('none');
-      };
-      const highlight = e=>{
-        const button = e.target.closest('button[data-i]'); if(!button) return;
-        const i = +button.dataset.i, a = chart.getDatasetMeta(0).data[i];
-        if(!a) return;
-        const mid = (a.startAngle+a.endAngle)/2;
-        setDonutHover(chart,i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
-      };
-      const showAllBtn = document.getElementById(DMAP[canvasId].showAll);
-      showAllBtn.addEventListener('click', ()=>{
-        items.forEach((_,i)=>{ if(!chart.getDataVisibility(i)) chart.toggleDataVisibility(i); });
-        setDonutHover(chart,-1,null);
-        chart.update('none');
+      d.buttons = items.map((it,i)=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.i = i;
+        b.setAttribute('aria-pressed','true');
+        b.innerHTML = `<i style="background:${colors[i]}"></i><span>${it.label}</span>`;
+        return b;
       });
-      legendEl.onmouseover = highlight;
-      legendEl.onmouseleave = ()=>setDonutHover(chart,-1,null);
-      legendEl.addEventListener('focusin', highlight);
-      legendEl.addEventListener('focusout', ev=>{ if(!legendEl.contains(ev.relatedTarget)) setDonutHover(chart,-1,null); });
+      legendEl.replaceChildren(...d.buttons);
+      const onClick = e=>{
+        const b = e.target.closest('button[data-i]'); if(!b) return;
+        donutToggle(d, +b.dataset.i);
+      };
+      const hi = e=>{
+        const b = e.target.closest('button[data-i]'); if(!b) return;
+        const i = +b.dataset.i, a = d.chart.getDatasetMeta(0).data[i];
+        if(!a || !d.chart.getDataVisibility(i)) return;
+        const mid = (a.startAngle+a.endAngle)/2;
+        setDonutHover(d.chart, i, {x:a.x+a.outerRadius*Math.cos(mid), y:a.y+a.outerRadius*Math.sin(mid)});
+      };
+      legendEl.onclick = onClick;
+      legendEl.onmouseover = hi;
+      legendEl.onmouseleave = ()=>setDonutHover(d.chart, -1, null);
+      legendEl.addEventListener('focusin', hi);
+      legendEl.addEventListener('focusout', ev=>{ if(!legendEl.contains(ev.relatedTarget)) setDonutHover(d.chart,-1,null); });
+      d.showAll.addEventListener('click', ()=>donutShowAll(d));
+      donutSync(d);
     }
 
-    /* ---------- PIUTANG: BAR, DONUT, TABLE ---------- */
-    const PI_TOP5 = new Set(piSorted.slice(0,5).map(x=>x.up3));
-    const PI_SORT = {
-      sap: x=>x.sap,
-      ap2t: x=>x.ap2t,
-      selisih: x=>x.sap-x.ap2t
-    };
-    function renderPiBar(key){
-      const f = PI_SORT[key==='all' ? 'sap' : key];
-      const list = [...piSorted].sort((a,b)=>f(b)-f(a));
+    /* ---------- PIUTANG: BATANG (Piutang SAP sendiri; AP2T + selisih ditumpuk, seperti PRR) ---------- */
+    const PI_SER = [
+      {label:'Piutang SAP', color:C.navy, fn:x=>x.sap, stack:'a'},
+      {label:'Piutang AP2T', color:C.blue, fn:x=>x.ap2t, stack:'b'},
+      {label:'Selisih SAP–AP2T', color:C.red, fn:x=>x.sap-x.ap2t, stack:'b'}
+    ];
+    legReg('pi', 'piBarLeg', 'piBarSort', PI_SER, renderPi);
+    function renderPi(key){
+      if(key !== 'custom') legParam('pi', {all:-1, sap:0, ap2t:1, selisih:2}, key);
+      const v = LEG.pi.vis;
+      const first = v.indexOf(true);
+      const f = PI_SER[first < 0 ? 0 : first].fn;
+      const list = [...piSorted].sort((a,b)=>(f(b)-f(a)) || (b.sap-a.sap));
+      const sums = PI_SER.map(s=>sum(list, s.fn));
       if(charts.piBar) charts.piBar.destroy();
       charts.piBar = new Chart(document.getElementById('piutangBarChart'), {
         type:'bar',
         data:{
           labels: list.map(x=>x.name),
-          datasets:[{
-            label:'Piutang SAP',
-            data: list.map(x=>+M(x.sap).toFixed(2)),
-            backgroundColor: list.map(x=> PI_TOP5.has(x.up3) ? C.navy : C.light),
-            borderRadius:0, maxBarThickness:18
-          }]
+          datasets: PI_SER.map((s,j)=>{
+            const full = list.map(x=>s.fn(x));
+            return {
+              label: s.label,
+              data: full.map(val=>+M(val).toFixed(2)),
+              full,
+              backgroundColor: s.color,
+              borderRadius:0, maxBarThickness:30, barPercentage:0.9, categoryPercentage:0.8,
+              stack: s.stack,
+              hidden: !v[j]
+            };
+          })
         },
         options:{
           indexAxis:'y', responsive:true, maintainAspectRatio:false,
           plugins:{
             legend:{display:false},
-            tooltip:{callbacks:{
-              label:c=>fmtMiliar(list[c.dataIndex].sap)+' ('+fmtPct(pct(list[c.dataIndex].sap,piTotal))+')'
-            }}
+            tooltip:{
+              filter: it => it.raw > 0,
+              callbacks:{
+                label: c => {
+                  const j = c.datasetIndex, r = c.dataIndex;
+                  const val = c.dataset.full[r];
+                  return PI_SER[j].label + ': ' + fmtMiliar(val) + ' (' + fmtPct(pct(val, sums[j])) + ')';
+                }
+              }
+            }
           },
-          scales:{x:gridX, y:{grid:{display:false}}}
+          scales:{
+            x:{stacked:true, grid:{color:C.grid}, ticks:{autoSkip:false, callback:v=>v.toLocaleString('id-ID')}},
+            y:{stacked:true, grid:{display:false}, ticks:{autoSkip:false}}
+          }
         }
       });
+      legDraw('pi');
     }
-    const piBarSortEl = document.getElementById('piBarSort');
-    piBarSortEl.addEventListener('change',()=>renderPiBar(piBarSortEl.value));
-    renderPiBar(piBarSortEl.value);
+    initSel('piBarSort');
+    ensureCustom('piBarSort');
+    document.getElementById('piBarSort').addEventListener('change', e=>renderPi(e.target.value));
+    renderPi('all');
+    document.getElementById('piBarSort').value = 'all';
 
-    makeDonut('piutangDonut', piSorted, 'sap', {prefix:'Piutang SAP', basis:'total piutang', center:'Total Piutang SAP'});
+    makeDonut({canvas:'piutangDonut', legend:'piutangLegend', showAll:'piutangShowAll',
+      sorted:piSorted, key:'sap', prefix:'Piutang SAP', center:'Total Piutang SAP'});
 
     (function buildPiutangTable(){
       const tb = document.querySelector('#piutangTable tbody');
@@ -2025,58 +1151,69 @@
         <td>100,00%</td></tr>`;
     })();
 
-    /* ---------- PRR: STACKED BAR, DONUT, TABLE ---------- */
-    defLegend('prrBar','prrBarLeg',[{label:'PRR AP2T',color:C.navy},{label:'Selisih SAP–AP2T',color:C.red}]);
-    const PRR_SORT = {
-      sap: x=>x.sap,
-      ap2t: x=>x.ap2t,
-      selisih: x=>x.sap-x.ap2t
-    };
-    function renderPrrBar(key){
-      legParam('prrBar', {all:-1, ap2t:0, selisih:1}, key);
-      const v = legVis('prrBar');
-      const list = [...prrSorted].sort((a,b)=>PRR_SORT[key==='all' ? 'sap' : key](b)-PRR_SORT[key==='all' ? 'sap' : key](a));
+    /* ---------- PRR: BATANG (PRR SAP terpisah; AP2T + selisih ditumpuk) ---------- */
+    const PRR_SER = [
+      {label:'PRR SAP', color:C.navy, fn:x=>x.sap, stack:'a'},
+      {label:'PRR AP2T', color:C.blue, fn:x=>x.ap2t, stack:'b'},
+      {label:'Selisih SAP–AP2T', color:C.red, fn:x=>x.sap-x.ap2t, stack:'b'}
+    ];
+    legReg('prr', 'prrBarLeg', 'prrBarSort', PRR_SER, renderPrr);
+    function renderPrr(key){
+      if(key !== 'custom') legParam('prr', {all:-1, sap:0, ap2t:1, selisih:2}, key);
+      const v = LEG.prr.vis;
+      const first = v.indexOf(true);
+      const f = PRR_SER[first < 0 ? 0 : first].fn;
+      const list = [...prrSorted].sort((a,b)=>(f(b)-f(a)) || (b.sap-a.sap));
+      const sums = PRR_SER.map(s=>sum(list, s.fn));
       if(charts.prrBar) charts.prrBar.destroy();
       charts.prrBar = new Chart(document.getElementById('prrBarChart'), {
         type:'bar',
         data:{
           labels: list.map(x=>x.name),
-          datasets:[
-            {
-              label:'PRR AP2T', data:list.map(x=>+M(x.ap2t).toFixed(2)),
-              backgroundColor:list.map(x=>x.up3===prrSorted[0].up3?C.navy:C.blue),
-              borderRadius:0, maxBarThickness:18, stack:'s', hidden:!v[0]
-            },
-            {
-              label:'Selisih SAP–AP2T', data:list.map(x=>+M(x.sap-x.ap2t).toFixed(2)),
-              backgroundColor:C.red, borderRadius:0, maxBarThickness:18, stack:'s', hidden:!v[1]
-            }
-          ]
+          datasets: PRR_SER.map((s,j)=>{
+            const full = list.map(x=>s.fn(x));
+            return {
+              label: s.label,
+              data: full.map(val=>+M(val).toFixed(2)),
+              full,
+              backgroundColor: s.color,
+              borderRadius:0, maxBarThickness:30, barPercentage:0.9, categoryPercentage:0.8,
+              stack: s.stack,
+              hidden: !v[j]
+            };
+          })
         },
         options:{
           indexAxis:'y', responsive:true, maintainAspectRatio:false,
           plugins:{
             legend:{display:false},
-            tooltip:{callbacks:{label:c=>{
-              const x = list[c.dataIndex];
-              return c.dataset.label==='PRR AP2T'
-                ? 'PRR AP2T: '+fmtMiliar(x.ap2t)
-                : (x.sap-x.ap2t)>0 ? 'Selisih: '+fmtMiliar(x.sap-x.ap2t) : null;
-            }}}
+            tooltip:{
+              filter: it => it.raw > 0,
+              callbacks:{
+                label: c => {
+                  const j = c.datasetIndex, r = c.dataIndex;
+                  const val = c.dataset.full[r];
+                  return PRR_SER[j].label + ': ' + fmtMiliar(val) + ' (' + fmtPct(pct(val, sums[j])) + ')';
+                }
+              }
+            }
           },
           scales:{
-            x:{stacked:true, grid:{color:C.grid}, ticks:{callback:v=>v.toLocaleString('id-ID')}},
-            y:{stacked:true, grid:{display:false}}
+            x:{stacked:true, grid:{color:C.grid}, ticks:{autoSkip:false, callback:v=>v.toLocaleString('id-ID')}},
+            y:{stacked:true, grid:{display:false}, ticks:{autoSkip:false}}
           }
         }
       });
-      legSet('prrBar');
+      legDraw('prr');
     }
-    const prrBarSortEl = document.getElementById('prrBarSort');
-    prrBarSortEl.addEventListener('change',()=>renderPrrBar(prrBarSortEl.value));
-    renderPrrBar(prrBarSortEl.value);
+    initSel('prrBarSort');
+    ensureCustom('prrBarSort');
+    document.getElementById('prrBarSort').addEventListener('change', e=>renderPrr(e.target.value));
+    renderPrr('all');
+    document.getElementById('prrBarSort').value = 'all';
 
-    makeDonut('prrDonut', prrSorted, 'sap', {prefix:'PRR SAP', basis:'total PRR SAP', center:'Total PRR SAP'});
+    makeDonut({canvas:'prrDonut', legend:'prrLegend', showAll:'prrShowAll',
+      sorted:prrSorted, key:'sap', prefix:'PRR SAP', center:'Total PRR SAP'});
 
     (function buildPrrTable(){
       const tb = document.querySelector('#prrTable tbody');
@@ -2102,9 +1239,8 @@
         <td>100,00%</td></tr>`;
     })();
 
-    /* ---------- ANALISIS: RASIO PRR & KONTRIBUSI ---------- */
+    /* ---------- ANALISIS: RASIO PRR ---------- */
     const avgRatio = pct(prrTotal, piTotal);
-
     const ratioRows = PIUTANG.map(p=>{
       const r = PRR.find(x=>x.up3===p.up3);
       return {name:nameCase(p.up3), ratio: pct(r.sap,p.sap)};
@@ -2119,7 +1255,6 @@
         const xPos = x.getPixelForValue(avgRatio);
         const label = 'Rata-rata '+fmtPct(avgRatio);
         ctx.save();
-
         ctx.beginPath();
         ctx.setLineDash([6,4]);
         ctx.strokeStyle = C.gold;
@@ -2128,18 +1263,17 @@
         ctx.lineTo(xPos, a.bottom);
         ctx.stroke();
         ctx.setLineDash([]);
-
-        ctx.font = 'bold 11px Arial';
-        const padX = 6, padY = 4;
+        ctx.font = '400 11px Arial';
+        const padX = 6;
         const tw = ctx.measureText(label).width;
-        const boxW = tw + padX*2, boxH = 16 + padY;
+        const boxW = tw + padX*2, boxH = 20;
         const boxX = Math.min(Math.max(xPos - boxW/2, a.left), a.right - boxW);
         const boxY = a.top - boxH - 6;
         ctx.fillStyle = 'rgba(255,255,255,0.95)';
         ctx.strokeStyle = C.gold;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(boxX, boxY, boxW, boxH, 3) : ctx.rect(boxX, boxY, boxW, boxH);
+        ctx.roundRect ? ctx.roundRect(boxX, boxY, boxW, boxH, 0) : ctx.rect(boxX, boxY, boxW, boxH);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#8A6A12';
@@ -2149,7 +1283,6 @@
         ctx.restore();
       }
     };
-
     charts.ratio = new Chart(document.getElementById('ratioChart'), {
       type:'bar',
       plugins:[avgLinePlugin],
@@ -2173,61 +1306,44 @@
       }
     });
 
+    /* ---------- ANALISIS: KONTRIBUSI PIUTANG VS PRR ---------- */
     const shareRows = piSorted.map(x=>{
       const r = PRR.find(p=>p.up3===x.up3);
       return {name:x.name, piShare: pct(x.sap,piTotal), prrShare: pct(r.sap,prrTotal)};
     });
-    defLegend('share','shareLeg',[{label:'% Kontribusi Piutang',color:C.navy},{label:'% Kontribusi PRR',color:C.gold}]);
-    const SH_SORT = {
-      pi: r=>r.piShare,
-      prr: r=>r.prrShare
-    };
+    legReg('share', 'shareLeg', 'shareSort',
+      [{label:'% Kontribusi Piutang', color:C.navy}, {label:'% Kontribusi PRR', color:C.gold}], renderShare);
     function renderShare(key){
-      legParam('share', {all:-1, pi:0, prr:1}, key);
-      const v = legVis('share');
-      const list = [...shareRows].sort((a,b)=>SH_SORT[key==='all' ? 'pi' : key](b)-SH_SORT[key==='all' ? 'pi' : key](a));
+      if(key !== 'custom') legParam('share', {all:-1, pi:0, prr:1}, key);
+      const v = LEG.share.vis;
+      const f = v[0] ? 'piShare' : 'prrShare';
+      const list = [...shareRows].sort((a,b)=>b[f]-a[f]);
       if(charts.share) charts.share.destroy();
       charts.share = new Chart(document.getElementById('shareChart'), {
         type:'bar',
         data:{
           labels: list.map(r=>r.name),
           datasets:[
-            {
-              label:'% Kontribusi Piutang', data:list.map(r=>+r.piShare.toFixed(2)),
-              backgroundColor:C.navy, borderRadius:0, maxBarThickness:14, hidden:!v[0]
-            },
-            {
-              label:'% Kontribusi PRR', data:list.map(r=>+r.prrShare.toFixed(2)),
-              backgroundColor:C.gold, borderRadius:0, maxBarThickness:14, hidden:!v[1]
-            }
+            {label:'% Kontribusi Piutang', data:list.map(r=>+r.piShare.toFixed(2)), backgroundColor:C.navy, borderRadius:0, maxBarThickness:14, hidden:!v[0]},
+            {label:'% Kontribusi PRR', data:list.map(r=>+r.prrShare.toFixed(2)), backgroundColor:C.gold, borderRadius:0, maxBarThickness:14, hidden:!v[1]}
           ]
         },
         options:{
           indexAxis:'y', responsive:true, maintainAspectRatio:false,
           plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtPct(c.raw)}}},
-          scales:{x:{min:0, grid:{color:C.grid}, ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}}}
+          scales:{
+            x:{min:0, grid:{color:C.grid}, ticks:{callback:t=>t+'%'}},
+            y:{grid:{display:false}}
+          }
         }
       });
-      legSet('share');
+      legDraw('share');
     }
-    const shareSortEl = document.getElementById('shareSort');
-    shareSortEl.addEventListener('change',()=>renderShare(shareSortEl.value));
-    renderShare(shareSortEl.value);
-
-    /* Memilih "Semua parameter" yang sudah terpilih tetap memicu perubahan (grafik kembali tampil semua) */
-    document.querySelectorAll('.chart-toolbar select').forEach(sel=>{
-      sel.addEventListener('mousedown', ()=>{
-        if(sel.dataset.open) return;
-        sel.dataset.prev = sel.selectedIndex;
-        sel.dataset.open = '1';
-        sel.selectedIndex = -1;
-      });
-      sel.addEventListener('change', ()=>{ delete sel.dataset.open; });
-      sel.addEventListener('blur', ()=>{
-        delete sel.dataset.open;
-        if(sel.selectedIndex === -1 && sel.dataset.prev !== undefined) sel.selectedIndex = +sel.dataset.prev;
-      });
-    });
+    initSel('shareSort');
+    ensureCustom('shareSort');
+    document.getElementById('shareSort').addEventListener('change', e=>renderShare(e.target.value));
+    renderShare('all');
+    document.getElementById('shareSort').value = 'all';
 
     /* ---------- SPEEDOMETER KARTU SKOR ---------- */
     function speedometer(label, amount, reference, basis, cls){
@@ -2241,7 +1357,7 @@
         const a = Math.PI + Math.PI*t;
         return `<line x1="${80+56*Math.cos(a)}" y1="${78+56*Math.sin(a)}" x2="${80+61*Math.cos(a)}" y2="${78+61*Math.sin(a)}" stroke="#8D9AAC" stroke-width="1"/>`;
       }).join('');
-      return `<div class="card-gauge" data-amount="${amount}" data-reference="${reference}" data-percent="${percent}" data-max="${max}" data-angle="${angle*180/Math.PI}">
+      return `<div class="card-gauge">
         <svg viewBox="0 0 160 110" role="img" aria-label="Speedometer ${label}: ${fmtPct(percent)}, ${basis}">
           <title>${label}: ${fmtPct(percent)}, ${basis}</title>
           <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="#CED8E3" stroke-width="9" stroke-linecap="round"/>
@@ -2253,30 +1369,26 @@
           <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="${C.navy}">${fmtPct(percent)}</text>
         </svg><div class="gauge-basis">${basis}</div></div>`;
     }
-
-    /* ---------- DEFINISI GAUGE KARTU SKOR ---------- */
     const byUp3 = (arr,u) => arr.find(x=>x.up3===u);
-    const piTop5 = sum(piSorted.slice(0,5),x=>x.sap);
+    const piTop5 = sum(piSorted.slice(0,5), x=>x.sap);
     const piSemarang = byUp3(piSorted,'SEMARANG').sap;
     const piKudus = byUp3(piSorted,'KUDUS').sap;
     const prrSemarang = byUp3(prrSorted,'SEMARANG').sap;
     const prrTegal = byUp3(prrSorted,'TEGAL');
-
     const GAUGES = {
-      'pi-sap':       {amount:piTotal,          reference:piTotal,                 basis:'Dari total piutang'},
-      'pi-ap2t':      {amount:piTotalAP2T,      reference:piTotal,                 basis:'Dari Piutang SAP'},
-      'pi-top5':      {amount:piTop5,           reference:piTotal,                 basis:'Dari total piutang'},
-      'pi-tertinggi': {amount:piSemarang,       reference:piTotal,                 basis:'Dari total piutang'},
-      'pi-t1':        {amount:piSemarang,       reference:piTotal,                 basis:'Dari total piutang'},
-      'pi-t2':        {amount:piKudus,          reference:piTotal,                 basis:'Dari total piutang'},
-      'prr-sap':      {amount:prrTotal,         reference:prrTotal,                basis:'Dari total PRR SAP'},
-      'prr-ap2t':     {amount:prrTotalAP2T,     reference:prrTotal,                basis:'Dari PRR SAP'},
-      'prr-selisih':  {amount:prrTotal-prrTotalAP2T, reference:prrTotal,           basis:'Dari PRR SAP'},
-      'prr-sumber':   {amount:prrTegal.sap-prrTegal.ap2t, reference:prrTegal.sap,  basis:'Dari PRR SAP Tegal'},
-      'prr-t1':       {amount:prrSemarang,      reference:prrTotal,                basis:'Dari PRR SAP'},
-      'prr-t2':       {amount:prrTegal.sap,     reference:prrTotal,                basis:'Dari PRR SAP'}
+      'pi-sap':       {amount:piTotal, reference:piTotal, basis:'Dari total piutang'},
+      'pi-ap2t':      {amount:piTotalAP2T, reference:piTotal, basis:'Dari Piutang SAP'},
+      'pi-top5':      {amount:piTop5, reference:piTotal, basis:'Dari total piutang'},
+      'pi-tertinggi': {amount:piSemarang, reference:piTotal, basis:'Dari total piutang'},
+      'pi-t1':        {amount:piSemarang, reference:piTotal, basis:'Dari total piutang'},
+      'pi-t2':        {amount:piKudus, reference:piTotal, basis:'Dari total piutang'},
+      'prr-sap':      {amount:prrTotal, reference:prrTotal, basis:'Dari total PRR SAP'},
+      'prr-ap2t':     {amount:prrTotalAP2T, reference:prrTotal, basis:'Dari PRR SAP'},
+      'prr-selisih':  {amount:prrTotal-prrTotalAP2T, reference:prrTotal, basis:'Dari PRR SAP'},
+      'prr-sumber':   {amount:prrTegal.sap-prrTegal.ap2t, reference:prrTegal.sap, basis:'Dari PRR SAP Tegal'},
+      'prr-t1':       {amount:prrSemarang, reference:prrTotal, basis:'Dari PRR SAP'},
+      'prr-t2':       {amount:prrTegal.sap, reference:prrTotal, basis:'Dari PRR SAP'}
     };
-
     document.querySelectorAll('.card[data-g]').forEach(card=>{
       const g = GAUGES[card.dataset.g];
       const val = card.querySelector('.value'), lab = card.querySelector('.label');

@@ -656,10 +656,8 @@ section {
 }
 
 .ai-donut-popup .popup-value {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
+  display: block;
+  font-weight: 400;
 }
 
 .ai-donut-popup .popup-swatch {
@@ -676,11 +674,13 @@ section {
 }
 
 .show-all-btn {
+  display: block;
+  margin: 8px auto 0;
   font: 400 12px Arial, Helvetica, sans-serif;
   color: #FFFFFF;
   background: #0B6E6E;
   border: 1px solid #0B6E6E;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 6px 14px;
   cursor: pointer;
   transition: background .15s, color .15s;
@@ -1551,9 +1551,7 @@ table.unit-table td.rank {
           <div id="nacDonutLegend" class="ai-donut-legend" aria-label="Legend komposisi kategori NAC"></div>
           <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan
             grafik)</div>
-          <div class="show-all-wrap">
-            <button type="button" id="donutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button>
-          </div>
+          <button type="button" id="donutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button>
         </div>
         <div class="chart-card">
           <h3>Komposisi Realisasi per Unit</h3>
@@ -2116,8 +2114,8 @@ table.unit-table td.rank {
     if (a[i] && a.filter(Boolean).length === 1) return false;
     a[i] = !a[i]; return true;
   }
-  function defLegend(chartKey, el, series){
-    LEGDEF[chartKey] = {el:el, series:series};
+  function defLegend(chartKey, el, series, after){
+    LEGDEF[chartKey] = {el:el, series:series, after:after};
     if (!LEGVIS[el]) LEGVIS[el] = series.map(function(){ return true; });
   }
   function legParam(chartKey, map, val){       // dropdown = filter parameter pada legend
@@ -2151,16 +2149,45 @@ table.unit-table td.rank {
     };
     v.forEach(function(on, i){ c.setDatasetVisibility(i, on); });
     c.update('none');
+    if (d.after) d.after();
+  }
+
+  /* Grafik batang tumpuk unit: urutan baris mengikuti total seri yang sedang tampil */
+  var UNIT_ROWS = UNITS.map(function(u){ return {code:u.code, a:u.a, b:u.b}; });
+  function sortUnitChart(){
+    var c = charts.unit; if (!c) return;
+    var v = legVis('unit');
+    var tot = function(r){ return (v[0] ? r.a : 0) + (v[1] ? r.b : 0); };
+    var rows = UNIT_ROWS.slice().sort(function(x, y){ return tot(y) - tot(x); });
+    c.data.labels = rows.map(function(r){ return r.code; });
+    c.data.datasets[0].data = rows.map(function(r){ return r.a; });
+    c.data.datasets[1].data = rows.map(function(r){ return r.b; });
+    c.update('none');
   }
 
   defLegend('unit', 'unitLeg', [
     {label:'Kategori A', color:'#0B2E4F'},
     {label:'Kategori B', color:'#C9A227'}
-  ]);
+  ], sortUnitChart);
+  var KPI_ROWS = null;   // baris KPI (diisi initKpi)
+  var KPI_SORTED = [];   // urutan baris yang sedang tampil (dipakai pop-up)
+  /* Urutan batang KPI mengikuti seri yang tampil: hanya target yang tampil -> urut target, selain itu urut realisasi */
+  function sortKpiChart(){
+    var c = charts.kpi; if (!c || !KPI_ROWS) return;
+    var v = legVis('kpi');
+    var key = (v[0] && !v[1]) ? 'tsept' : 'real';
+    var rows = KPI_ROWS.slice().sort(function(x, y){ return y[key] - x[key]; });
+    KPI_SORTED = rows;
+    c.data.labels = rows.map(function(r){ return r.n; });
+    c.data.datasets[0].data = rows.map(function(r){ return r.tsept; });
+    c.data.datasets[1].data = rows.map(function(r){ return r.real; });
+    c.data.datasets[1].backgroundColor = rows.map(function(r){ return pctHex(r.pct); });
+    c.update('none');
+  }
   defLegend('kpi', 'kpiLeg', [
     {label:'Target s/d Okt', color:'#C9CED8'},
     {label:'Realisasi s/d Okt', color:'#0B2E4F'}
-  ]);
+  ], sortKpiChart);
 
   /* Total tumpukan yang tampil (seri yang sedang terlihat) untuk satu unit */
   function stackTotal(chart, idx){
@@ -2467,12 +2494,8 @@ table.unit-table td.rank {
     var title = document.createElement('strong');
     title.textContent = point.label;
     var row = document.createElement('div'); row.className = 'popup-value';
-    var swatch = document.createElement('i'); swatch.className = 'popup-swatch';
-    var value = document.createElement('span');
-    value.textContent = 'Realisasi: ' + fmtM(point.raw) + ' (' + fmtPct(point.raw / TOT.real * 100) + ' dari total NAC)';
-    swatch.style.background = skin.swatch;
-    swatch.style.boxShadow = 'inset 0 0 0 1px ' + skin.edge;
-    row.append(swatch, value); box.replaceChildren(title, row);
+    row.textContent = 'Realisasi: ' + fmtM(point.raw) + ' (' + fmtPct(point.raw / TOT.real * 100) + ')';
+    box.replaceChildren(title, row);
     box.style.backgroundColor = skin.hue;                // warna legend 75% = transparan 25%
     box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
     box.style.color = skin.text;                         // teks kontras terhadap latar
@@ -2582,13 +2605,24 @@ table.unit-table td.rank {
         responsive: true,
         maintainAspectRatio: false,
         layout: {padding: {right: 64}},
+        interaction: {mode: 'index', axis: 'y', intersect: false},
         plugins: {
           legend: {display:false},
           tooltip: {
             callbacks: {
+              title: function(items){
+                var u = UNITS.filter(function(x){ return x.code === items[0].label; })[0];
+                return u ? u.code + ' · ' + u.name : items[0].label;
+              },
               label: function(c){
                 var t = stackTotal(c.chart, c.dataIndex);
-                return ' ' + c.dataset.label + ': ' + fmtRp(c.parsed.x) + ' (' + fmtPct(t ? c.parsed.x / t * 100 : 0, 2) + ')';
+                var p = t ? c.parsed.x / t * 100 : 0;
+                return ' ' + c.dataset.label + ': ' + fmtRp(c.parsed.x) + ' (' + fmtPct(p, 2) + ')';
+              },
+              footer: function(items){
+                var chart = items[0].chart, row = items[0].dataIndex;
+                var allVis = chart.data.datasets.every(function(_, k){ return chart.isDatasetVisible(k); });
+                return (allVis ? 'Total: ' : 'Total ditampilkan: ') + fmtRp(stackTotal(chart, row));
               }
             }
           }
@@ -2863,22 +2897,7 @@ table.unit-table td.rank {
 
     if (!window.Chart) return;
 
-    // Target vs realisasi per unit, dengan pengurutan & filter seri dari drop menu
-    var KPI_KEY = {all:'real', real:'real', tsept:'tsept'};
-    var kpiSorted = byReal;
-
-    function applyKpiSort(key){
-      var sortKey = KPI_KEY[key] || 'real';
-      kpiSorted = rows.slice().sort(function(x, y){ return y[sortKey] - x[sortKey]; });
-      legParam('kpi', {all:-1, real:1, tsept:0}, key);
-      var d = charts.kpi.data;
-      d.labels = kpiSorted.map(function(r){ return r.n; });
-      d.datasets[0].data = kpiSorted.map(function(r){ return r.tsept; });
-      d.datasets[1].data = kpiSorted.map(function(r){ return r.real; });
-      d.datasets[1].backgroundColor = kpiSorted.map(function(r){ return pctHex(r.pct); });
-      legSet('kpi');
-    }
-
+    KPI_ROWS = rows;
     var kv = legVis('kpi');
     charts.kpi = new Chart(document.getElementById('kpiChart').getContext('2d'), {
       type: 'bar',
@@ -2913,7 +2932,7 @@ table.unit-table td.rank {
             callbacks: {
               label: function(c){
                 if (c.datasetIndex === 1) {
-                  var r = kpiSorted[c.dataIndex];
+                  var r = KPI_SORTED[c.dataIndex];
                   return ' Realisasi: Rp' + n2(c.parsed.x / 1000, 2) + ' M (' + fmtPct(r.pct) + ')';
                 }
                 return ' Target: Rp' + n2(c.parsed.x / 1000, 2) + ' M';
@@ -2937,30 +2956,21 @@ table.unit-table td.rank {
         }
       }
     });
-    kpiSorted = byReal;
+    KPI_SORTED = byReal;
     legSet('kpi');
 
-    // Dropdown: buka daftar dengan isian dikosongkan agar "Semua parameter" tetap bisa dipilih ulang
+    // Dropdown Urutkan (format lr-unit): opsi "Sesuai legend" hanya tampil saat ada legend yang tercoret.
+    // Memilih "Semua parameter" dari daftar yang terbuka selalu memicu perubahan dan menampilkan kembali semua seri.
     var kpiSel = document.getElementById('kpiSort');
     if (!kpiSel.querySelector('option[value="custom"]')){
       var opt = document.createElement('option');
       opt.value = 'custom'; opt.textContent = 'Sesuai legend'; opt.disabled = true;
       kpiSel.appendChild(opt);
     }
-    kpiSel.addEventListener('mousedown', function(){
-      if (kpiSel.dataset.open) return;
-      kpiSel.dataset.open = '1';
-      kpiSel.dataset.selPrev = kpiSel.selectedIndex;
-      kpiSel.selectedIndex = -1;
-    });
     kpiSel.addEventListener('change', function(e){
-      delete kpiSel.dataset.open;
-      LEGCUSTOM.kpi = false;
-      applyKpiSort(e.target.value);
-    });
-    kpiSel.addEventListener('blur', function(){
-      delete kpiSel.dataset.open;
-      if (kpiSel.selectedIndex === -1 && kpiSel.dataset.selPrev !== undefined) kpiSel.selectedIndex = +kpiSel.dataset.selPrev;
+      if (e.target.value === 'custom') return;
+      legParam('kpi', {all:-1, real:1, tsept:0}, e.target.value);
+      legSet('kpi');
     });
 
     // Pencapaian polarisasi negatif (target / realisasi), tertinggi ke terendah

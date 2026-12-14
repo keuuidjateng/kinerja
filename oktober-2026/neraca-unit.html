@@ -141,10 +141,13 @@ select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
 
 /* ---------- STACK (struktur posisi keuangan) ---------- */
 .stack-title{font-weight:700;color:var(--navy-d);font-size:13px;margin:14px 0 2px}
-.stack{display:flex;height:28px;border-radius:3px;overflow:hidden;background:#E8EBEF;margin:6px 0 10px}
+.stack{display:flex;height:28px;border-radius:0;overflow:hidden;background:#E8EBEF;margin:6px 0 10px}
 .seg{height:100%;transition:width .4s}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend span[data-i]{cursor:pointer;user-select:none;transition:opacity .2s}
+.legend span.off{text-decoration:line-through;opacity:.4}
+.stack-hint{margin-top:6px}
 
 /* ---------- TABLE ---------- */
 .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:4px}
@@ -691,6 +694,13 @@ function shortRp(n){
   if(abs>=1e6)  return sign+"Rp"+fmt2(abs/1e6)+" Jt";
   return sign+"Rp"+rupiah(abs);
 }
+/* Label sumbu nilai: bila skala sumbu mencapai triliun, semua tick ditulis dalam Rp T (bukan Rp M) */
+function axisRp(v,scale){
+  const m=Math.max(Math.abs(scale.max||0),Math.abs(scale.min||0));
+  if(v===0) return "Rp0";
+  if(m>=1e12) return (v<0?"-":"")+"Rp"+fmt2(Math.abs(v)/1e12)+" T";
+  return shortRp(v);
+}
 function pct(n,t){ if(!t) return "0,00%"; return fmt2(n/t*100)+"%"; }
 const pctN=(a,b)=>b ? a/b*100 : 0;
 const fmtPct=(v,d=2)=>v.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
@@ -724,6 +734,7 @@ const BLACK='#141414';
 Chart.defaults.font.family="Arial, Helvetica, sans-serif";
 Chart.defaults.color=C.text2;
 Chart.defaults.font.size=11;
+Chart.defaults.font.weight="normal";
 
 /* ==========================================================
    DONUT ENGINE
@@ -1059,7 +1070,8 @@ const SORT_OPTS='<option value="all">Semua parameter</option>'+
   '<option value="terkecil">Nilai (terkecil ke terbesar)</option>'+
   '<option value="nama">Nama (A ke Z)</option>';
 function sortSel(id){ return document.querySelector('.chart-toolbar select[data-chart="'+id+'"]'); }
-/* Opsi "Sesuai legend" muncul saat ada batang/legend yang disembunyikan (tidak bisa dipilih) */
+/* Opsi "Sesuai legend" muncul di kotak drop menu saat ada batang/legend yang disembunyikan (tidak bisa dipilih),
+   sehingga "Semua parameter" di daftar yang terbuka selalu menghasilkan perubahan dan grafik kembali tampil semua */
 function ensureCustomOption(s){
   if(!s || s.querySelector('option[value="custom"]')) return;
   const o=document.createElement('option');
@@ -1068,10 +1080,11 @@ function ensureCustomOption(s){
 }
 function syncSortSel(id){
   const s=sortSel(id); if(!s) return;
-  const hid=LEGHIDE[id];
-  if(!hid || hid.size===0){ if(s.value==='custom') s.value='all'; return; }
-  ensureCustomOption(s);
-  s.value='custom';
+  const hid=LEGHIDE[id], mode=SORT_MODE[id]||'all';
+  const anyHidden=!!(hid && hid.size>0);
+  const cu=s.querySelector('option[value="custom"]');
+  if(anyHidden && mode==='all'){ ensureCustomOption(s); s.value='custom'; }
+  else { if(cu) cu.remove(); s.value=mode; }   /* pilihan terakhir tetap tampil di kotak */
 }
 function sortById(id,items){
   const m=SORT_MODE[id]||'all';
@@ -1159,15 +1172,16 @@ function bar(id,labels,values,{horizontal=false,colors=null,fmt=shortRp,share=tr
 function drawBar(id){
   const R=BAR_REG[id]; if(!R) return;
   killChart(id);
-  const items=sortById(id,R.items);
   const hid=LEGHIDE[id];
+  const allItems=sortById(id,R.items);            /* semua item (untuk legend) */
+  const items=allItems.filter(x=>!hid.has(x.label)); /* hanya batang yang tampil, urut ulang */
   charts[id]=new Chart($(id),{
     type:"bar",
     data:{
       labels:R.horizontal ? items.map(x=>x.label) : items.map(x=>wrapLbl(x.label)),
       datasets:[{
         label:"Nilai",
-        data:items.map(x=>hid.has(x.label)?null:x.value),
+        data:items.map(x=>x.value),
         backgroundColor:items.map(x=>x.color),
         borderRadius:0,borderWidth:0,maxBarThickness:28
       }]
@@ -1182,17 +1196,17 @@ function drawBar(id){
         x:{
           grid:{display:false},
           ticks:R.horizontal
-            ? {font:{size:10,weight:"normal"},callback:function(v){return R.fmt(v);}}
+            ? {font:{size:10,weight:"normal"},callback:function(v){return R.fmt===shortRp?axisRp(v,this):R.fmt(v);}}
             : {...xTicksFlat,callback:function(v){return this.getLabelForValue(v);}}
         },
         y:{
           grid:{color:C.grid},
-          ticks:{font:{size:10,weight:"normal"},callback:function(v){return R.horizontal?this.getLabelForValue(v):R.fmt(v);}}
+          ticks:{font:{size:10,weight:"normal"},callback:function(v){return R.horizontal?this.getLabelForValue(v):(R.fmt===shortRp?axisRp(v,this):R.fmt(v));}}
         }
       }
     }
   });
-  renderBarLeg(id,items);
+  renderBarLeg(id,allItems);
 }
 function renderBarLeg(id,items){
   const elId=LEG_EL[id]; if(!elId) return;
@@ -1264,7 +1278,7 @@ function drawHbar(id){
         glowSel:{sel:sel||null}
       },
       scales:{
-        x:{grid:{color:C.grid},ticks:{font:{size:10,weight:"normal"},callback:v=>shortRp(v)}},
+        x:{grid:{color:C.grid},ticks:{font:{size:10,weight:"normal"},callback:function(v){return axisRp(v,this);}}},
         y:{
           grid:{display:false},
           ticks:{
@@ -1284,7 +1298,7 @@ function hideStackPopup(){
   const b=document.getElementById('stackPopup');
   if(b){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
 }
-function showStackPopup(s,total,cx,cy){
+function showStackPopup(s,ctx,cx,cy){
   let box=document.getElementById('stackPopup');
   if(!box){
     box=document.createElement('div');
@@ -1295,31 +1309,59 @@ function showStackPopup(s,total,cx,cy){
   }
   const skin=popupSkin(s.color);
   const title=document.createElement('strong');
-  title.textContent=s.label;
+  title.textContent=currentUnit;
   const row=document.createElement('div');
   row.className='popup-value';
-  row.textContent=shortRp(Math.abs(s.value))+' ('+pct(Math.max(0,s.value),total)+')';
-  box.replaceChildren(title,row);
+  row.textContent=s.label+': '+shortRp(Math.abs(s.value))+' ('+pct(Math.max(0,s.value),ctx.total)+')';
+  const foot=document.createElement('div');
+  foot.className='popup-value';
+  foot.textContent=ctx.allVisible
+    ? ctx.totalLabel+': '+shortRp(ctx.total)+' (100,00%)'
+    : 'Total ditampilkan: '+shortRp(ctx.total);
+  box.replaceChildren(title,row,foot);
   applyPopupSkin(box,skin);
   placePopup(box,cx,cy);
 }
-function stack(id,segs){
-  const total=segs.reduce((s,x)=>s+Math.max(0,x.value),0);
-  const box=$(id);
+/* Batang stack: persentase pop-up = nilai segmen ÷ total segmen yang tampil.
+   Legend bisa dicoret; segmen yang dicoret dikeluarkan dan batang disusun ulang dari segmen yang tampil. */
+const STACK_REG={};
+function stack(id,segs,totalLabel){
+  STACK_REG[id]={segs,totalLabel,hid:new Set()};
+  drawStack(id);
+}
+function drawStack(id){
+  const R=STACK_REG[id], box=$(id); if(!R||!box) return;
+  const vis=R.segs.filter(x=>!R.hid.has(x.label));
+  const total=vis.reduce((s,x)=>s+Math.max(0,x.value),0);
   box.innerHTML=
-    `<div class="stack">${segs.map((s,i)=>`<div class="seg" data-i="${i}" style="width:${total?Math.max(0,s.value)/total*100:0}%;background:${s.color}"></div>`).join("")}</div>`+
-    `<div class="legend">${segs.map(s=>`<span><i style="background:${s.color}"></i>${s.label}</span>`).join("")}</div>`;
-  box._segs={segs,total};
+    `<div class="stack">${vis.map((x,i)=>`<div class="seg" data-i="${i}" style="width:${total?Math.max(0,x.value)/total*100:0}%;background:${x.color}"></div>`).join("")}</div>`+
+    `<div class="legend">${R.segs.map((x,i)=>`<span data-i="${i}" class="${R.hid.has(x.label)?'off':''}"><i style="background:${x.color}"></i>${x.label}</span>`).join("")}</div>`+
+    `<div class="leg-hint stack-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>`;
+  box._segs={vis,total,totalLabel:R.totalLabel,allVisible:R.hid.size===0};
   if(!box._segHook){
     box._segHook=true;
     box.addEventListener('mousemove',e=>{
       const seg=e.target.closest('.seg');
       if(!seg||!box._segs){ hideStackPopup(); return; }
-      showStackPopup(box._segs.segs[+seg.dataset.i],box._segs.total,e.clientX+12,e.clientY-12);
+      showStackPopup(box._segs.vis[+seg.dataset.i],box._segs,e.clientX+12,e.clientY-12);
     });
     box.addEventListener('mouseleave',hideStackPopup);
+    box.addEventListener('click',e=>{
+      const t=e.target.closest('.legend span[data-i]'); if(!t) return;
+      const x=R_of(id).segs[+t.dataset.i]; if(!x) return;
+      const r=R_of(id);
+      if(r.hid.has(x.label)) r.hid.delete(x.label);
+      else {
+        const rest=r.segs.filter(y=>y!==x && !r.hid.has(y.label)).reduce((s,y)=>s+Math.max(0,y.value),0);
+        if(rest<=0) return;       /* minimal satu segmen tetap tampil */
+        r.hid.add(x.label);
+      }
+      hideStackPopup();
+      drawStack(id);
+    });
   }
 }
+function R_of(id){ return STACK_REG[id]; }
 
 /* ==========================================================
    UNIT SELECTORS
@@ -1588,13 +1630,13 @@ function updateDashboard(){
     {label:"PDP",value:d.pdp,color:C.gold},
     {label:"Aset Lancar",value:d.asetLancar,color:C.teal},
     {label:"Lainnya",value:lainnya,color:"#B9C6D6"}
-  ]);
+  ],"Total Aktiva");
   stack("stackPasiva",[
     {label:d.ekuitas<0?"Ekuitas (defisit)":"Ekuitas",value:Math.abs(d.ekuitas),color:C.red},
     {label:"Antar Satuan",value:d.antarSatuan,color:C.gold},
     {label:"Liab. Jk. Panjang",value:d.liabPanjang,color:C.pln2},
     {label:"Liab. Jk. Pendek",value:d.liabPendek,color:C.teal}
-  ]);
+  ],"Total Pasiva");
 
   /* Ringkasan aset (aktiva) */
   $("overviewTable").innerHTML=`
