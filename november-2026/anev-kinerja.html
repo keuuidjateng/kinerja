@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview Kinerja Keuangan PLN UID Jawa Tengah – November 2026</title>
+  <!-- Kode Favicon -->
+  <link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
+<style>
+:root{--bg:#e8eef2;--fg:#16384a;--bar:#ffffffcc;--acc:#0d7a6e;--paper:#f4f1e8;--shadow:#0006;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a22;--fg:#dbe9f0;--bar:#16262fcc;--acc:#35c2b0;--paper:#2a2c30}}
+:root[data-theme="dark"]{--bg:#0d1a22;--fg:#dbe9f0;--bar:#16262fcc;--acc:#35c2b0;--paper:#2a2c30}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+header{text-align:center;padding:14px 12px 4px;font-weight:700;font-size:clamp(13px,2.2vw,18px);letter-spacing:.02em}
+header small{display:block;font-weight:400;opacity:.7;font-size:.75em;margin-top:2px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0;perspective:2600px}
+#book{position:relative;width:min(100%,calc((100vh - 170px)*1.7798));aspect-ratio:1254.75/705;cursor:pointer;touch-action:pan-y}
+#book::before{content:"";position:absolute;left:-6px;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#0004,#0000);border-radius:3px 0 0 3px;z-index:0}
+.leaf{position:absolute;inset:0;border-radius:2px;overflow:hidden;box-shadow:0 8px 28px var(--shadow)}
+.leaf img{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+#page-curl{position:absolute;inset:0;width:100%;height:100%;z-index:100;display:none;pointer-events:none}
+nav{flex-wrap:wrap;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px 14px;background:var(--bar);backdrop-filter:blur(6px)}
+button,.nav-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;color:var(--fg);background:transparent;border:1.5px solid var(--acc);border-radius:999px;padding:7px 16px;cursor:pointer;transition:.2s}
+button:hover:not(:disabled),.nav-link:hover{background:var(--acc);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+#info{min-width:58px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+#bar{height:4px;background:#8883;flex:none}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+button:focus-visible,.nav-link:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:520px){nav{gap:6px;padding:8px 6px 12px}button,.nav-link{padding:7px 10px;font-size:12px}#info{min-width:42px;font-size:12px}#book{width:min(100%,calc((100dvh - 200px)*1.7798))}}
+
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,4px);background:var(--fg);color:var(--bg);font-size:12px;font-weight:600;line-height:1;white-space:nowrap;padding:7px 10px;border-radius:6px;box-shadow:0 4px 12px #0003;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:200}
+[data-tip]::before{content:"";position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--fg);border-bottom:0;opacity:0;pointer-events:none;transition:opacity .15s;z-index:200}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+[data-tip]:hover::before,[data-tip]:focus-visible::before{opacity:1}
+#info{min-width:0;display:inline-flex;align-items:center;gap:6px}
+#goto{width:58px;height:34px;padding:0 6px;text-align:center;font:inherit;font-variant-numeric:tabular-nums;color:var(--fg);background:transparent;border:1.5px solid var(--acc);border-radius:999px;user-select:text;-moz-appearance:textfield;appearance:textfield}
+#goto::-webkit-outer-spin-button,#goto::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#goto:focus{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:520px){#goto{width:48px;height:30px}}
+</style>
+</head>
+<body>
+<header>Overview Kinerja Keuangan · PT PLN (Persero) UID Jawa Tengah<small>Periode 30 November 2026</small></header>
+<main><div id="book" aria-live="polite"></div></main>
+<div id="bar"><i></i></div>
+<nav aria-label="Navigasi dokumen">
+  <button id="first" data-tip="Halaman Pertama" aria-label="Halaman Pertama"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+  <button id="prev" data-tip="Sebelumnya" aria-label="Sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
+  <span id="info"><input id="goto" type="number" min="1" max="14" inputmode="numeric" value="1" aria-label="Pergi ke halaman nomor"><span>/ <span id="total"></span></span></span>
+  <button id="next" data-tip="Berikutnya" aria-label="Berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button id="last" data-tip="Halaman Terakhir" aria-label="Halaman Terakhir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 6 6 6-6 6M13 6l6 6-6 6"/></svg></button>
+  <button id="fs" data-tip="Layar Penuh" aria-label="Layar Penuh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path id="fs-icon" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <a id="download" class="nav-link" href="anev-kinerja.pdf" download="anev-kinerja.pdf" data-tip="Unduh Dokumen" aria-label="Unduh Dokumen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const book=document.getElementById('book');
+const $=id=>document.getElementById(id);
+let N=0,cur=0,busy=false,audioContext=null,pdfDoc=null,leaves=[];
+const pageCache=[];
+const curl=document.createElement('canvas');curl.id='page-curl';curl.setAttribute('aria-hidden','true');book.appendChild(curl);
+const ctx=curl.getContext('2d');
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function renderWidth(){return Math.max(1254,Math.round(book.clientWidth*Math.min(devicePixelRatio||1,2)))}
+function loadPage(i){
+  if(pageCache[i])return pageCache[i];
+  const image=leaves[i].firstElementChild;
+  const p=(async()=>{
+    const page=await pdfDoc.getPage(i+1);
+    const scale=renderWidth()/page.getViewport({scale:1}).width;
+    const vp=page.getViewport({scale});
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);
+    await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',0.92));
+    image.src=URL.createObjectURL(blob);
+    await image.decode();
+    return image;
+  })();
+  pageCache[i]=p;
+  p.catch(()=>{pageCache[i]=null});
+  return p;
+}
+function ui(){
+  $('total').textContent=N;
+  if(document.activeElement!==$('goto'))$('goto').value=cur+1;
+  $('prev').disabled=$('first').disabled=busy||cur===0;
+  $('next').disabled=$('last').disabled=busy||cur===N-1;
+  document.querySelector('#bar i').style.width=((cur+1)/N*100)+'%';
+  leaves.forEach((l,i)=>{l.style.visibility=i===cur?'visible':'hidden'});
+  [cur-1,cur,cur+1].forEach(i=>{if(i>=0&&i<N)loadPage(i).catch(()=>{})});
+}
+function paperSound(){
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    if(!audioContext)audioContext=new Audio();
+    if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+    const duration=.82,length=Math.floor(audioContext.sampleRate*duration);
+    const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate),data=buffer.getChannelData(0);
+    let smooth=0;
+    for(let i=0;i<length;i++){
+      smooth=.78*smooth+.22*(Math.random()*2-1);
+      data[i]=smooth*(.7+.3*Math.sin(i/audioContext.sampleRate*92));
+    }
+    const source=audioContext.createBufferSource();source.buffer=buffer;
+    const filter=audioContext.createBiquadFilter();filter.type='bandpass';filter.frequency.value=2200;filter.Q.value=.55;
+    const gain=audioContext.createGain(),now=audioContext.currentTime;
+    gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.5,now+.1);
+    gain.gain.exponentialRampToValueAtTime(.06,now+.55);gain.gain.linearRampToValueAtTime(0,now+duration);
+    source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);
+    source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect()};source.start();
+  }catch(e){}
+}
+function clipPolygon(points,nx,ny,c,positive){
+  const result=[];
+  for(let i=0;i<points.length;i++){
+    const a=points[i],b=points[(i+1)%points.length];
+    const da=a.x*nx+a.y*ny-c,db=b.x*nx+b.y*ny-c;
+    const insideA=positive?da>=0:da<=0,insideB=positive?db>=0:db<=0;
+    if(insideA)result.push(a);
+    if(insideA!==insideB){const t=da/(da-db);result.push({x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)})}
+  }
+  return result;
+}
+function polygon(points,curve=0){
+  ctx.beginPath();if(!points.length)return;
+  ctx.moveTo(points[0].x,points[0].y);
+  for(let i=1;i<=points.length;i++){
+    const a=points[i-1],b=points[i%points.length];
+    if(curve&&i!==points.length)ctx.quadraticCurveTo((a.x+b.x)/2+curve,(a.y+b.y)/2-curve,b.x,b.y);
+    else ctx.lineTo(b.x,b.y);
+  }
+  ctx.closePath();
+}
+function drawCurl(image,progress,w,h){
+  ctx.clearRect(0,0,w,h);
+  if(progress<.001){ctx.drawImage(image,0,0,w,h);return}
+  const dx=w-2.25*w*progress,dy=h-2.25*h*Math.pow(progress,.86);
+  const vx=w-dx,vy=h-dy,length=Math.hypot(vx,vy),nx=vx/length,ny=vy/length;
+  const c=((w+dx)*nx+(h+dy)*ny)/2;
+  const rectangle=[{x:0,y:0},{x:w,y:0},{x:w,y:h},{x:0,y:h}];
+  const front=clipPolygon(rectangle,nx,ny,c,false);
+  const fold=clipPolygon(rectangle,nx,ny,c,true);
+  ctx.save();polygon(front);ctx.clip();ctx.drawImage(image,0,0,w,h);
+  const ridge=Math.min(w,h)*.065,gradient=ctx.createLinearGradient(nx*(c-ridge),ny*(c-ridge),nx*c,ny*c);
+  gradient.addColorStop(0,'rgba(0,0,0,0)');gradient.addColorStop(1,'rgba(0,0,0,.28)');
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);ctx.restore();
+  if(fold.length<3)return;
+  const back=fold.map(p=>{const distance=p.x*nx+p.y*ny-c;return {x:p.x-2*distance*nx,y:p.y-2*distance*ny}});
+  const bow=Math.sin(progress*Math.PI)*Math.min(w,h)*.018;
+  ctx.save();polygon(back,bow);ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=22;ctx.shadowOffsetX=-10;ctx.shadowOffsetY=12;
+  ctx.fillStyle='#ede9df';ctx.fill();ctx.restore();
+  ctx.save();polygon(back,bow);ctx.clip();
+  const shading=ctx.createLinearGradient(nx*(c-ridge*2),ny*(c-ridge*2),nx*c,ny*c);
+  shading.addColorStop(0,'#f2eee5');shading.addColorStop(.5,'#fffdf7');shading.addColorStop(.83,'#e5dfd2');shading.addColorStop(1,'#b0a99b');
+  ctx.fillStyle=shading;ctx.fillRect(-w,-h,w*3,h*3);
+  ctx.globalAlpha=.05;
+  ctx.transform(1-2*nx*nx,-2*nx*ny,-2*nx*ny,1-2*ny*ny,2*c*nx,2*c*ny);
+  ctx.drawImage(image,0,0,w,h);ctx.restore();
+}
+async function turnTo(target){
+  if(busy||target===cur||target<0||target>=N)return;
+  const previous=cur,forward=target>cur;
+  busy=true;ui();paperSound();
+  let image;
+  try{image=await loadPage(forward?previous:target)}catch(e){busy=false;ui();return}
+  const w=book.clientWidth,h=book.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
+  curl.width=Math.round(w*ratio);curl.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+  cur=target;ui();
+  leaves[forward?previous:target].style.visibility='hidden';
+  if(!forward)leaves[previous].style.visibility='visible';
+  curl.style.display='block';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?0:1050;
+  const start=performance.now();
+  function frame(now){
+    const t=duration?Math.min(1,(now-start)/duration):1;
+    const eased=t*t*(3-2*t);
+    drawCurl(image,forward?eased:1-eased,w,h);
+    if(t<1)requestAnimationFrame(frame);
+    else{curl.style.display='none';ctx.clearRect(0,0,w,h);busy=false;ui()}
+  }
+  requestAnimationFrame(frame);
+}
+function next(){turnTo(cur+1)}
+function prev(){turnTo(cur-1)}
+function goTo(target){turnTo(target)}
+$('next').onclick=next;$('prev').onclick=prev;
+$('first').onclick=()=>goTo(0);$('last').onclick=()=>goTo(N-1);
+$('fs').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{
+  const full=!!document.fullscreenElement,label=full?'Keluar Layar Penuh':'Layar Penuh';
+  $('fs').dataset.tip=label;$('fs').setAttribute('aria-label',label);
+  $('fs-icon').setAttribute('d',full?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+});
+const gotoInput=$('goto');
+function commitGoto(){
+  const v=parseInt(gotoInput.value,10);
+  if(Number.isInteger(v)&&v>=1&&v<=N)goTo(v-1);
+  ui();
+}
+gotoInput.addEventListener('change',commitGoto);
+gotoInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();gotoInput.blur()}
+  else if(e.key==='Escape'){gotoInput.value=cur+1;gotoInput.blur()}
+});
+gotoInput.addEventListener('focus',()=>gotoInput.select());
+(async()=>{
+  try{pdfDoc=await pdfjsLib.getDocument('anev-kinerja.pdf').promise}
+  catch(e){book.innerHTML='<p style="padding:24px;text-align:center;user-select:text">Dokumen tidak dapat dimuat. Pastikan file anev-kinerja.pdf berada di folder yang sama dengan halaman ini, dan halaman dibuka melalui server web (bukan langsung dari berkas).</p>';return}
+  N=pdfDoc.numPages;
+  leaves=Array.from({length:N},(_,i)=>{
+    const l=document.createElement('div');l.className='leaf';
+    const image=new Image();image.alt='Halaman '+(i+1);image.decoding='async';
+    l.appendChild(image);book.insertBefore(l,curl);return l;
+  });
+  ui();
+  loadPage(0).catch(()=>{});
+})();
+book.addEventListener('click',e=>{const r=book.getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next()});
+addEventListener('keydown',e=>{
+  if(e.target.closest('button,a,input,select,textarea'))return;
+  if(['ArrowRight',' ','PageDown','ArrowLeft','PageUp','Home','End'].includes(e.key))e.preventDefault();
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')next();
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
+  else if(e.key==='Home')goTo(0);else if(e.key==='End')goTo(N-1);
+});
+let sx=null;
+book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',e=>{
+  if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(d)>40){d<0?next():prev();e.preventDefault()}
+},{passive:false});
+book.addEventListener('touchcancel',()=>{sx=null},{passive:true});
+ui();
+</script>
+</body>
+</html>
