@@ -62,6 +62,15 @@
     .intro { color: #41526B; margin-bottom: 20px; max-width: 1100px; }
     .sub-title { font-family: Arial, serif; font-size: 17px; color: var(--navy-d); margin: 0 0 14px; }
 
+    /* Konteks Isu Strategis */
+    .ctx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 18px; }
+    .ctx-card { background: rgba(227, 167, 27, .3); border: 1px solid #E3A71B; border-top: 3px solid #C98F0B; border-radius: 4px; padding: 16px 18px; color: var(--navy-d); min-width: 0; }
+    .ctx-card .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: #7A5A06; font-weight: 700; }
+    .ctx-card h4 { margin: 6px 0 8px; font-family: Arial, serif; font-size: 16px; color: var(--navy-d); }
+    .ctx-card ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: #20304A; }
+    .ctx-card li { margin-bottom: 5px; }
+    @media (max-width: 850px) { .ctx-grid { grid-template-columns: 1fr; } }
+
     /* KPI */
     .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
     .cards.cards-2 { grid-template-columns: repeat(2, 1fr); }
@@ -444,6 +453,40 @@
         <h2 class="section-title"><span class="num">05</span>Temuan Utama</h2>
         <div class="rule"></div>
 
+        <h3 class="sub-title" style="margin-top:6px">Konteks Isu Strategis Lokal, Nasional, dan Global</h3>
+        <p class="intro" style="margin-bottom:6px">Isu-isu berikut menjadi latar belakang temuan di bawah. Hubungannya dengan data ditunjukkan pada setiap poin.</p>
+        <div class="ctx-grid">
+          <div class="ctx-card">
+            <div class="k">Lokal</div>
+            <h4>Wilayah Kerja UID Jawa Tengah</h4>
+            <ul>
+              <li>Piutang terkonsentrasi di Semarang, Kudus, Surakarta, Tegal, dan Pekalongan (60,16%), sehingga penagihan perlu didampingi di tingkat UP3.</li>
+              <li>Kondisi sektor manufaktur, seperti tembakau di Kudus serta tekstil dan batik di Pekalongan dan Tegal, memengaruhi kemampuan bayar pelanggan bisnis.</li>
+              <li>Selisih PRR SAP–AP2T yang seluruhnya berasal dari Tegal menuntut rekonsiliasi di tingkat unit.</li>
+            </ul>
+          </div>
+          <div class="ctx-card">
+            <div class="k">Nasional</div>
+            <h4>Efisiensi Arus Kas &amp; Penagihan</h4>
+            <ul>
+              <li>Tuntutan efisiensi arus kas membuat ketepatan penagihan menjadi indikator kinerja yang diawasi.</li>
+              <li>Percepatan digitalisasi pembayaran (e-billing dan kanal nontunai) dapat menekan piutang aktif dan mempercepat penerimaan.</li>
+              <li>Pengelolaan PRR menuntut dasar penetapan dan dokumentasi yang rapi dan dapat diaudit.</li>
+            </ul>
+          </div>
+          <div class="ctx-card">
+            <div class="k">Global</div>
+            <h4>Energi, Komoditas &amp; Suku Bunga</h4>
+            <ul>
+              <li>Volatilitas harga energi dan komoditas memengaruhi biaya operasional PLN dan daya beli sektor usaha.</li>
+              <li>Tingkat suku bunga yang tinggi menambah beban keuangan pelanggan bisnis, sehingga dapat memperlambat pembayaran.</li>
+              <li>Perubahan pola pembayaran pelanggan berpotensi menaikkan risiko piutang ragu-ragu.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout red"><b>Catatan Verifikasi:</b> Poin-poin konteks di atas merupakan kerangka umum, bukan hasil dari data Excel, dan belum diverifikasi dengan berita atau kebijakan terbaru. Sebelum dipakai dalam paparan resmi, perlu dicek ulang ke sumber yang berlaku pada periode laporan.</div>
+
+
         <div class="grid">
           <div class="box">
             <div class="box-head"><h3>Rasio PRR SAP terhadap Piutang per UP3 (%)</h3></div>
@@ -508,8 +551,6 @@
             <div class="ins-text">Rasio tertinggi di Tegal (1,67%), Pekalongan (1,58%), Semarang (1,12%), dan Kudus (1,04%), di atas rata-rata 0,83%. Rasio terendah di Klaten (0,20%), Cilacap (0,27%), dan Purwokerto (0,33%). Surakarta, piutang terbesar ketiga, hanya 0,47%.</div>
           </div>
         </div>
-
-        <div class="callout teal"><b>Konteks Isu Terkini (perlu diverifikasi):</b> Uraian berikut bersifat kontekstual, bukan hasil dari data Excel, dan sebaiknya dicek ulang terhadap sumber terbaru sebelum dijadikan dasar keputusan. <br><br><b>Nasional:</b> Pengelolaan piutang PLN berkaitan dengan tuntutan efisiensi arus kas, ketepatan penagihan, dan percepatan digitalisasi pembayaran (e-billing dan kanal pembayaran nontunai) yang dapat menekan piutang aktif. <br><b>Regional Jawa Tengah:</b> Konsentrasi piutang di Semarang, Kudus, dan Surakarta mencerminkan basis industri dan jasa. Kondisi sektor manufaktur, termasuk industri tembakau di Kudus dan tekstil serta batik di Pekalongan dan Tegal, memengaruhi kemampuan bayar pelanggan bisnis. <br><b>Global:</b> Volatilitas harga energi dan komoditas serta tingkat suku bunga memengaruhi biaya operasional PLN dan daya beli sektor usaha, yang pada gilirannya dapat mengubah pola pembayaran pelanggan.</div>
       </div>
 
       <div class="section">
@@ -971,13 +1012,7 @@
       }
       const colors = chart.data.datasets[0].backgroundColor;
       const skin = popupSkin(colors[point.dataIndex] || C.navy, colors);
-      const idx = point.dataIndex;
-      const visSum = d.items.reduce((s, it, k) => chart.getDataVisibility(k) ? s + it.rp : s, 0);
-      const itm = d.items[idx];
-      const info = {
-        label: itm.label,
-        text: d.prefix + ': ' + fmtMiliar(itm.rp) + ' (' + fmtPct(pct(itm.rp, visSum)) + ')'
-      };
+      const info = d.info[point.dataIndex];
       const title = document.createElement('strong');
       title.textContent = info.label;
       const row = document.createElement('div');
@@ -1017,7 +1052,7 @@
       const colors = [...PALETTE, OTHER_COLOR];
       const legendEl = document.getElementById(cfg.legend);
       const d = {
-        items, key:'', buttons:null, chart:null, prefix: cfg.prefix,
+        items, key:'', buttons:null, chart:null,
         info: items.map(it=>({label:it.label, text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+')'})),
         popupId: 'popup-' + cfg.canvas,
         grid: legendEl,

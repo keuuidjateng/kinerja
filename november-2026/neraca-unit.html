@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Laporan Internal · Posisi Keuangan Unit (Anaudited) · Strictly Private &amp; Confidential</title>
+<link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+<style>
+:root{
+  --navy:#0B2E4F;
+  --navy-d:#081E36;
+  --navy-soft:#12406B;
+  --gold:#C9A227;
+  --teal:#0E7C7B;
+  --teal2:#159A98;
+  --grey:#6B7280;
+  --lgrey:#E7E9EC;
+  --bg:#FBFBFA;
+  --card:#FFF;
+  --red:#B23A2E;
+  --green:#1E7A4C;
+  --line:#D7DBE1;
+  --blue:#2877A8;
+  --purple:#7656A6;
+  --text2:#41526B;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:#20304A;background:var(--bg);line-height:1.5;font-size:14px}
+button,select,input{font-family:inherit}
+.wrap{max-width:1380px;margin:auto;padding:0 28px 70px}
+
+/* ---------- HERO ---------- */
+.hero{background:radial-gradient(circle at 80% 20%,rgba(21,154,152,.18),transparent 32%),linear-gradient(135deg,var(--navy-d),var(--navy) 60%,var(--navy-soft));color:#fff;padding:40px 0 34px}
+.hero-inner{max-width:1380px;margin:auto;padding:0 28px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:13px}
+.hero h1{font-family:Arial,sans-serif;font-size:36px;margin:0 0 10px;line-height:1.2}
+.sub{font-size:14px;color:#CBD6E4;max-width:1000px;margin:0 0 20px}
+.metabar{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid #ffffff2e;padding-top:14px}
+.metabar div{font-size:11.5px;color:#B9C6D6}
+.metabar strong{display:block;color:#fff;font-family:Arial,sans-serif;font-size:22px;font-weight:700;margin-top:2px}
+
+/* ---------- TABS ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #0000000b}
+.tabbar{max-width:1380px;margin:auto;padding:0 28px;display:flex;gap:3px;overflow-x:auto}
+.tab{border:0;background:transparent;padding:15px 18px;font-weight:700;color:#607086;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tab svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{color:var(--navy-d);background:#D9E9F7}
+.tab.active{background:var(--navy);color:#fff;border-bottom-color:var(--gold)}
+
+/* ---------- PANELS & SECTIONS ---------- */
+.panel{display:none}
+.panel.active{display:block}
+.section{padding:34px 0 5px}
+.section-title{font-family:Arial,sans-serif;font-size:23px;color:var(--navy-d);margin:0 0 5px;display:flex;align-items:baseline;gap:11px}
+.num{color:var(--gold);font-size:14px}
+.section-note{font-size:12px;color:var(--grey);margin-top:2px}
+.rule{height:3px;width:55px;background:var(--gold);margin:12px 0 20px}
+.intro{color:var(--text2);margin-bottom:20px;max-width:1100px}
+.sub-title{font-family:Arial,sans-serif;font-size:17px;color:var(--navy-d);margin:26px 0 14px}
+
+/* ---------- KPI CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card{background:#E8EEF5;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:16px;min-height:132px;box-shadow:0 1px 4px rgba(11,46,79,.03)}
+.card.teal{background:#E3F1F0;border-top-color:var(--teal)}
+.card.gold{background:#F8F1DC;border-top-color:var(--gold)}
+.card.green{background:#E4F1EA;border-top-color:var(--green)}
+.card.red{background:#FBEEEC;border-top-color:var(--red)}
+.label{text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;color:var(--grey);font-weight:700}
+.value{font-family:Arial,sans-serif;font-size:22px;font-weight:700;color:var(--navy-d);margin:7px 0}
+.delta{font-size:12px;font-weight:700}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.neutral{color:var(--grey)}
+.small{font-size:11px;color:var(--grey)}
+.card-score{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.card-score .value{margin:0;min-width:0;overflow-wrap:anywhere}
+.card-gauge{width:112px;flex:0 0 112px;text-align:center}
+.card-gauge svg{display:block;width:100%;height:auto}
+.gauge-basis{font-size:9px;color:var(--grey);line-height:1.3;margin-top:2px}
+
+/* ---------- FILTER ---------- */
+.filter-box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px;margin:18px 0}
+.filter-grid{display:grid;grid-template-columns:minmax(240px,380px);gap:12px}
+.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--grey);font-weight:700;margin-bottom:6px}
+select{width:100%;border:1px solid #CCD3DB;background:#fff;border-radius:4px;padding:10px 11px;color:var(--navy-d);outline:none;cursor:pointer;font-weight:700}
+select option,.chart-toolbar select option{font-weight:400!important}
+select:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,123,.10)}
+
+/* ---------- GRID / BOX ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid > .box:only-child{grid-column:1/-1}
+.grid > .box:last-child:nth-child(odd){grid-column:1/-1}
+.box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:17px;margin:16px 0;box-shadow:0 1px 4px rgba(11,46,79,.025);min-width:0}
+.grid > .box{margin:0}
+.box h3{margin:0 0 12px;font-family:Arial,sans-serif;color:var(--navy-d);font-size:17px}
+.chart{height:360px;position:relative}
+.chart.small-chart{height:320px}
+.chart.tall{height:460px}
+
+/* ---------- BOX HEAD + CHART TOOLBAR ---------- */
+.box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.box-head h3{margin:0}
+.chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
+.chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
+.chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;font-weight:400}
+.box-head .chart-toolbar{margin:0}
+.ctrl-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
+.ctrl-row .chart-toolbar{margin:0}
+
+/* ---------- LEGEND GRAFIK BATANG ---------- */
+.leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
+.leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;transition:opacity .2s}
+.leg span.off{text-decoration:line-through;opacity:.4}
+.leg i{width:11px;height:10px;border-radius:2px;display:inline-block}
+.leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
+.leg-left{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+.leg-left .leg{justify-content:flex-start}
+
+/* ---------- LEGEND DONUT ---------- */
+.ai-donut-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:12px 0 6px}
+.ai-donut-legend button{display:flex;align-items:flex-start;gap:7px;border:0;background:none;padding:3px;text-align:left;font:400 10px Arial,sans-serif;color:var(--text2);cursor:pointer}
+.ai-donut-legend button span{min-width:0;overflow-wrap:anywhere}
+.ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
+.ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
+.ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- POP-UP (donut & batang stack), mengikuti lr-unit.html ---------- */
+.ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
+.ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
+.ai-donut-popup .popup-value{display:block;font-weight:400}
+/* Tombol "Tampilkan Semua" (donut): hanya muncul saat ada legend yang tercoret */
+.donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+/* hover: transparan 70% (opasitas 30%), teks gelap agar kontras */
+.donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+.donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.donut-showall[hidden]{display:none}
+
+/* ---------- STACK (struktur posisi keuangan) ---------- */
+.stack-title{font-weight:700;color:var(--navy-d);font-size:13px;margin:14px 0 2px}
+.stack{display:flex;height:28px;border-radius:0;overflow:hidden;background:#E8EBEF;margin:6px 0 10px}
+.seg{height:100%;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend span[data-i]{cursor:pointer;user-select:none;transition:opacity .2s}
+.legend span.off{text-decoration:line-through;opacity:.4}
+.stack-hint{margin-top:6px}
+
+/* ---------- TABLE ---------- */
+.table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:0}
+th{background:var(--navy-d);color:#fff;text-align:right;padding:10px 8px;white-space:normal;cursor:pointer;position:sticky;top:0;z-index:2;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th:hover{background:var(--navy-soft)}
+th .sort-ic{display:inline-block;margin-left:5px;opacity:.5;font-size:10px}
+th.sort-asc .sort-ic,th.sort-desc .sort-ic{opacity:1;color:var(--gold)}
+td{padding:8px 8px;border-bottom:1px solid var(--lgrey);text-align:right;white-space:normal;word-break:break-word}
+tbody tr:nth-child(even){background:#F6F8FA}
+tbody tr:hover{background:#EEF6F6}
+tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy)}
+
+/* ---------- INSIGHT CARDS ---------- */
+.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:2px;padding:18px 20px}
+.ins.ok{border-left-color:var(--green)}
+.ins.warn{border-left-color:var(--gold)}
+.ins.danger{border-left-color:var(--red)}
+.ins-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--navy);margin-bottom:8px}
+.ins.ok .ins-title{color:var(--green)}
+.ins.warn .ins-title{color:#A87F12}
+.ins.danger .ins-title{color:var(--red)}
+.ins-text{font-size:14px;color:var(--navy-d);line-height:1.55}
+
+/* ---------- CALLOUT ---------- */
+.callout{padding:15px 18px;background:#F4F0DF;border-left:4px solid var(--gold);border-radius:2px;margin:18px 0;color:#4A3E14}
+.callout.blue{background:#EAF1F8;border-left-color:var(--navy);color:#1E3350}
+.callout.teal{background:#E8F5F4;border-left-color:var(--teal);color:#164B4A}
+.callout.red{background:#FBEEEC;border-left-color:var(--red);color:#5C2119}
+.reco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.reco-card{background:var(--navy-d);color:#fff;border-radius:4px;padding:18px}
+.reco-card .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+.reco-card p{font-size:12.5px;color:#DCE4EE;margin:8px 0 0}
+.ctx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 18px}
+.ctx-card{background:rgba(227,167,27,.3);border:1px solid #E3A71B;border-top:3px solid #C98F0B;border-radius:4px;padding:16px 18px;color:var(--navy-d)}
+.ctx-card .k{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#7A5A06;font-weight:700}
+.ctx-card h4{margin:6px 0 8px;font-family:Arial,sans-serif;font-size:16px;color:var(--navy-d)}
+.ctx-card ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#20304A}
+.ctx-card li{margin-bottom:5px}
+
+/* ---------- BADGE ---------- */
+.badge{display:inline-block;padding:4px 8px;border-radius:3px;font-size:10px;font-weight:700;background:#EAF1F8;color:var(--navy)}
+.badge.green{background:#E8F4ED;color:var(--green)}
+.badge.red{background:#FBEEEC;color:var(--red)}
+.badge.gold{background:#F4F0DF;color:#735D0E}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--navy-d);color:#B9C6D6;padding:25px 0;font-size:11px}
+.footer .wrap{padding-bottom:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1050px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .reco,.ctx-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:850px){
+  .grid,.insight-grid{grid-template-columns:1fr}
+  .reco,.ctx-grid{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .chart{height:300px}
+  .chart.tall{height:380px}
+}
+@media(max-width:600px){
+  .wrap,.hero-inner,.tabbar{padding-left:15px;padding-right:15px}
+  .cards{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+  .hero h1{font-size:25px}
+  .metabar strong{font-size:17px}
+  .metabar{gap:16px}
+  .section{padding-top:26px}
+  .chart{height:270px}
+  .chart.tall{height:340px}
+  th,td{padding:7px 5px;font-size:11px}
+}
+@media print{
+  .tabs,.filter-box,.chart-toolbar{display:none}
+  .panel{display:block!important}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Laporan Internal · Posisi Keuangan Unit (Anaudited) · Strictly Private &amp; Confidential</div>
+    <h1>Neraca Keuangan Unit</h1>
+    <p class="sub">Dashboard interaktif monitoring struktur aset, aset lancar, aset tetap, ekuitas, akun antar satuan administrasi serta liabilitas pada UID dan Unit Pelaksana.</p>
+    <div class="metabar">
+      <div>Basis Data<strong>Data Excel Posisi Keuangan</strong></div>
+      <div>Entitas<strong>UID Jawa Tengah</strong></div>
+      <div>Cakupan<strong>UID · UP3 · UP2D</strong></div>
+      <div>Satuan<strong>Rp</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="tab active" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</button>
+    <button class="tab" data-tab="aset"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 13h.01"/><path d="M15 13h.01"/></svg>Aset</button>
+    <button class="tab" data-tab="el"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M4 7h16"/><path d="M4 7l-2.5 6h5z"/><path d="M20 7l-2.5 6h5z"/><path d="M8 21h8"/></svg>Ekuitas &amp; Liabilitas</button>
+    <button class="tab" data-tab="analisis"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analisis &amp; Rekomendasi</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== TAB 01 OVERVIEW ========== -->
+<section id="overview" class="panel active">
+  <div class="section">
+    <h2 class="section-title"><span class="num">01</span>Ringkasan Eksekutif</h2>
+    <div class="rule"></div>
+    <div class="intro">Gunakan filter unit untuk melihat posisi keuangan per satuan. Secara default dashboard menampilkan angka <b>GABUNGAN</b>.</div>
+
+    <div class="filter-box">
+      <div class="filter-grid">
+        <div class="field"><label for="unitSelect">Pilih Unit</label><select class="unit-select" id="unitSelect"></select></div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card" data-g="ov-aset">
+        <div class="label">Total Aset</div>
+        <div class="value" id="kpiAssets">-</div>
+        <div class="small" id="kpiUnit">-</div>
+      </div>
+      <div class="card red" data-g="ov-ekuitas">
+        <div class="label">Total Ekuitas</div>
+        <div class="value" id="kpiEquity">-</div>
+        <div class="small">Saldo laba / ekuitas entitas induk</div>
+      </div>
+      <div class="card gold" data-g="ov-liab">
+        <div class="label">Total Liabilitas</div>
+        <div class="value" id="kpiLiab">-</div>
+        <div class="small">Liabilitas jangka panjang + jangka pendek</div>
+      </div>
+      <div class="card teal" data-g="ov-inter">
+        <div class="label">Total Antar Satuan Administrasi</div>
+        <div class="value" id="kpiInter">-</div>
+        <div class="small">Akun antar satuan administrasi</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Struktur Posisi Keuangan</h3>
+      <div class="stack-title">Struktur Aktiva</div>
+      <div id="stackAktiva"></div>
+      <div class="stack-title">Struktur Pasiva</div>
+      <div id="stackPasiva"></div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Komposisi Aset</h3>
+        <div class="chart"><canvas id="overviewAssetChart"></canvas></div>
+        <div id="overviewAssetChartLegend" class="ai-donut-legend" aria-label="Legend komposisi aset"></div>
+        <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+      </div>
+      <div class="box">
+        <h3>Komposisi Ekuitas &amp; Liabilitas</h3>
+        <div class="chart"><canvas id="overviewELChart"></canvas></div>
+        <div id="overviewELChartLegend" class="ai-donut-legend" aria-label="Legend komposisi ekuitas dan liabilitas"></div>
+        <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Ringkasan Posisi Keuangan (Aset atau Aktiva)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Uraian</th><th>Nilai</th><th>Porsi</th></tr></thead>
+            <tbody id="overviewTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Ringkasan Posisi Keuangan (Ekuitas Liabilitas atau Pasiva)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Uraian</th><th>Nilai</th><th>Porsi</th></tr></thead>
+            <tbody id="pasivaTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TAB 02 ASET ========== -->
+<section id="aset" class="panel">
+  <div class="section">
+    <h2 class="section-title"><span class="num">02</span>Aset</h2>
+    <div class="rule"></div>
+    <div class="intro">Analisis difokuskan pada Aset Tetap Netto, Pekerjaan Dalam Pelaksanaan, Aset Lancar, Piutang Usaha dan Persediaan.</div>
+
+    <div class="filter-box">
+      <div class="filter-grid">
+        <div class="field"><label for="unitSelectAset">Pilih Unit</label><select class="unit-select" id="unitSelectAset"></select></div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card teal" data-g="as-fixed">
+        <div class="label">Aset Tetap Netto</div>
+        <div class="value" id="asKpiFixed">-</div>
+        <div class="small">Setelah akumulasi penyusutan &amp; rugi penurunan</div>
+      </div>
+      <div class="card" data-g="as-pdp">
+        <div class="label">Pekerjaan Dalam Pelaksanaan</div>
+        <div class="value" id="asKpiPdp">-</div>
+        <div class="small">Aset dalam proses pembangunan</div>
+      </div>
+      <div class="card gold" data-g="as-lancar">
+        <div class="label">Aset Lancar</div>
+        <div class="value" id="asKpiCurrent">-</div>
+        <div class="small">Termasuk piutang &amp; persediaan</div>
+      </div>
+      <div class="card green" data-g="as-piutang">
+        <div class="label">Piutang Usaha Netto</div>
+        <div class="value" id="asKpiReceivable">-</div>
+        <div class="small">Komponen utama aset lancar</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Komposisi Aset</h3>
+        <div class="chart"><canvas id="asetStructChart"></canvas></div>
+        <div id="asetStructChartLegend" class="ai-donut-legend" aria-label="Legend komposisi aset"></div>
+        <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Perbandingan Sumber Aset</h3>
+          <div class="chart-toolbar"><label for="asetBarSort">Urutkan</label><select id="asetBarSort" data-chart="asetBarChart"></select></div>
+        </div>
+        <div class="leg-wrap">
+          <div class="leg" id="asetBarLeg"></div>
+          <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+        </div>
+        <div class="chart"><canvas id="asetBarChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Total Aset per Unit</h3>
+          <div class="chart-toolbar"><label for="unitAssetChartSort">Urutkan</label><select id="unitAssetChartSort" data-chart="unitAssetChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="unitAssetChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Aset Tetap Netto per Unit</h3>
+          <div class="chart-toolbar"><label for="srcFixedSort">Urutkan</label><select id="srcFixedSort" data-chart="srcFixed"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="srcFixed"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Pekerjaan Dalam Pelaksanaan per Unit</h3>
+          <div class="chart-toolbar"><label for="srcPdpSort">Urutkan</label><select id="srcPdpSort" data-chart="srcPdp"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="srcPdp"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Properti Investasi per Unit</h3>
+          <div class="chart-toolbar"><label for="srcPropSort">Urutkan</label><select id="srcPropSort" data-chart="srcProp"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="srcProp"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Aset Tidak Lancar Lain per Unit</h3>
+          <div class="chart-toolbar"><label for="srcNcaSort">Urutkan</label><select id="srcNcaSort" data-chart="srcNca"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="srcNca"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Aset Lancar per Unit</h3>
+          <div class="chart-toolbar"><label for="srcCurrentSort">Urutkan</label><select id="srcCurrentSort" data-chart="srcCurrent"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="srcCurrent"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Piutang Usaha per Unit</h3>
+          <div class="chart-toolbar"><label for="receivableUnitChartSort">Urutkan</label><select id="receivableUnitChartSort" data-chart="receivableUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="receivableUnitChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TAB 03 EKUITAS & LIABILITAS ========== -->
+<section id="el" class="panel">
+  <div class="section">
+    <h2 class="section-title"><span class="num">03</span>Ekuitas &amp; Liabilitas</h2>
+    <div class="rule"></div>
+    <div class="intro">Struktur sumber pendanaan dianalisis melalui Total Ekuitas, Akun Antar Satuan Administrasi, Liabilitas Jangka Panjang dan Liabilitas Jangka Pendek.</div>
+
+    <div class="filter-box">
+      <div class="filter-grid">
+        <div class="field"><label for="unitSelectEL">Pilih Unit</label><select class="unit-select" id="unitSelectEL"></select></div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card red" data-g="el-ekuitas">
+        <div class="label">Total Ekuitas</div>
+        <div class="value" id="elEquity">-</div>
+        <div class="small">Saldo laba / ekuitas</div>
+      </div>
+      <div class="card teal" data-g="el-inter">
+        <div class="label">Antar Satuan Administrasi</div>
+        <div class="value" id="elInter">-</div>
+        <div class="small">Akun antar satuan administrasi</div>
+      </div>
+      <div class="card gold" data-g="el-ljp">
+        <div class="label">Liabilitas Jangka Panjang</div>
+        <div class="value" id="elLong">-</div>
+        <div class="small">Terutama pendapatan ditangguhkan</div>
+      </div>
+      <div class="card" data-g="el-ljk">
+        <div class="label">Liabilitas Jangka Pendek</div>
+        <div class="value" id="elShort">-</div>
+        <div class="small">Utang &amp; kewajiban lancar</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Komposisi Ekuitas &amp; Liabilitas</h3>
+        <div class="chart"><canvas id="elStructureChart"></canvas></div>
+        <div id="elStructureChartLegend" class="ai-donut-legend" aria-label="Legend komposisi ekuitas dan liabilitas"></div>
+        <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Perbandingan Sumber Pendanaan</h3>
+          <div class="chart-toolbar"><label for="elBarSort">Urutkan</label><select id="elBarSort" data-chart="elBarChart"></select></div>
+        </div>
+        <div class="leg-wrap">
+          <div class="leg" id="elBarLeg"></div>
+          <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+        </div>
+        <div class="chart"><canvas id="elBarChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Total Ekuitas &amp; Liabilitas per Unit (Total Pasiva)</h3>
+          <div class="chart-toolbar"><label for="pasivaUnitChartSort">Urutkan</label><select id="pasivaUnitChartSort" data-chart="pasivaUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="pasivaUnitChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Ekuitas per Unit</h3>
+          <div class="chart-toolbar"><label for="eqUnitChartSort">Urutkan</label><select id="eqUnitChartSort" data-chart="eqUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="eqUnitChart"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Akun Antar Satuan Administrasi per Unit</h3>
+          <div class="chart-toolbar"><label for="interUnitChartSort">Urutkan</label><select id="interUnitChartSort" data-chart="interUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="interUnitChart"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Liabilitas Jangka Panjang per Unit</h3>
+          <div class="chart-toolbar"><label for="ljpUnitChartSort">Urutkan</label><select id="ljpUnitChartSort" data-chart="ljpUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="ljpUnitChart"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Liabilitas Jangka Pendek per Unit</h3>
+          <div class="chart-toolbar"><label for="ljkUnitChartSort">Urutkan</label><select id="ljkUnitChartSort" data-chart="ljkUnitChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="ljkUnitChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>Rincian Liabilitas Jangka Panjang</h3>
+          <div class="chart-toolbar"><label for="liabPanjangSort">Urutkan</label><select id="liabPanjangSort" data-chart="liabPanjangChart"></select></div>
+        </div>
+        <div class="chart"><canvas id="liabPanjangChart"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3>Rincian Liabilitas Jangka Pendek</h3>
+          <div class="chart-toolbar"><label for="liabPendekSort">Urutkan</label><select id="liabPendekSort" data-chart="liabPendekChart"></select></div>
+        </div>
+        <div class="chart tall"><canvas id="liabPendekChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TAB 04 ANALISIS & REKOMENDASI ========== -->
+<section id="analisis" class="panel">
+  <div class="section">
+    <h2 class="section-title"><span class="num">04</span>Konteks Isu Strategis Lokal, Nasional, dan Global</h2>
+    <div class="section-note">Berlaku umum untuk seluruh unit dan tidak berubah mengikuti pilihan unit. Isu-isu ini menjadi latar belakang temuan dan rekomendasi di bawah.</div>
+    <div class="rule"></div>
+    <div class="ctx-grid">
+      <div class="ctx-card">
+        <div class="k">Lokal</div>
+        <h4>Wilayah Kerja UID Jawa Tengah</h4>
+        <ul>
+          <li>Pertumbuhan kawasan industri di Jawa Tengah, termasuk KEK Batang, berpotensi menambah permintaan sambungan baru di wilayah Pekalongan dan sekitarnya.</li>
+          <li>Sambungan baru biasanya ikut menaikkan uang jaminan dan biaya penyambungan, sehingga unit dengan rasio lancar rendah perlu menyiapkan likuiditas.</li>
+          <li>Proyek yang sudah beroperasi di Semarang, Kudus, Tegal dan Sukoharjo perlu segera dikapitalisasi agar posisi aset tetap di tingkat unit mencerminkan kondisi sebenarnya.</li>
+        </ul>
+      </div>
+      <div class="ctx-card">
+        <div class="k">Nasional</div>
+        <h4>Kebijakan Energi &amp; Investasi</h4>
+        <ul>
+          <li>Percepatan energi baru terbarukan dan elektrifikasi dalam RUPTL menuntut belanja modal besar.</li>
+          <li>PDP hanya 2,29% dari total aset, sehingga kapitalisasi proyek selesai perlu dipercepat agar aset tetap dan penyusutannya tercatat tepat waktu.</li>
+          <li>Pengawasan atas laporan posisi keuangan menuntut dokumentasi yang rapi dan dapat diaudit.</li>
+        </ul>
+      </div>
+      <div class="ctx-card">
+        <div class="k">Global</div>
+        <h4>Standar Pelaporan &amp; Pasar Keuangan</h4>
+        <ul>
+          <li>IFRS 18 dijadwalkan berlaku 2027, sehingga penyajian laporan keuangan perlu disiapkan sejak sekarang.</li>
+          <li>Standar pendapatan dari kontrak pelanggan menuntut kejelasan pengakuan pendapatan ditangguhkan yang saat ini mencapai Rp4,78 T.</li>
+          <li>Volatilitas suku bunga dan kurs memengaruhi beban utang sewa dan pembelian material impor.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout red"><b>Catatan Verifikasi:</b> Poin-poin konteks di atas merupakan kerangka umum dan perlu diverifikasi ke sumber resmi sebelum dijadikan dasar keputusan.</div>
+  </div>
+
+  <div class="section">
+    <div class="intro">Temuan dan rekomendasi di bawah ini menyesuaikan unit yang dipilih. Ubah pilihan unit di sini atau di tab lain.</div>
+    <div class="filter-box">
+      <div class="filter-grid">
+        <div class="field"><label for="unitSelectAnalisis">Pilih Unit</label><select class="unit-select" id="unitSelectAnalisis"></select></div>
+      </div>
+    </div>
+
+    <div id="calloutAnalisis"></div>
+
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><span class="num">05</span>Temuan Utama</h2>
+    <div class="section-note" id="findNote">Temuan dari tab Ringkasan Eksekutif, Aset, serta Ekuitas &amp; Liabilitas</div>
+    <div class="rule"></div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><span class="num">06</span>Rekomendasi</h2>
+    <div class="section-note" id="recoNote">Usulan tindak lanjut berdasarkan temuan di atas</div>
+    <div class="rule"></div>
+    <div class="reco" id="recoGrid"></div>
+
+    <div class="grid">
+      <div class="box"><h3>Unit dengan Aset Terbesar</h3><div id="insightTopAsset"></div></div>
+      <div class="box"><h3>Unit dengan Ekuitas Positif Terbesar</h3><div id="insightTopEquity"></div></div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3>Rasio Lancar per Unit</h3>
+        <div class="chart-toolbar"><label for="rasioSort">Urutkan</label><select id="rasioSort" data-chart="rasioChart"></select></div>
+      </div>
+      <div class="leg-wrap">
+        <div class="leg" id="rasioChartLeg"></div>
+        <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+      </div>
+      <div class="chart"><canvas id="rasioChart"></canvas></div>
+      <div class="small">Rasio Lancar = Aset Lancar ÷ Liabilitas Jangka Pendek. Diurutkan dari rasio terbesar ke terkecil. Merah = ekuitas defisit; kuning = rasio &lt; 0,8x; hijau = wajar. UP3 Yogyakarta tidak tampil karena total aset nol.</div>
+    </div>
+
+    <div class="box">
+      <h3>Rasio Kunci per Unit</h3>
+      <div class="small">Diurutkan dari Total Aset terbesar. Klik judul kolom untuk mengurutkan.</div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table id="ratioTableEl">
+          <thead>
+            <tr><th>Unit</th><th>Total Aset</th><th>Aset Tetap/Total</th><th>Piutang/Aset Lancar</th><th>Ekuitas/Total Aset</th><th>Rasio Lancar</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ratioTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>Sumber: Data Excel Posisi Keuangan Perbandingan Per Unit · UID Jawa Tengah</div>
+    <div>Dashboard Analisis · Strictly Private &amp; Confidential</div>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   DATA (sumber: Excel Posisi Keuangan, satuan Rp)
+========================================================== */
+const UNIT_ORDER=["GABUNGAN","UID","UP3 KUDUS","UP3 SURAKARTA","UP3 YOGYAKARTA","UP3 MAGELANG","UP3 PURWOKERTO","UP3 TEGAL","UP3 SEMARANG","UP3 SALATIGA","UP3 KLATEN","UP3 PEKALONGAN","UP3 CILACAP","UP3 DEMAK","UP3 SUKOHARJO","UP2D"];
+const UNITS=UNIT_ORDER.slice(1);
+
+const data={
+  "GABUNGAN":{asetTetap:24853624569876,asetBruto:27341664022824,akumPenyusutan:-2466318857667,rugiPenurunan:-21720595286,pdp:651531342192,properti:82191000000,asetTidakLancarLain:62269954089,asetLancar:2818182040890,kas:2175000,piutangUsaha:2615535779524,persediaan:194999085054,uangMukaPajak:713404249,piutangLainPendek:6842243642,biayaMukaPendek:89353421,totalAset:28467798907047,ekuitas:6948591642651,antarSatuan:12616417073032,liabPanjang:4837981770416,liabPendek:4064808420948},
+  "UID":{asetTetap:1156335296803,asetBruto:1210998238147,akumPenyusutan:-54662941344,rugiPenurunan:0,pdp:0,properti:1067000000,asetTidakLancarLain:46277000264,asetLancar:6898576721,kas:2175000,piutangUsaha:0,persediaan:0,uangMukaPajak:140838482,piutangLainPendek:6708559821,biayaMukaPendek:47003418,totalAset:1210577873788,ekuitas:-1852359800516,antarSatuan:2521282337998,liabPanjang:60703984679,liabPendek:480951351627},
+  "UP3 KUDUS":{asetTetap:2772662158500,asetBruto:3060636834486,akumPenyusutan:-285462589383,rugiPenurunan:-2512086603,pdp:89900413052,properti:17809000000,asetTidakLancarLain:1151226169,asetLancar:370082063848,kas:0,piutangUsaha:334422522657,persediaan:35649307441,uangMukaPajak:0,piutangLainPendek:10233750,biayaMukaPendek:0,totalAset:3251604861569,ekuitas:881094753054,antarSatuan:1354095197861,liabPanjang:571403308282,liabPendek:445011602372},
+  "UP3 SURAKARTA":{asetTetap:2490383198548,asetBruto:2712662872555,akumPenyusutan:-220661393126,rugiPenurunan:-1618280881,pdp:45653527272,properti:16124000000,asetTidakLancarLain:564531324,asetLancar:320409886654,kas:0,piutangUsaha:313037839794,persediaan:7319875397,uangMukaPajak:0,piutangLainPendek:52171463,biayaMukaPendek:0,totalAset:2873135143798,ekuitas:1137189170606,antarSatuan:889098050023,liabPanjang:497945846078,liabPendek:348902077091},
+  "UP3 YOGYAKARTA":{asetTetap:0,asetBruto:0,akumPenyusutan:0,rugiPenurunan:0,pdp:0,properti:0,asetTidakLancarLain:0,asetLancar:0,kas:0,piutangUsaha:0,persediaan:0,uangMukaPajak:0,piutangLainPendek:0,biayaMukaPendek:0,totalAset:0,ekuitas:-135917689047,antarSatuan:135516150865,liabPanjang:0,liabPendek:401538182},
+  "UP3 MAGELANG":{asetTetap:1736936158938,asetBruto:1919320180318,akumPenyusutan:-181188104440,rugiPenurunan:-1195916940,pdp:50248635083,properti:17527000000,asetTidakLancarLain:1394028270,asetLancar:129977797922,kas:0,piutangUsaha:116313281162,persediaan:13616938541,uangMukaPajak:33540388,piutangLainPendek:14037831,biayaMukaPendek:0,totalAset:1936083620213,ekuitas:378749325739,antarSatuan:1084263125707,liabPanjang:291711613034,liabPendek:181359555733},
+  "UP3 PURWOKERTO":{asetTetap:2355014449803,asetBruto:2581301735719,akumPenyusutan:-224758863603,rugiPenurunan:-1528422313,pdp:10170511217,properti:13755000000,asetTidakLancarLain:931865946,asetLancar:172084577104,kas:0,piutangUsaha:147232300892,persediaan:24842572520,uangMukaPajak:0,piutangLainPendek:9703692,biayaMukaPendek:0,totalAset:2551956404070,ekuitas:591156426500,antarSatuan:1380000808703,liabPanjang:351291154926,liabPendek:229508013941},
+  "UP3 TEGAL":{asetTetap:2481962230720,asetBruto:2747198826381,akumPenyusutan:-263765474502,rugiPenurunan:-1471121159,pdp:83384106436,properti:1222000000,asetTidakLancarLain:967872182,asetLancar:246723991990,kas:0,piutangUsaha:232864237685,persediaan:13616887892,uangMukaPajak:236294288,piutangLainPendek:6572125,biayaMukaPendek:0,totalAset:2814260201328,ekuitas:626580279178,antarSatuan:1340371424173,liabPanjang:507441677094,liabPendek:339866820883},
+  "UP3 SEMARANG":{asetTetap:2932242952775,asetBruto:3227590709827,akumPenyusutan:-293813119138,rugiPenurunan:-1534637914,pdp:139833531370,properti:3602000000,asetTidakLancarLain:3720816126,asetLancar:556353619732,kas:0,piutangUsaha:526455558882,persediaan:29789078050,uangMukaPajak:98826250,piutangLainPendek:10156550,biayaMukaPendek:0,totalAset:3635752920003,ekuitas:2207158142315,antarSatuan:-83280706279,liabPanjang:838908218578,liabPendek:672967265389},
+  "UP3 SALATIGA":{asetTetap:988808562162,asetBruto:1094417966827,akumPenyusutan:-104506728217,rugiPenurunan:-1102676448,pdp:17313149261,properti:0,asetTidakLancarLain:174636194,asetLancar:139361629660,kas:0,piutangUsaha:130952993761,persediaan:8408350899,uangMukaPajak:0,piutangLainPendek:285000,biayaMukaPendek:0,totalAset:1145657977277,ekuitas:478271430911,antarSatuan:303938766328,liabPanjang:202258798447,liabPendek:161188981591},
+  "UP3 KLATEN":{asetTetap:1200788310792,asetBruto:1333021487309,akumPenyusutan:-130769538670,rugiPenurunan:-1463637847,pdp:12712131139,properti:6080000000,asetTidakLancarLain:630543753,asetLancar:172022956388,kas:0,piutangUsaha:158225334112,persediaan:13794492693,uangMukaPajak:0,piutangLainPendek:3129583,biayaMukaPendek:0,totalAset:1392233942072,ekuitas:494457138942,antarSatuan:441579284596,liabPanjang:270091365566,liabPendek:186106152968},
+  "UP3 PEKALONGAN":{asetTetap:1464648143297,asetBruto:1606920914418,akumPenyusutan:-138991296927,rugiPenurunan:-3281474194,pdp:29858790501,properti:301000000,asetTidakLancarLain:624540822,asetLancar:186457585408,kas:0,piutangUsaha:173933156329,persediaan:12391876574,uangMukaPajak:126099932,piutangLainPendek:6452573,biayaMukaPendek:0,totalAset:1681890060028,ekuitas:842251096568,antarSatuan:175294950378,liabPanjang:359383138790,liabPendek:304960874292},
+  "UP3 CILACAP":{asetTetap:1823529198855,asetBruto:2014408747926,akumPenyusutan:-188795380596,rugiPenurunan:-2084168475,pdp:17331619074,properti:0,asetTidakLancarLain:0,asetLancar:166592737662,kas:0,piutangUsaha:158899751392,persediaan:7630765072,uangMukaPajak:62221198,piutangLainPendek:0,biayaMukaPendek:0,totalAset:2007453555591,ekuitas:507882861026,antarSatuan:939060097676,liabPanjang:314933368454,liabPendek:245577228435},
+  "UP3 DEMAK":{asetTetap:1097424692483,asetBruto:1217391263960,akumPenyusutan:-118173525279,rugiPenurunan:-1793046198,pdp:28075632861,properti:158000000,asetTidakLancarLain:848071200,asetLancar:179388440572,kas:0,piutangUsaha:167703469117,persediaan:11673745932,uangMukaPajak:2492373,piutangLainPendek:8733150,biayaMukaPendek:42350003,totalAset:1305894837116,ekuitas:430167932473,antarSatuan:362023287384,liabPanjang:296383664699,liabPendek:217319952560},
+  "UP3 SUKOHARJO":{asetTetap:1160188198168,asetBruto:1286902100947,akumPenyusutan:-125975281775,rugiPenurunan:-738621004,pdp:55046184622,properti:4546000000,asetTidakLancarLain:473444792,asetLancar:166636185424,kas:0,piutangUsaha:155495333741,persediaan:11089659380,uangMukaPajak:4307196,piutangLainPendek:4535104,biayaMukaPendek:0,totalAset:1386890013006,ekuitas:564326122756,antarSatuan:330425547469,liabPanjang:275525631789,liabPendek:216612710992},
+  "UP2D":{asetTetap:1192701018032,asetBruto:1328892144004,akumPenyusutan:-134794620667,rugiPenurunan:-1396505310,pdp:72003110304,properti:0,asetTidakLancarLain:4511377047,asetLancar:5191991805,kas:0,piutangUsaha:0,persediaan:5175534663,uangMukaPajak:8784142,piutangLainPendek:7673000,biayaMukaPendek:0,totalAset:1274407497188,ekuitas:-202415547854,antarSatuan:1442748750150,liabPanjang:0,liabPendek:34074294892}
+};
+
+/* Liabilitas detail (urutan nilai mengikuti UNIT_ORDER) */
+const LIAB_PANJANG=[
+  {label:"Pendapatan Ditangguhkan",v:[4777965161791,687376054,571403308282,497945846078,0,291711613034,351291154926,507441677094,838908218578,202258798447,270091365566,359383138790,314933368454,296383664699,275525631789,0]},
+  {label:"Utang Sewa",v:[60016608625,60016608625,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+];
+const LIAB_PENDEK=[
+  {label:"Utang Usaha",v:[763655344570,241543714883,75663481539,25812260988,401538182,30258815768,36034309159,53494090394,96813245453,16389168812,29590592843,28736849996,26336153268,30408680534,41664492852,30507949899]},
+  {label:"Pendapatan Ditangguhkan - Biaya Penyambungan (BP)",v:[460464626822,0,43556866300,39518124813,0,24772799403,25189377111,40590073786,86313133331,16522244848,20370271993,86815337364,36508730101,21425826906,18881840866,0]},
+  {label:"Utang Dana Pensiun",v:[782083600,74573700,66244200,57607300,0,62171250,59212000,72693250,67788000,41657150,49470700,45837150,50870750,43382200,53499850,37076100]},
+  {label:"Utang Pajak",v:[55869291912,32192996688,2534603646,2516138823,0,1630418183,1351970966,2336129947,4939395421,1374038732,1005010628,1506470273,1429547256,996921115,1242012961,813637273]},
+  {label:"Utang Lain-Lain",v:[753622923749,162309072498,73520078068,64160578281,0,32070445676,45459092845,61703295008,101756930010,35423607347,28659524556,31555159673,45837331410,35681260092,32831128585,2655419700]},
+  {label:"Biaya Yang Masih Harus Dibayar",v:[28757406101,28551433471,0,404180,0,102530529,1390900,0,2558600,16981400,6765800,6857700,5928000,2343601,0,60211920]},
+  {label:"Uang Jaminan Langganan",v:[1985377183807,0,249670328619,216836962706,0,92462374924,121412660960,181670538498,383074214574,91421283302,106424516448,156294362136,135408667650,128761538112,121939735878,0]},
+  {label:"Utang Sewa",v:[16279560387,16279560387,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+];
+const valOf=(arr,unit)=>arr[UNIT_ORDER.indexOf(unit)]||0;
+
+/* ==========================================================
+   FORMAT
+========================================================== */
+const $=id=>document.getElementById(id);
+let currentUnit="GABUNGAN";
+
+function rupiah(n){return new Intl.NumberFormat("id-ID",{maximumFractionDigits:0}).format(Math.round(n||0));}
+function fmt2(n){return n.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function shortRp(n){
+  const abs=Math.abs(n||0), sign=n<0?"-":"";
+  if(abs>=1e12) return sign+"Rp"+fmt2(abs/1e12)+" T";
+  if(abs>=1e9)  return sign+"Rp"+fmt2(abs/1e9)+" M";
+  if(abs>=1e6)  return sign+"Rp"+fmt2(abs/1e6)+" Jt";
+  return sign+"Rp"+rupiah(abs);
+}
+/* Label sumbu nilai: bila skala sumbu mencapai triliun, semua tick ditulis dalam Rp T (bukan Rp M) */
+function axisRp(v,scale){
+  const m=Math.max(Math.abs(scale.max||0),Math.abs(scale.min||0));
+  if(v===0) return "Rp0";
+  if(m>=1e12) return (v<0?"-":"")+"Rp"+fmt2(Math.abs(v)/1e12)+" T";
+  return shortRp(v);
+}
+function pct(n,t){ if(!t) return "0,00%"; return fmt2(n/t*100)+"%"; }
+const pctN=(a,b)=>b ? a/b*100 : 0;
+const fmtPct=(v,d=2)=>v.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
+function rasioLancar(d){ return d.liabPendek? d.asetLancar/d.liabPendek : 0; }
+function rasioTxt(x){ return fmt2(x)+"x"; }
+
+/* Persentase tiap nilai terhadap total dataset, ditampilkan di belakang nilai pada tooltip */
+function shareOf(ds,raw){
+  const t=ds.data.reduce((s,x)=>s+Math.abs(+x||0),0);
+  return t? " ("+fmt2(Math.abs(+raw||0)/t*100)+"%)" : "";
+}
+
+/* Label dipecah menjadi 2 baris (tidak miring) */
+function wrapLbl(s){
+  const w=String(s).split(" ");
+  if(w.length<2) return s;
+  const h=Math.ceil(w.length/2);
+  return [w.slice(0,h).join(" "), w.slice(h).join(" ")];
+}
+const xTicksFlat={font:{size:10,weight:"normal"},maxRotation:0,minRotation:0,autoSkip:false};
+
+/* Urutkan pasangan label-nilai dari terbesar ke terkecil (dipakai donut, tabel, dan stack) */
+function sortDesc(items){ return [...items].sort((a,b)=>b.value-a.value); }
+
+/* ==========================================================
+   CHART HELPERS
+========================================================== */
+const C={
+  pln:'#0B2E4F', pln2:'#12406B', gold:'#C9A227', blue:'#2877A8', teal:'#0E7C7B', teal2:'#159A98',
+  green:'#1E7A4C', greenL:'#159A98', red:'#B23A2E', purple:'#7656A6', grid:'#E7E9EC', text2:'#41526B',
+  navyD:'#081E36'
+};
+const BLACK='#141414';
+Chart.defaults.font.family="Arial, Helvetica, sans-serif";
+Chart.defaults.color=C.text2;
+Chart.defaults.font.size=11;
+Chart.defaults.font.weight="normal";
+
+/* ==========================================================
+   DONUT ENGINE
+   - Teks total di tengah (canvas.dataset.center / dataset.label)
+   - Sorot berpendar (glow) saat kursor di irisan atau legend
+   - Pop-up nilai HTML dengan warna latar kontras (WCAG AA)
+   - Klik irisan / legend untuk menyembunyikan atau menampilkan bagian
+========================================================== */
+const mod2=a=>{a=a%(2*Math.PI);return a<0?a+2*Math.PI:a;};
+const alphaHex=a=>Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
+
+function pulseLoop(chart){
+  if(chart._pulseRaf) return;
+  const step=()=>{
+    chart._pulseRaf=null;
+    if(!chart._pulse){ try{ chart.draw(); }catch(e){} return; }
+    try{ chart.draw(); }catch(e){ chart._pulse=null; return; }
+    chart._pulseRaf=requestAnimationFrame(step);
+  };
+  chart._pulseRaf=requestAnimationFrame(step);
+}
+
+function setDonutHover(chart,hit,p){
+  const st=chart._dfx;
+  const vis=hit>=0 && chart.getDataVisibility(hit);
+  const want=(vis && st) ? hit : -1;
+  chart.canvas.style.cursor=want>=0?'pointer':'default';
+  if(want===(chart._dhover ?? -1)){
+    if(want>=0){
+      chart.setActiveElements([{datasetIndex:0,index:want}]);
+      chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
+      chart.draw();
+    }
+    return;
+  }
+  chart._dhover=want;
+  if(want>=0){
+    chart.setActiveElements([{datasetIndex:0,index:want}]);
+    chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p||{x:0,y:0});
+    const ds=chart.data.datasets[0];
+    chart._pulse={i:want,color:(ds.glowColors||ds.backgroundColor)[want]};
+    pulseLoop(chart);
+  } else {
+    chart.setActiveElements([]);
+    chart.tooltip.setActiveElements([],{x:0,y:0});
+    chart._pulse=null;
+    hideAiDonutPopup();
+  }
+  chart.update('none');
+}
+
+function drawDonutGlow(chart,ctx,arcs){
+  const pl=chart._pulse;
+  if(!pl || pl.i===undefined || !arcs[pl.i]) return;
+  const ha=arcs[pl.i], now=performance.now();
+  for(let k=0;k<2;k++){
+    const ph=((now/1400)+k*0.5)%1, r=ha.outerRadius+3+ph*16, a=1-ph;
+    ctx.beginPath(); ctx.arc(ha.x,ha.y,r,ha.startAngle,ha.endAngle);
+    ctx.lineWidth=3; ctx.strokeStyle=pl.color+alphaHex(a*0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ha.x,ha.y,ha.outerRadius+1,ha.startAngle,ha.endAngle);
+    ctx.lineWidth=1; ctx.strokeStyle=pl.color+alphaHex(a*0.5); ctx.stroke();
+  }
+}
+
+const centerTextPlugin={
+  id:'centerText',
+  afterDraw(chart){
+    const cv=chart.canvas;
+    const val=cv.dataset.center;
+    if(!val) return;
+    const el=chart.getDatasetMeta(0).data[0];
+    if(!el) return;
+    const {x,y,innerRadius}=el;
+    const ctx=chart.ctx;
+    const maxW=innerRadius*1.8;
+    ctx.save();
+    let fs=Math.round(innerRadius*0.5);
+    ctx.font=`700 ${fs}px Arial, Helvetica, sans-serif`;
+    while(ctx.measureText(val).width>maxW && fs>8){ fs--; ctx.font=`700 ${fs}px Arial, Helvetica, sans-serif`; }
+    ctx.fillStyle=C.pln; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(val,x,y+fs*0.35);
+    const lab=cv.dataset.label;
+    if(lab){
+      const up=String(lab).toUpperCase();
+      const maxWL=innerRadius*1.55;
+      let fl=Math.max(9,Math.round(fs*0.42));
+      let lines=[up];
+      ctx.font=`600 ${fl}px Arial, Helvetica, sans-serif`;
+      if(ctx.measureText(up).width>maxWL && up.split(' ').length>1){
+        const w=wrapLbl(up);
+        lines=Array.isArray(w)?w:[up];
+      }
+      const widest=()=>Math.max.apply(null,lines.map(l=>ctx.measureText(l).width||1));
+      while(widest()>maxWL && fl>7){ fl--; ctx.font=`600 ${fl}px Arial, Helvetica, sans-serif`; }
+      ctx.fillStyle='#6B7280';
+      const lh=fl*1.15, top=y-fs*0.85-(lines.length-1)*lh;
+      lines.forEach((ln,i)=>ctx.fillText(ln,x,top+i*lh));
+    }
+    ctx.restore();
+  }
+};
+
+const donutFx={
+  id:'donutFx',
+  beforeLayout(chart){
+    chart.options.layout.padding={left:8,right:8,top:8,bottom:8};
+  },
+  afterEvent(chart,args){
+    const st=chart._dfx; if(!st) return;
+    const e=args.event;
+    if(e.type==='mouseout'){ setDonutHover(chart,-1,null); return; }
+    if(e.x==null) return;
+    const p={x:e.x,y:e.y};
+    let hit=-1;
+    const dx=p.x-st.cx, dy=p.y-st.cy, d=Math.hypot(dx,dy);
+    if(d>=st.inner && d<=st.R+8){
+      const a=Math.atan2(dy,dx);
+      for(const A of st.arcs){
+        if(!A.vis) continue;
+        if(mod2(a-A.s)<=A.e-A.s){ hit=A.i; break; }
+      }
+    }
+    if(e.type==='click' && e.native && e.native.pointerType==='touch'){
+      setDonutHover(chart,hit,p);
+      return;
+    }
+    if(e.type==='click'){
+      if(hit>=0){
+        hideAiDonutPopup();
+        chart.setActiveElements([]);
+        chart.tooltip.setActiveElements([],{x:0,y:0});
+        chart._pulse=null; chart._dhover=-1;
+        chart.toggleDataVisibility(hit);
+        chart.update();
+      }
+      return;
+    }
+    setDonutHover(chart,hit,p);
+  },
+  afterDraw(chart){
+    const arcs=chart.getDatasetMeta(0).data;
+    if(!arcs.length) return;
+    const a0=arcs[0];
+    chart._dfx={
+      arcs:arcs.map((a,i)=>({i,s:a.startAngle,e:a.endAngle,vis:chart.getDataVisibility(i)&&a.endAngle>a.startAngle})),
+      cx:a0.x, cy:a0.y, R:a0.outerRadius, inner:a0.innerRadius
+    };
+    const legEl=document.getElementById(chart.canvas.dataset.legend||'');
+    let anyHidden=false;
+    if(legEl) legEl.querySelectorAll('button').forEach(button=>{
+      const visible=chart.getDataVisibility(+button.dataset.i);
+      anyHidden=anyHidden||!visible;
+      button.classList.toggle('off',!visible);
+      button.setAttribute('aria-pressed',String(visible));
+    });
+    if(chart._showAll) chart._showAll.hidden=!anyHidden;
+    const ctx=chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
+  }
+};
+
+/* ---------- warna pop-up & kontras teks (sama dengan lr-unit.html) ---------- */
+const ALPHA_POPUP=0.75;
+const hexRgb=h=>{
+  h=String(h).replace('#','');
+  if(h.length===3) h=h.split('').map(c=>c+c).join('');
+  const n=parseInt(h.slice(0,6),16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+};
+const rgbHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixHex=(a,b,t)=>{const A=hexRgb(a),B=hexRgb(b);return rgbHex(A.map((v,i)=>v+(B[i]-v)*t));};
+const rgbaStr=(h,a)=>{const c=hexRgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';};
+const lumHex=h=>{
+  const c=hexRgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+};
+const contrastHex=(a,b)=>{const l1=lumHex(a),l2=lumHex(b);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);};
+const VEILS=[0,0.06,0.12,0.18,0.24,0.30,0.36,0.42];
+
+function popupSkin(color,colors){
+  const white='#FFFFFF', ink='#081E36';
+  const BACKDROPS=['#FFFFFF','#E8EEF5','#E3F1F0','#F8F1DC','#000000','#20304A'].concat(colors||[]);
+  const wajah=(veil,veilHex,bg)=>{const dasar=mixHex(bg,color,ALPHA_POPUP);return veil?mixHex(dasar,veilHex,veil):dasar;};
+  let out=null;
+  [[ink,white],[white,ink]].forEach(pair=>{
+    const txt=pair[0], veilHex=pair[1];
+    for(const v of VEILS){
+      const min=Math.min(...BACKDROPS.map(bg=>contrastHex(wajah(v,veilHex,bg),txt)));
+      if(min>=4.5){
+        if(!out||v<out.veil||(v===out.veil&&min>out.gain)) out={text:txt,veilHex,veil:v,gain:min};
+        break;
+      }
+    }
+  });
+  if(!out) out={text:white,veilHex:ink,veil:0.42,gain:0};
+  return {
+    hue:rgbaStr(color,ALPHA_POPUP),
+    text:out.text,
+    veil:out.veil?rgbaStr(out.veilHex,out.veil):null,
+    edge:mixHex(wajah(out.veil,out.veilHex,'#FFFFFF'),out.text,0.65)
+  };
+}
+
+/* Menerapkan warna pop-up dan menempatkannya di dekat titik acuan (di atas, bawah, kanan, atau kiri) */
+function applyPopupSkin(box,skin){
+  box.style.backgroundColor=skin.hue;
+  box.style.backgroundImage=skin.veil?'linear-gradient('+skin.veil+','+skin.veil+')':'none';
+  box.style.color=skin.text;
+  box.style.borderColor=skin.edge;
+}
+function placePopup(box,ax,ay){
+  const vw=document.documentElement.clientWidth, vh=window.innerHeight;
+  box.style.maxWidth=Math.max(120,Math.min(250,vw-16))+'px';
+  box.style.display='block'; box.setAttribute('aria-hidden','false');
+  const w=box.offsetWidth,h=box.offsetHeight,gap=12;
+  const clampN=(n,max)=>Math.max(8,Math.min(max,n));
+  const choices=[
+    {side:'above',x:clampN(ax-w/2,vw-w-8),y:clampN(ay-h-gap,vh-h-8)},
+    {side:'below',x:clampN(ax-w/2,vw-w-8),y:clampN(ay+gap,vh-h-8)},
+    {side:'right',x:clampN(ax+gap,vw-w-8),y:clampN(ay-h/2,vh-h-8)},
+    {side:'left',x:clampN(ax-w-gap,vw-w-8),y:clampN(ay-h/2,vh-h-8)}
+  ];
+  const fits=q=>q.x>=8&&q.y>=8&&q.x+w<=vw-8&&q.y+h<=vh-8;
+  const position=choices.find(fits)||choices[0];
+  box.style.left=position.x+'px';
+  box.style.top=position.y+'px';
+  box.dataset.side=position.side;
+}
+
+function getDonutPopup(){
+  let box=document.getElementById('aiDonutPopup');
+  if(!box){
+    box=document.createElement('div');
+    box.id='aiDonutPopup';
+    box.className='ai-donut-popup';
+    box.setAttribute('role','tooltip');
+    document.body.appendChild(box);
+    const reposition=()=>{const active=box._chartRef;if(active) externalAiDonutTooltip({chart:active,tooltip:active.tooltip});};
+    window.addEventListener('scroll',reposition,true);
+    window.addEventListener('resize',reposition);
+  }
+  return box;
+}
+function hideAiDonutPopup(){
+  const box=document.getElementById('aiDonutPopup');
+  if(box){ box.style.display='none'; box.setAttribute('aria-hidden','true'); }
+}
+function externalAiDonutTooltip({chart,tooltip}){
+  const box=getDonutPopup();
+  box._chartRef=chart;
+  const point=tooltip.dataPoints && tooltip.dataPoints[0];
+  if((chart._dhover ?? -1)<0 || !point || chart.canvas.offsetParent===null){
+    box.style.display='none'; box.setAttribute('aria-hidden','true'); return;
+  }
+  const ds=chart.data.datasets[0];
+  const colors=ds.backgroundColor;
+  const color=colors[point.dataIndex]||C.pln;
+  const skin=popupSkin(color,colors);
+  const tot=ds.data.reduce((s,x)=>s+Math.abs(+x||0),0);
+  const share=tot?' ('+fmt2(Math.abs(+point.raw||0)/tot*100)+'%)':'';
+  const title=document.createElement('strong');
+  title.textContent=currentUnit;
+  const row=document.createElement('div');
+  row.className='popup-value';
+  row.textContent=point.label+': '+shortRp(point.raw)+share;
+  box.replaceChildren(title,row);
+  applyPopupSkin(box,skin);
+  const r=chart.canvas.getBoundingClientRect();
+  placePopup(box,r.left+tooltip.caretX,r.top+tooltip.caretY);
+}
+
+/* Plugin: sorot batang terpilih dengan pendar dan label nilai di ujung batang */
+const glowPlugin={
+  id:"glowSel",
+  afterDatasetsDraw(chart,_args,opts){
+    const sel=opts&&opts.sel; if(!sel) return;
+    const idx=chart.data.labels.indexOf(sel); if(idx<0) return;
+    const el=chart.getDatasetMeta(0).data[idx]; if(!el) return;
+    const p=el.getProps(["x","y","base","height"],true);
+    const w=Math.abs(p.x-p.base); if(w<1) return;
+    const raw=chart.data.datasets[0].data[idx];
+    if(raw===null||raw===undefined) return;
+    const color=chart.data.datasets[0].borderColor[idx];
+    const x0=Math.min(p.x,p.base);
+    const ctx=chart.ctx;
+    ctx.save();
+    ctx.shadowColor=color; ctx.shadowBlur=14;
+    ctx.strokeStyle=color; ctx.lineWidth=1.2;
+    ctx.strokeRect(x0,p.y-p.height/2,w,p.height);
+    ctx.restore();
+    ctx.save();
+    ctx.font="700 11px Arial, Helvetica, sans-serif";
+    ctx.textBaseline="middle";
+    const txt=shortRp(raw);
+    const tw=ctx.measureText(txt).width, gap=6, cw=chart.width;
+    if(raw>=0){
+      if(p.x+gap+tw<=cw-4){
+        ctx.fillStyle=color; ctx.textAlign="left";
+        ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=3;
+        ctx.strokeText(txt,p.x+gap,p.y);
+        ctx.fillText(txt,p.x+gap,p.y);
+      } else if(w>tw+12){
+        ctx.fillStyle="#fff"; ctx.textAlign="right";
+        ctx.fillText(txt,p.x-gap,p.y);
+      }
+    } else {
+      if(p.x-gap-tw>=4){
+        ctx.fillStyle=color; ctx.textAlign="right";
+        ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=3;
+        ctx.strokeText(txt,p.x-gap,p.y);
+        ctx.fillText(txt,p.x-gap,p.y);
+      } else if(w>tw+12){
+        ctx.fillStyle="#fff"; ctx.textAlign="left";
+        ctx.fillText(txt,p.x+gap,p.y);
+      }
+    }
+    ctx.restore();
+  }
+};
+
+const charts={};
+const chartColors=[C.pln,C.gold,C.teal,C.red,'#6B7280',C.pln2,'#7A8B99','#9A7D18'];
+function killChart(id){ if(charts[id]) charts[id].destroy(); }
+
+/* ----------  DROPDOWN "URUTKAN" GRAFIK  ---------- */
+const SORT_MODE={};
+const BAR_REG={};
+const HB_REG={};
+const LEG_EL={asetBarChart:'asetBarLeg',elBarChart:'elBarLeg',rasioChart:'rasioChartLeg'};
+const LEGHIDE={};
+/* Isi semua drop menu "Urutkan": "Semua parameter" selalu di urutan pertama */
+const SORT_OPTS='<option value="all">Semua parameter</option>'+
+  '<option value="terbesar">Nilai (terbesar ke terkecil)</option>'+
+  '<option value="terkecil">Nilai (terkecil ke terbesar)</option>'+
+  '<option value="nama">Nama (A ke Z)</option>';
+function sortSel(id){ return document.querySelector('.chart-toolbar select[data-chart="'+id+'"]'); }
+/* Opsi "Sesuai legend" muncul di kotak drop menu saat ada batang/legend yang disembunyikan (tidak bisa dipilih),
+   sehingga "Semua parameter" di daftar yang terbuka selalu menghasilkan perubahan dan grafik kembali tampil semua */
+function ensureCustomOption(s){
+  if(!s || s.querySelector('option[value="custom"]')) return;
+  const o=document.createElement('option');
+  o.value='custom'; o.textContent='Sesuai legend'; o.disabled=true;
+  s.appendChild(o);
+}
+function syncSortSel(id){
+  const s=sortSel(id); if(!s) return;
+  const hid=LEGHIDE[id], mode=SORT_MODE[id]||'all';
+  const anyHidden=!!(hid && hid.size>0);
+  const cu=s.querySelector('option[value="custom"]');
+  if(anyHidden && mode==='all'){ ensureCustomOption(s); s.value='custom'; }
+  else { if(cu) cu.remove(); s.value=mode; }   /* pilihan terakhir tetap tampil di kotak */
+}
+function sortById(id,items){
+  const m=SORT_MODE[id]||'all';
+  const arr=[...items];
+  if(m==='terkecil') return arr.sort((a,b)=>a.value-b.value);
+  if(m==='nama') return arr.sort((a,b)=>String(a.label).localeCompare(String(b.label),'id'));
+  return arr.sort((a,b)=>b.value-a.value);
+}
+
+/* Donut: teks tengah, glow hover, pop-up nilai, legend HTML yang bisa diklik,
+   dan tombol "Tampilkan Semua" yang muncul saat ada legend yang tercoret */
+function doughnut(id,labels,values,colors,center){
+  killChart(id);
+  hideAiDonutPopup();
+  const cv=$(id);
+  const cols=(colors||chartColors).slice(0,labels.length);
+  if(center){ cv.dataset.center=center.value; cv.dataset.label=center.title; }
+  else { delete cv.dataset.center; delete cv.dataset.label; }
+  const legId=id+'Legend';
+  cv.dataset.legend=legId;
+  charts[id]=new Chart(cv,{
+    type:"doughnut",
+    data:{labels,datasets:[{data:values,backgroundColor:cols,glowColors:cols,borderColor:"#FFFFFF",borderWidth:2,hoverOffset:10}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,cutout:"62%",layout:{padding:8},
+      plugins:{legend:{display:false},tooltip:{enabled:false,external:externalAiDonutTooltip}}
+    },
+    plugins:[centerTextPlugin,donutFx]
+  });
+  const chart=charts[id];
+  const oldLeg=$(legId);
+  if(!oldLeg) return;
+  const legEl=oldLeg.cloneNode(false);
+  oldLeg.replaceWith(legEl);
+  legEl.innerHTML=labels.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${cols[i]}"></i><span>${l}</span></button>`).join('');
+
+  /* tombol "Tampilkan Semua" diletakkan di bawah teks "(Klik legend ...)" */
+  const hint=legEl.nextElementSibling;
+  let showAll=(hint && hint.nextElementSibling && hint.nextElementSibling.classList.contains('donut-showall'))?hint.nextElementSibling:null;
+  if(!showAll){
+    showAll=document.createElement('button');
+    showAll.type='button';
+    showAll.className='donut-showall';
+    showAll.textContent='Tampilkan Semua';
+    (hint && hint.classList.contains('leg-hint')?hint:legEl).after(showAll);
+  }
+  showAll.hidden=true;
+  showAll.onclick=()=>{
+    setDonutHover(chart,-1,null);
+    for(let i=0;i<labels.length;i++){
+      if(!chart.getDataVisibility(i)) chart.toggleDataVisibility(i);
+    }
+    chart.update('none');
+  };
+  chart._showAll=showAll;
+
+  legEl.onclick=e=>{
+    const b=e.target.closest('button[data-i]'); if(!b) return;
+    setDonutHover(chart,-1,null);
+    chart.toggleDataVisibility(+b.dataset.i);
+    chart.update();
+  };
+  const hl=e=>{
+    const b=e.target.closest('button[data-i]'); if(!b) return;
+    const i=+b.dataset.i, a=chart.getDatasetMeta(0).data[i]; if(!a) return;
+    const mid=(a.startAngle+a.endAngle)/2;
+    setDonutHover(chart,i,{x:a.x+a.outerRadius*Math.cos(mid),y:a.y+a.outerRadius*Math.sin(mid)});
+  };
+  legEl.onmouseover=hl;
+  legEl.onmouseleave=()=>setDonutHover(chart,-1,null);
+  legEl.addEventListener('focusin',hl);
+  legEl.addEventListener('focusout',ev=>{ if(!legEl.contains(ev.relatedTarget)) setDonutHover(chart,-1,null); });
+}
+
+/* Batang vertikal kategori dengan legend HTML yang bisa diklik */
+function bar(id,labels,values,{horizontal=false,colors=null,fmt=shortRp,share=true,legGroups=null}={}){
+  const items=labels.map((l,i)=>({
+    label:l,value:values[i],
+    color:Array.isArray(colors)?(colors[i]||C.teal):(colors||C.teal)
+  }));
+  BAR_REG[id]={items,fmt,share,horizontal,legGroups};
+  if(!LEGHIDE[id]) LEGHIDE[id]=new Set(); else LEGHIDE[id].clear();
+  drawBar(id);
+}
+function drawBar(id){
+  const R=BAR_REG[id]; if(!R) return;
+  killChart(id);
+  const hid=LEGHIDE[id];
+  const allItems=sortById(id,R.items);            /* semua item (untuk legend) */
+  const items=allItems.filter(x=>!hid.has(x.label)); /* hanya batang yang tampil, urut ulang */
+  charts[id]=new Chart($(id),{
+    type:"bar",
+    data:{
+      labels:R.horizontal ? items.map(x=>x.label) : items.map(x=>wrapLbl(x.label)),
+      datasets:[{
+        label:"Nilai",
+        data:items.map(x=>x.value),
+        backgroundColor:items.map(x=>x.color),
+        borderRadius:0,borderWidth:0,maxBarThickness:28
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,indexAxis:R.horizontal?"y":"x",
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>" "+R.fmt(c.raw)+(R.share?shareOf(c.dataset,c.raw):"")}}
+      },
+      scales:{
+        x:{
+          grid:{display:false},
+          ticks:R.horizontal
+            ? {font:{size:10,weight:"normal"},callback:function(v){return R.fmt===shortRp?axisRp(v,this):R.fmt(v);}}
+            : {...xTicksFlat,callback:function(v){return this.getLabelForValue(v);}}
+        },
+        y:{
+          grid:{color:C.grid},
+          ticks:{font:{size:10,weight:"normal"},callback:function(v){return R.horizontal?this.getLabelForValue(v):(R.fmt===shortRp?axisRp(v,this):R.fmt(v));}}
+        }
+      }
+    }
+  });
+  renderBarLeg(id,allItems);
+}
+function renderBarLeg(id,items){
+  const elId=LEG_EL[id]; if(!elId) return;
+  const el=$(elId); if(!el) return;
+  const R=BAR_REG[id], hid=LEGHIDE[id];
+  const anyoneVisible=set=>items.some(x=>!set.has(x.label));
+  if(R.legGroups){
+    const groups=R.legGroups.map(g=>({...g,labels:items.filter(x=>x.color===g.color).map(x=>x.label)}));
+    el.innerHTML=groups.map((g,i)=>{
+      const off=g.labels.length>0 && g.labels.every(l=>hid.has(l));
+      return `<span data-g="${i}" class="${off?'off':''}"><i style="background:${g.color}"></i>${g.label}</span>`;
+    }).join('');
+    el.onclick=e=>{
+      const t=e.target.closest('span[data-g]'); if(!t) return;
+      const g=groups[+t.dataset.g]; if(!g || !g.labels.length) return;
+      const allOff=g.labels.every(l=>hid.has(l));
+      if(allOff){ g.labels.forEach(l=>hid.delete(l)); drawBar(id); return; }
+      const test=new Set(hid); g.labels.forEach(l=>test.add(l));
+      if(!anyoneVisible(test)) return;
+      g.labels.forEach(l=>hid.add(l));
+      drawBar(id);
+    };
+  } else {
+    el.innerHTML=items.map((x,i)=>`<span data-i="${i}" class="${hid.has(x.label)?'off':''}"><i style="background:${x.color}"></i>${x.label}</span>`).join('');
+    el.onclick=e=>{
+      const t=e.target.closest('span[data-i]'); if(!t) return;
+      const x=items[+t.dataset.i]; if(!x) return;
+      if(hid.has(x.label)) hid.delete(x.label);
+      else {
+        const test=new Set(hid); test.add(x.label);
+        if(!anyoneVisible(test)) return;
+        hid.add(x.label);
+      }
+      drawBar(id);
+    };
+  }
+  syncSortSel(id);
+}
+
+/* Batang mendatar per unit: warna sesuai legend, unit terpilih disorot */
+function hbar(id,items,sel){
+  HB_REG[id]={items,sel};
+  drawHbar(id);
+}
+function drawHbar(id){
+  const R=HB_REG[id]; if(!R) return;
+  killChart(id);
+  const items=sortById(id,R.items), sel=R.sel;
+  const hi=items.map(x=>x.label===sel);
+  charts[id]=new Chart($(id),{
+    type:"bar",
+    data:{
+      labels:items.map(x=>x.label),
+      datasets:[{
+        label:"Nilai",
+        data:items.map(x=>x.value),
+        backgroundColor:items.map((x,i)=>hi[i]?x.color+"38":x.color),
+        borderColor:items.map(x=>x.color),
+        borderWidth:items.map((x,i)=>hi[i]?1:0),
+        borderRadius:0,maxBarThickness:24
+      }]
+    },
+    options:{
+      indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      layout:{padding:{left:sel?74:6,right:sel?90:6}},
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>" "+shortRp(c.raw)+shareOf(c.dataset,c.raw)}},
+        glowSel:{sel:sel||null}
+      },
+      scales:{
+        x:{grid:{color:C.grid},ticks:{font:{size:10,weight:"normal"},callback:function(v){return axisRp(v,this);}}},
+        y:{
+          grid:{display:false},
+          ticks:{
+            font:{size:11,weight:"normal"},
+            color:c=>{const it=items[c.index];return it?it.color:C.text2;}
+          }
+        }
+      }
+    },
+    plugins:[glowPlugin]
+  });
+}
+
+/* ---------- Batang infografis (struktur posisi keuangan) ----------
+   Nama tiap segmen tampil di legend; angka dan persentase tampil di pop-up saat kursor di batang */
+function hideStackPopup(){
+  const b=document.getElementById('stackPopup');
+  if(b){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
+}
+function showStackPopup(s,ctx,cx,cy){
+  let box=document.getElementById('stackPopup');
+  if(!box){
+    box=document.createElement('div');
+    box.id='stackPopup';
+    box.className='ai-donut-popup';
+    box.setAttribute('role','tooltip');
+    document.body.appendChild(box);
+  }
+  const skin=popupSkin(s.color);
+  const title=document.createElement('strong');
+  title.textContent=currentUnit;
+  const row=document.createElement('div');
+  row.className='popup-value';
+  row.textContent=s.label+': '+shortRp(Math.abs(s.value))+' ('+pct(Math.max(0,s.value),ctx.total)+')';
+  const foot=document.createElement('div');
+  foot.className='popup-value';
+  foot.textContent=ctx.allVisible
+    ? ctx.totalLabel+': '+shortRp(ctx.total)+' (100,00%)'
+    : 'Total ditampilkan: '+shortRp(ctx.total);
+  box.replaceChildren(title,row,foot);
+  applyPopupSkin(box,skin);
+  placePopup(box,cx,cy);
+}
+/* Batang stack: persentase pop-up = nilai segmen ÷ total segmen yang tampil.
+   Legend bisa dicoret; segmen yang dicoret dikeluarkan dan batang disusun ulang dari segmen yang tampil. */
+const STACK_REG={};
+function stack(id,segs,totalLabel){
+  STACK_REG[id]={segs,totalLabel,hid:new Set()};
+  drawStack(id);
+}
+function drawStack(id){
+  const R=STACK_REG[id], box=$(id); if(!R||!box) return;
+  const vis=R.segs.filter(x=>!R.hid.has(x.label));
+  const total=vis.reduce((s,x)=>s+Math.max(0,x.value),0);
+  box.innerHTML=
+    `<div class="stack">${vis.map((x,i)=>`<div class="seg" data-i="${i}" style="width:${total?Math.max(0,x.value)/total*100:0}%;background:${x.color}"></div>`).join("")}</div>`+
+    `<div class="legend">${R.segs.map((x,i)=>`<span data-i="${i}" class="${R.hid.has(x.label)?'off':''}"><i style="background:${x.color}"></i>${x.label}</span>`).join("")}</div>`+
+    `<div class="leg-hint stack-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>`;
+  box._segs={vis,total,totalLabel:R.totalLabel,allVisible:R.hid.size===0};
+  if(!box._segHook){
+    box._segHook=true;
+    box.addEventListener('mousemove',e=>{
+      const seg=e.target.closest('.seg');
+      if(!seg||!box._segs){ hideStackPopup(); return; }
+      showStackPopup(box._segs.vis[+seg.dataset.i],box._segs,e.clientX+12,e.clientY-12);
+    });
+    box.addEventListener('mouseleave',hideStackPopup);
+    box.addEventListener('click',e=>{
+      const t=e.target.closest('.legend span[data-i]'); if(!t) return;
+      const x=R_of(id).segs[+t.dataset.i]; if(!x) return;
+      const r=R_of(id);
+      if(r.hid.has(x.label)) r.hid.delete(x.label);
+      else {
+        const rest=r.segs.filter(y=>y!==x && !r.hid.has(y.label)).reduce((s,y)=>s+Math.max(0,y.value),0);
+        if(rest<=0) return;       /* minimal satu segmen tetap tampil */
+        r.hid.add(x.label);
+      }
+      hideStackPopup();
+      drawStack(id);
+    });
+  }
+}
+function R_of(id){ return STACK_REG[id]; }
+
+/* ==========================================================
+   UNIT SELECTORS
+========================================================== */
+const SEL_IDS=["unitSelect","unitSelectAset","unitSelectEL","unitSelectAnalisis"];
+SEL_IDS.forEach(id=>{
+  $(id).innerHTML=UNIT_ORDER.map(u=>`<option value="${u}">${u}</option>`).join("");
+  $(id).value=currentUnit;
+  $(id).addEventListener("change",function(){
+    currentUnit=this.value;
+    SEL_IDS.forEach(o=>{ $(o).value=currentUnit; });
+    updateDashboard();
+  });
+});
+
+/* ==========================================================
+   SPEEDOMETER KARTU SKOR
+========================================================== */
+function speedometer(label,amount,reference,basis,cls){
+  const percent=pctN(amount,reference);
+  const max=Math.max(100,Math.ceil(percent/25)*25);
+  const fraction=Math.max(0,Math.min(1,percent/max));
+  const angle=Math.PI+Math.PI*fraction;
+  const x=80+52*Math.cos(angle), y=78+52*Math.sin(angle);
+  const color={teal:C.teal,gold:C.gold,green:C.green}[cls]||C.pln;
+  const pTxt=fmtPct(Math.max(-9999,Math.min(9999,percent)));
+  const ticks=[0,.25,.5,.75,1].map(t=>{
+    const a=Math.PI+Math.PI*t;
+    return `<line x1="${80+56*Math.cos(a)}" y1="${78+56*Math.sin(a)}" x2="${80+61*Math.cos(a)}" y2="${78+61*Math.sin(a)}" stroke="#8D9AAC" stroke-width="1"/>`;
+  }).join('');
+  return `<div class="card-gauge" data-amount="${amount}" data-reference="${reference}" data-percent="${percent}" data-max="${max}" data-angle="${angle*180/Math.PI}">
+    <svg viewBox="0 0 160 110" role="img" aria-label="Speedometer ${label}: ${pTxt}, ${basis}">
+      <title>${label}: ${pTxt}, ${basis}</title>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="#CED8E3" stroke-width="9" stroke-linecap="round"/>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="${fraction>0?'round':'butt'}" pathLength="100" stroke-dasharray="${fraction*100} 100"/>
+      ${ticks}
+      <line class="gauge-needle" x1="80" y1="78" x2="${x}" y2="${y}" stroke="${C.pln}" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="80" cy="78" r="4.5" fill="${C.pln}"/>
+      <text x="8" y="96" font-size="10" fill="#6B7280">0%</text>
+      <text x="153" y="96" text-anchor="end" font-size="10" fill="#6B7280">${max}%</text>
+      <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="${C.pln}">${pTxt}</text>
+    </svg>
+    <div class="gauge-basis">${basis}</div>
+  </div>`;
+}
+function setScore(key,amount,reference,basis){
+  const card=document.querySelector('.card[data-g="'+key+'"]'); if(!card) return;
+  const val=card.querySelector('.value'), lab=card.querySelector('.label');
+  if(!val||!lab) return;
+  let score=card.querySelector('.card-score');
+  if(!score){
+    score=document.createElement('div');
+    score.className='card-score';
+    card.insertBefore(score,val);
+  }
+  if(val.parentElement!==score) score.appendChild(val);
+  score.querySelectorAll('.card-gauge').forEach(g=>g.remove());
+  const cls=['teal','gold','green'].find(c=>card.classList.contains(c))||'';
+  score.insertAdjacentHTML('beforeend',speedometer(lab.textContent,amount,reference,basis,cls));
+}
+
+/* ==========================================================
+   ANALISIS & REKOMENDASI (dinamis mengikuti unit terpilih)
+========================================================== */
+function renderAnalysis(){
+  const u=currentUnit, d=data[u], isG=u==="GABUNGAN", rp=shortRp;
+  const nm=isG?"GABUNGAN":u;
+  const liab=d.liabPanjang+d.liabPendek;
+  const passiva=d.ekuitas+d.liabPanjang+d.liabPendek+d.antarSatuan;
+  const rasio=rasioLancar(d);
+  const hasAset=d.totalAset>0;
+  const ctx=isG?"Pada posisi GABUNGAN":`Pada ${u}`;
+  const kasRatio=d.liabPendek?d.kas/d.liabPendek:0;
+  const uj=valOf(LIAB_PENDEK[6].v,u), bp=valOf(LIAB_PENDEK[1].v,u), dtg=valOf(LIAB_PANJANG[0].v,u);
+  const pdTot=dtg+bp;
+
+  /* Peringkat unit pada suatu parameter (hanya nilai > 0) */
+  const rankTxt=key=>{
+    if(isG) return "";
+    const arr=UNITS.map(x=>({x,v:data[x][key]})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
+    const i=arr.findIndex(o=>o.x===u);
+    return i<0?"":` (peringkat ${i+1} dari ${arr.length} satuan)`;
+  };
+  const top3=[...UNITS].sort((a,b)=>data[b].piutangUsaha-data[a].piutangUsaha).slice(0,3).join(", ");
+  const negAas=UNITS.filter(x=>data[x].antarSatuan<0);
+  const unitNol=UNITS.filter(x=>data[x].totalAset===0);
+
+  $("findNote").textContent=`Temuan dari tab Ringkasan Eksekutif, Aset, serta Ekuitas & Liabilitas untuk ${nm}`;
+  $("recoNote").textContent=`Usulan tindak lanjut berdasarkan temuan di atas untuk ${nm}`;
+
+  const parts=[
+    {n:"Aset Tetap Netto",v:d.asetTetap},
+    {n:"Pekerjaan Dalam Pelaksanaan",v:d.pdp},
+    {n:"Properti Investasi",v:d.properti},
+    {n:"Aset Tidak Lancar Lain",v:d.asetTidakLancarLain},
+    {n:"Aset Lancar",v:d.asetLancar}
+  ].sort((a,b)=>b.v-a.v);
+  const top=parts[0];
+  const pp=[
+    {n:"Ekuitas",v:Math.abs(d.ekuitas)},
+    {n:"Akun Antar Satuan",v:d.antarSatuan},
+    {n:"Liabilitas Jangka Panjang",v:d.liabPanjang},
+    {n:"Liabilitas Jangka Pendek",v:d.liabPendek}
+  ].sort((a,b)=>b.v-a.v);
+
+  /* Callout ringkasan */
+  const callBlue = hasAset
+    ? `<b>Struktur aset ${nm} didominasi ${top.n}.</b> ${ctx} ${top.n} ${rp(top.v)} atau ${pct(top.v,d.totalAset)} dari Total Aset ${rp(d.totalAset)}.`
+    : `<b>${nm} tidak mencatat aset.</b> Struktur aset tidak dapat dianalisis, sehingga posisi hanya tercermin pada sisi pasiva.`;
+  const conc=[];
+  if(d.ekuitas<0) conc.push(`ekuitas defisit ${rp(d.ekuitas)}`);
+  if(d.liabPendek>0 && rasio<1) conc.push(`rasio lancar ${rasioTxt(rasio)}: aset lancar ${rp(d.asetLancar)} belum menutup liabilitas jangka pendek ${rp(d.liabPendek)}`);
+  const callRed = conc.length
+    ? `<b>Perhatian ${nm}:</b> ${conc.join("; ")}.`
+    : `<b>Posisi ${nm} relatif terjaga.</b> Ekuitas ${rp(d.ekuitas)}${d.liabPendek>0?`, rasio lancar ${rasioTxt(rasio)}`:", tanpa liabilitas jangka pendek"}.`;
+  $("calloutAnalisis").innerHTML=`<div class="callout blue">${callBlue}</div><div class="callout ${conc.length?"red":"teal"}">${callRed}</div>`;
+
+  /* Temuan utama (6 kartu) */
+  const f=[];
+  f.push(!hasAset
+    ? {c:"warn",t:"Tidak Ada Aset Tercatat",x:`${nm} tidak mencatat aset. Ekuitas ${rp(d.ekuitas)} dan liabilitas ${rp(liab)} tidak didukung aset di sisi aktiva.`}
+    : d.asetTetap>0
+      ? {c:pctN(d.asetTetap,d.totalAset)>=50?"ok":"warn",
+         t:top.n==="Aset Tetap Netto"?"Aset Tetap Netto Menjadi Komponen Dominan":"Aset Tetap Netto Bukan Komponen Dominan",
+         x:`Aset tetap netto ${rp(d.asetTetap)} atau ${pct(d.asetTetap,d.totalAset)} dari Total Aset ${rp(d.totalAset)}.${d.asetBruto>0?` Akumulasi penyusutan ${rp(-d.akumPenyusutan)} setara ${pct(-d.akumPenyusutan,d.asetBruto)} dari nilai bruto.`:""}`}
+      : {c:"warn",t:"Tanpa Aset Tetap Netto",x:`${nm} tidak memiliki aset tetap netto. Total aset ${rp(d.totalAset)} berasal dari komponen lain.`});
+
+  f.push(passiva>0
+    ? {c:pctN(d.antarSatuan,passiva)>40?"warn":"ok",
+       t:`Pendanaan Didominasi ${pp[0].n}`,
+       x:`Akun Antar Satuan ${rp(d.antarSatuan)} (${pct(d.antarSatuan,passiva)} dari total pasiva), Total Ekuitas ${rp(d.ekuitas)} (${pct(d.ekuitas,passiva)}), Liabilitas Jangka Panjang ${rp(d.liabPanjang)} (${pct(d.liabPanjang,passiva)}) dan Liabilitas Jangka Pendek ${rp(d.liabPendek)} (${pct(d.liabPendek,passiva)}).${pctN(d.antarSatuan,passiva)>40?" Aset unit dibiayai terutama melalui rekening antar satuan.":""}`}
+    : {c:"warn",t:"Tanpa Struktur Pasiva",x:`Total pasiva ${nm} nol.`});
+
+  f.push(d.asetLancar>0 && d.piutangUsaha>0
+    ? {c:pctN(d.piutangUsaha,d.asetLancar)>=80?"warn":"ok",
+       t:`Piutang Usaha ${pct(d.piutangUsaha,d.asetLancar)} dari Aset Lancar`,
+       x:`Piutang Usaha Netto ${rp(d.piutangUsaha)} atau ${pct(d.piutangUsaha,d.asetLancar)} dari Aset Lancar ${rp(d.asetLancar)}.${rankTxt("piutangUsaha")}${isG?` Tiga satuan dengan piutang terbesar: ${top3}.`:""}`}
+    : d.asetLancar>0
+      ? {c:"ok",t:"Tanpa Piutang Usaha",x:`${nm} tidak mencatat piutang usaha. Aset lancar ${rp(d.asetLancar)} terdiri dari komponen lain, termasuk persediaan ${rp(d.persediaan)}.`}
+      : {c:"warn",t:"Tanpa Aset Lancar",x:`${nm} tidak mencatat aset lancar maupun piutang usaha.`});
+
+  f.push(d.liabPendek>0 && d.kas===0
+    ? {c:"danger",t:"Tidak Ada Kas",x:`${nm} tidak mencatat kas dan setara kas, sementara liabilitas jangka pendek ${rp(d.liabPendek)}. Kewajiban jangka pendek hanya dapat dipenuhi dari penerimaan piutang dan pemindahan dana antar satuan.`}
+    : d.liabPendek>0 && kasRatio<0.01
+      ? {c:"danger",t:"Kas Hampir Nihil",x:`Kas dan setara kas hanya Rp${rupiah(d.kas)}, atau ${pct(d.kas,d.liabPendek)} dari liabilitas jangka pendek ${rp(d.liabPendek)}.`}
+      : d.kas>0
+        ? {c:"ok",t:"Kas Tersedia",x:`Kas dan setara kas Rp${rupiah(d.kas)}${d.liabPendek>0?`, atau ${pct(d.kas,d.liabPendek)} dari liabilitas jangka pendek`:""}.`}
+        : {c:"ok",t:"Tanpa Kewajiban Jangka Pendek",x:`${nm} tidak memiliki liabilitas jangka pendek yang perlu dibayar dari kas.`});
+
+  f.push(d.ekuitas<0
+    ? {c:"danger",t:"Ekuitas Defisit",x:`Ekuitas ${rp(d.ekuitas)} berada dalam kondisi defisit, atau ${pct(d.ekuitas,d.totalAset)} dari Total Aset. Saldo akun antar satuan ${rp(d.antarSatuan)} menunjukkan ketergantungan pada pendanaan dari satuan lain.`}
+    : {c:"ok",t:"Ekuitas Positif",x:`Ekuitas ${rp(d.ekuitas)} atau ${pct(d.ekuitas,d.totalAset)} dari Total Aset.${rankTxt("ekuitas")}`});
+
+  f.push(d.liabPendek===0
+    ? {c:"ok",t:"Tanpa Liabilitas Jangka Pendek",x:`${nm} tidak memiliki liabilitas jangka pendek, sehingga tidak ada risiko jatuh tempo jangka pendek.`}
+    : rasio<0.8
+      ? {c:"danger",t:"Rasio Lancar Rendah",x:`Rasio lancar ${rasioTxt(rasio)}: aset lancar ${rp(d.asetLancar)} belum menutup liabilitas jangka pendek ${rp(d.liabPendek)}.`}
+      : rasio<1
+        ? {c:"warn",t:"Rasio Lancar Di Bawah 1x",x:`Rasio lancar ${rasioTxt(rasio)}: aset lancar ${rp(d.asetLancar)} belum sepenuhnya menutup liabilitas jangka pendek ${rp(d.liabPendek)}.`}
+        : {c:"ok",t:"Likuiditas Memadai",x:`Rasio lancar ${rasioTxt(rasio)}: aset lancar ${rp(d.asetLancar)} menutup liabilitas jangka pendek ${rp(d.liabPendek)}.`});
+
+  $("insightGrid").innerHTML=f.map(o=>`<div class="ins ${o.c}"><div class="ins-title">${o.t}</div><div class="ins-text">${o.x}</div></div>`).join("");
+
+  /* Rekomendasi */
+  const rc=[];
+  rc.push(d.antarSatuan>0
+    ? {t:"Rekonsiliasi Antar Satuan",
+       x:isG
+         ? `Akun Antar Satuan GABUNGAN ${rp(d.antarSatuan)} setara ${pct(d.antarSatuan,passiva)} dari total pasiva dan belum tampak dieliminasi. Rekonsiliasi pasangan saldo per satuan, termasuk saldo negatif di ${negAas.join(", ")}, sebelum menyajikan posisi gabungan.`
+         : `Saldo akun antar satuan ${u} sebesar ${rp(d.antarSatuan)} perlu dicocokkan dengan pasangan saldo di satuan lawan transaksi agar selisih dapat dijelaskan dan dieliminasi pada posisi gabungan.`}
+    : {t:"Tidak Ada Saldo Antar Satuan",x:`Tidak ada saldo akun antar satuan pada ${nm}. Pastikan transaksi dari satuan lain yang mengarah ke unit ini juga sudah terkonfirmasi.`});
+
+  rc.push(d.ekuitas<0
+    ? {t:"Penyehatan Ekuitas",x:`Telaah penyebab defisit ${rp(d.ekuitas)} pada ${nm}, seperti akumulasi rugi, beban penyusutan, atau penurunan nilai aset, lalu susun opsi penyehatan termasuk penambahan modal atau penataan ulang pembiayaan antar satuan.`}
+    : {t:"Jaga Ekuitas Positif",x:`Ekuitas ${rp(d.ekuitas)} tercatat positif. Pertahankan dengan memantau laba atau rugi berjalan dan penurunan nilai aset setiap periode.`});
+
+  rc.push(d.liabPendek>0 && (rasio<1 || kasRatio<0.01)
+    ? {t:"Likuiditas & Kas",x:`Kas Rp${rupiah(d.kas)} sementara liabilitas jangka pendek ${rp(d.liabPendek)}. Susun proyeksi kas bulanan yang memetakan penerimaan piutang dan kewajiban jatuh tempo, serta tetapkan batas minimum rasio lancar${isG?" per satuan":""}.`}
+    : {t:"Pantau Rasio Lancar",x:`${d.liabPendek>0?`Rasio lancar ${rasioTxt(rasio)}.`:"Unit tidak memiliki liabilitas jangka pendek."} Pantau jatuh tempo kewajiban jangka pendek secara berkala.`});
+
+  rc.push(d.piutangUsaha>0
+    ? {t:"Penagihan Piutang",
+       x:isG
+         ? `Prioritaskan penagihan Piutang Usaha ${rp(d.piutangUsaha)} (${pct(d.piutangUsaha,d.asetLancar)} dari Aset Lancar). Fokus pada ${top3}, serta telaah umur piutang untuk mengidentifikasi piutang yang berisiko tidak tertagih.`
+         : `Prioritaskan penagihan Piutang Usaha ${u} ${rp(d.piutangUsaha)} (${pct(d.piutangUsaha,d.asetLancar)} dari Aset Lancar). Telaah umur piutang untuk mengidentifikasi piutang yang berisiko tidak tertagih.`}
+    : {t:"Fokus pada Aset Lancar Lain",x:`${nm} tidak mencatat piutang usaha. Pantau piutang lain jangka pendek ${rp(d.piutangLainPendek)} dan persediaan ${rp(d.persediaan)} sebagai sumber likuiditas.`});
+
+  rc.push(uj+pdTot>0
+    ? {t:"Kewajiban Pelanggan & Non-Kas",x:`Uang jaminan langganan ${rp(uj)}${d.liabPendek>0?` (${pct(uj,d.liabPendek)} dari liabilitas jangka pendek)`:""} dan pendapatan ditangguhkan ${rp(pdTot)}. Cocokkan saldo uang jaminan dengan data pelanggan aktif dan tinjau kewajiban pengembalian sesuai ketentuan tarif yang berlaku, terutama bagi pelanggan yang berhenti berlangganan.`}
+    : {t:"Tidak Ada Kewajiban Pelanggan",x:`${nm} tidak mencatat uang jaminan langganan maupun pendapatan ditangguhkan.`});
+
+  rc.push(d.asetTetap>0 && d.asetBruto>0
+    ? {t:"Utilisasi Aset Tetap",x:`Aset tetap netto ${rp(d.asetTetap)} dengan akumulasi penyusutan ${pct(-d.akumPenyusutan,d.asetBruto)} dari nilai bruto. Pantau utilisasi aset, terutama yang mendekati akhir umur ekonomis, dan pastikan rencana pemeliharaan tersedia.`}
+    : {t:"Pengendalian Aset Tidak Lancar Lain",x:`${nm} tidak memiliki aset tetap netto. Pantau aset tidak lancar lain ${rp(d.asetTidakLancarLain)} dan pastikan penilaiannya sesuai kebijakan.`});
+
+  /* ---- Rekomendasi tambahan berdasarkan analisis data ---- */
+  const ulain=valOf(LIAB_PENDEK[4].v,u), uusaha=valOf(LIAB_PENDEK[0].v,u);
+  const negItems=[...LIAB_PANJANG,...LIAB_PENDEK].filter(o=>valOf(o.v,u)<0).map(o=>o.label);
+
+  if(d.antarSatuan>0 && passiva>0 && pctN(d.antarSatuan,passiva)>40)
+    rc.push({t:"Strategi Pendanaan Antar Satuan",x:`Akun antar satuan ${rp(d.antarSatuan)} setara ${pct(d.antarSatuan,passiva)} dari total pasiva${isG?`, melampaui ekuitas ${rp(d.ekuitas)}`:""}. Susun rencana penyelesaian jangka menengah, misalnya penyetoran modal atau konversi saldo, agar ketergantungan pada pendanaan antar satuan menurun.`});
+
+  if(!isG && d.antarSatuan<0)
+    rc.push({t:"Validasi Saldo Antar Satuan Negatif",x:`Akun antar satuan ${nm} bersaldo negatif ${rp(d.antarSatuan)}, yang berarti kewajiban antar satuan tercatat sebagai piutang. Konfirmasi pasangan saldo dengan satuan lawan transaksi dan reklasifikasi bila terdapat salah pemetaan.`});
+
+  if(d.pdp>0)
+    rc.push({t:"Percepatan Kapitalisasi PDP",x:`PDP ${rp(d.pdp)} atau ${pct(d.pdp,d.totalAset)} dari Total Aset belum menjadi aset tetap yang disusutkan. Tinjau umur dan status penyelesaian tiap proyek, lalu kapitalisasi proyek yang sudah beroperasi agar penyusutan dan nilai aset tetap tercatat tepat waktu.`});
+
+  if(dtg>0 && d.liabPanjang>0)
+    rc.push({t:"Pengakuan Pendapatan Ditangguhkan",x:`Pendapatan ditangguhkan jangka panjang ${rp(dtg)} atau ${pct(dtg,d.liabPanjang)} dari liabilitas jangka panjang${d.ekuitas<0?"":` dan ${pct(dtg,d.ekuitas)} dari ekuitas`}. Pastikan jadwal amortisasi sejalan dengan umur manfaat aset sambungan dan bagian yang jatuh tempo dalam 12 bulan direklasifikasi ke jangka pendek.`});
+
+  if(d.persediaan>0)
+    rc.push({t:"Pengelolaan Persediaan",x:`Persediaan ${rp(d.persediaan)}${d.asetLancar>0?` atau ${pct(d.persediaan,d.asetLancar)} dari Aset Lancar`:""}. Lakukan stock opname berkala, identifikasi persediaan usang atau bergerak lambat, dan sesuaikan tingkat persediaan dengan kebutuhan operasional${pctN(d.persediaan,d.asetLancar)>=50?", karena persediaan menjadi komponen utama aset lancar":""}.`});
+
+  if(uusaha+ulain>0 && d.liabPendek>0)
+    rc.push({t:"Pengendalian Utang Usaha & Utang Lain-lain",x:`Utang usaha ${rp(uusaha)} dan utang lain-lain ${rp(ulain)} mencakup ${pct(uusaha+ulain,d.liabPendek)} dari liabilitas jangka pendek. Telusuri rincian dan jatuh tempo, terutama utang lain-lain yang bersifat umum, agar kewajiban dapat diklasifikasikan dan dijadwalkan pembayarannya${d.kas===0?", mengingat tidak ada kas tercatat":""}.`});
+
+  if(d.properti>0)
+    rc.push({t:"Pemanfaatan Properti Investasi",x:`Properti investasi ${rp(d.properti)} (${pct(d.properti,d.totalAset)} dari Total Aset). Tinjau status pemanfaatan, pendapatan sewa, dan kewajaran nilai wajarnya, serta tentukan apakah aset yang tidak produktif perlu dialihfungsikan atau dilepas.`});
+
+  if(isG){
+    rc.push({t:"Validasi Kualitas Data",x:`${unitNol.join(", ")} tidak mencatat aset meski memiliki saldo ekuitas dan antar satuan. ${negAas.join(", ")} memiliki akun antar satuan bersaldo negatif. Biaya dibayar dimuka DEMAK Rp42.350.003 belum terefleksi pada total aset lancar unit, dan baris "5" pada sumber Excel perlu dibersihkan. Telusuri seluruh temuan ini sebelum posisi gabungan dijadikan dasar keputusan.`});
+  } else if(!hasAset && (d.ekuitas!==0 || d.antarSatuan!==0)){
+    rc.push({t:"Validasi Pemetaan Saldo",x:`${nm} tidak mencatat aset, namun memiliki ekuitas ${rp(d.ekuitas)} dan akun antar satuan ${rp(d.antarSatuan)}. Pastikan aset unit ini tidak tercatat di satuan lain dan pemetaan saldo sudah sesuai struktur organisasi.`});
+  } else if(negItems.length){
+    rc.push({t:"Validasi Saldo Negatif",x:`Terdapat saldo negatif pada pos liabilitas ${nm}: ${negItems.join(", ")}. Telusuri apakah ini koreksi yang sah atau salah pencatatan antar satuan, lalu reklasifikasi bila perlu.`});
+  }
+
+  $("recoGrid").innerHTML=rc.map((o,i)=>`<div class="reco-card"><div class="k">Rekomendasi ${i+1} · ${o.t}</div><p>${o.x}</p></div>`).join("");
+}
+
+/* ==========================================================
+   DYNAMIC UPDATE (per unit)
+========================================================== */
+const SN=n=>n.replace("UP3 ","");
+
+function updateDashboard(){
+  const u=currentUnit, d=data[u];
+  const liabTotal=d.liabPanjang+d.liabPendek;
+  const passiva=d.ekuitas+d.liabPanjang+d.liabPendek+d.antarSatuan;
+  const SEL=u==="GABUNGAN"?null:SN(u);
+
+  /* Kartu skor overview */
+  $("kpiAssets").textContent=shortRp(d.totalAset);
+  $("kpiUnit").textContent=u;
+  $("kpiEquity").textContent=shortRp(d.ekuitas);
+  $("kpiLiab").textContent=shortRp(liabTotal);
+  $("kpiInter").textContent=shortRp(d.antarSatuan);
+  setScore("ov-aset",d.totalAset,d.totalAset,"Dari Total Aset");
+  setScore("ov-ekuitas",d.ekuitas,d.totalAset,"Dari Total Aset");
+  setScore("ov-liab",liabTotal,d.totalAset,"Dari Total Aset");
+  setScore("ov-inter",d.antarSatuan,d.totalAset,"Dari Total Aset");
+
+  /* Kartu skor tab Aset */
+  $("asKpiFixed").textContent=shortRp(d.asetTetap);
+  $("asKpiPdp").textContent=shortRp(d.pdp);
+  $("asKpiCurrent").textContent=shortRp(d.asetLancar);
+  $("asKpiReceivable").textContent=shortRp(d.piutangUsaha);
+  setScore("as-fixed",d.asetTetap,d.totalAset,"Dari Total Aset");
+  setScore("as-pdp",d.pdp,d.totalAset,"Dari Total Aset");
+  setScore("as-lancar",d.asetLancar,d.totalAset,"Dari Total Aset");
+  setScore("as-piutang",d.piutangUsaha,d.asetLancar,"Dari Aset Lancar");
+
+  /* Infografis stack (urut besar → kecil) */
+  const lainnya=d.totalAset-d.asetTetap-d.pdp-d.asetLancar;
+  stack("stackAktiva",sortDesc([
+    {label:"Aset Tetap Netto",value:d.asetTetap,color:C.pln},
+    {label:"PDP",value:d.pdp,color:C.gold},
+    {label:"Aset Lancar",value:d.asetLancar,color:C.teal},
+    {label:"Lainnya",value:lainnya,color:"#B9C6D6"}
+  ]),"Total Aktiva");
+  stack("stackPasiva",sortDesc([
+    {label:d.ekuitas<0?"Ekuitas (defisit)":"Ekuitas",value:Math.abs(d.ekuitas),color:C.red},
+    {label:"Antar Satuan",value:d.antarSatuan,color:C.gold},
+    {label:"Liab. Jk. Panjang",value:d.liabPanjang,color:C.pln2},
+    {label:"Liab. Jk. Pendek",value:d.liabPendek,color:C.teal}
+  ]),"Total Pasiva");
+
+  /* Ringkasan aset (aktiva) — baris diurutkan dari nilai terbesar */
+  const aktivaRows=sortDesc([
+    {label:"Aset Tetap Netto",value:d.asetTetap},
+    {label:"Pekerjaan Dalam Pelaksanaan",value:d.pdp},
+    {label:"Aset Lancar",value:d.asetLancar},
+    {label:"Aset Tidak Lancar Lain",value:d.asetTidakLancarLain}
+  ]);
+  $("overviewTable").innerHTML=`
+    <tr class="total"><td>TOTAL ASET</td><td>${rupiah(d.totalAset)}</td><td>100%</td></tr>`+
+    aktivaRows.map(r=>`<tr><td>${r.label}</td><td>${rupiah(r.value)}</td><td>${pct(r.value,d.totalAset)}</td></tr>`).join("");
+
+  /* Ringkasan pasiva (ekuitas & liabilitas) — baris diurutkan dari nilai terbesar */
+  const pasivaRows=sortDesc([
+    {label:"Total Ekuitas",value:d.ekuitas},
+    {label:"Akun Antar Satuan Administrasi",value:d.antarSatuan},
+    {label:"Liabilitas Jangka Panjang",value:d.liabPanjang},
+    {label:"Liabilitas Jangka Pendek",value:d.liabPendek}
+  ]);
+  $("pasivaTable").innerHTML=`
+    <tr class="total"><td>TOTAL PASIVA</td><td>${rupiah(passiva)}</td><td>100%</td></tr>`+
+    pasivaRows.map(r=>`<tr><td>${r.label}</td><td>${rupiah(r.value)}</td><td>${pct(r.value,passiva)}</td></tr>`).join("");
+
+  /* Donut overview (urut besar → kecil) */
+  const ovAset=sortDesc([
+    {label:"Aset Tetap Netto",value:Math.max(0,d.asetTetap),color:C.pln},
+    {label:"Pekerjaan Dalam Pelaksanaan",value:Math.max(0,d.pdp),color:C.gold},
+    {label:"Aset Lancar",value:Math.max(0,d.asetLancar),color:C.teal},
+    {label:"Lainnya",value:Math.max(0,lainnya),color:"#B9C6D6"}
+  ]);
+  doughnut("overviewAssetChart",ovAset.map(x=>x.label),ovAset.map(x=>x.value),ovAset.map(x=>x.color),
+    {title:"Total Aset",value:shortRp(d.totalAset)});
+
+  const pasivaParts=sortDesc([
+    {label:d.ekuitas<0?"Ekuitas (Defisit)":"Ekuitas",value:Math.abs(d.ekuitas),color:C.red},
+    {label:"Antar Satuan Administrasi",value:d.antarSatuan,color:C.gold},
+    {label:"Liabilitas Jangka Panjang",value:d.liabPanjang,color:C.pln2},
+    {label:"Liabilitas Jangka Pendek",value:d.liabPendek,color:C.teal}
+  ]);
+  const pasivaLabels=pasivaParts.map(x=>x.label);
+  const pasivaVals=pasivaParts.map(x=>x.value);
+  const pasivaCols=pasivaParts.map(x=>x.color);
+  doughnut("overviewELChart",pasivaLabels,pasivaVals,pasivaCols,
+    {title:"Total Ekuitas & Liabilitas",value:shortRp(passiva)});
+
+  /* Struktur aset: donut + batang (urut besar → kecil) */
+  const asetParts=sortDesc([
+    {label:"Aset Tetap Netto",value:d.asetTetap,color:C.pln},
+    {label:"PDP",value:d.pdp,color:C.gold},
+    {label:"Properti Investasi",value:d.properti,color:C.blue},
+    {label:"Aset Tidak Lancar Lain",value:d.asetTidakLancarLain,color:C.purple},
+    {label:"Aset Lancar",value:d.asetLancar,color:C.teal}
+  ].filter(x=>x.value>0));
+  doughnut("asetStructChart",
+    asetParts.map(x=>x.label),
+    asetParts.map(x=>x.value),
+    asetParts.map(x=>x.color),
+    {title:"Total Aset",value:shortRp(d.totalAset)});
+  bar("asetBarChart",
+    asetParts.map(x=>x.label),
+    asetParts.map(x=>x.value),
+    {colors:asetParts.map(x=>x.color),fmt:shortRp});
+
+  /* Kartu skor tab Ekuitas & Liabilitas */
+  $("elEquity").textContent=shortRp(d.ekuitas);
+  $("elInter").textContent=shortRp(d.antarSatuan);
+  $("elLong").textContent=shortRp(d.liabPanjang);
+  $("elShort").textContent=shortRp(d.liabPendek);
+  setScore("el-ekuitas",d.ekuitas,d.totalAset,"Dari Total Aset");
+  setScore("el-inter",d.antarSatuan,d.totalAset,"Dari Total Aset");
+  setScore("el-ljp",d.liabPanjang,d.totalAset,"Dari Total Aset");
+  setScore("el-ljk",d.liabPendek,d.totalAset,"Dari Total Aset");
+
+  doughnut("elStructureChart",pasivaLabels,pasivaVals,pasivaCols,
+    {title:"Total Ekuitas & Liabilitas",value:shortRp(passiva)});
+
+  /* Perbandingan sumber pendanaan: urut besar → kecil */
+  bar("elBarChart",pasivaParts.map(x=>x.label.replace(" Administrasi","").replace("Liabilitas","Liab.").replace(" Jangka"," Jk.")),pasivaParts.map(x=>x.value),{colors:pasivaCols,fmt:shortRp});
+
+  /* Per-unit: tab Aset */
+  const rowsBy=(fn,color)=>UNITS.map(un=>({label:SN(un),value:fn(data[un]),color})).sort((a,b)=>b.value-a.value);
+  hbar("unitAssetChart",rowsBy(x=>x.totalAset,BLACK),SEL);
+  hbar("srcFixed",rowsBy(x=>x.asetTetap,C.pln),SEL);
+  hbar("srcPdp",rowsBy(x=>x.pdp,C.gold),SEL);
+  hbar("srcProp",rowsBy(x=>x.properti,C.blue),SEL);
+  hbar("srcNca",rowsBy(x=>x.asetTidakLancarLain,C.purple),SEL);
+  hbar("srcCurrent",rowsBy(x=>x.asetLancar,C.teal),SEL);
+  hbar("receivableUnitChart",rowsBy(x=>x.piutangUsaha,C.teal2),SEL);
+
+  /* Per-unit: tab Ekuitas & Liabilitas */
+  hbar("pasivaUnitChart",rowsBy(x=>x.ekuitas+x.antarSatuan+x.liabPanjang+x.liabPendek,BLACK),SEL);
+  hbar("eqUnitChart",rowsBy(x=>x.ekuitas,C.red),SEL);
+  hbar("interUnitChart",rowsBy(x=>x.antarSatuan,C.gold),SEL);
+  hbar("ljpUnitChart",rowsBy(x=>x.liabPanjang,C.pln2),SEL);
+  hbar("ljkUnitChart",rowsBy(x=>x.liabPendek,C.teal),SEL);
+
+  /* Rincian liabilitas: seluruh item, urut besar → kecil */
+  const liabItems=list=>list
+    .map((it,i)=>({label:it.label.replace(" - Biaya Penyambungan (BP)"," (BP)"),value:valOf(it.v,currentUnit),color:chartColors[i%chartColors.length]}))
+    .sort((a,b)=>b.value-a.value);
+  hbar("liabPanjangChart",liabItems(LIAB_PANJANG),null);
+  hbar("liabPendekChart",liabItems(LIAB_PENDEK),null);
+
+  renderAnalysis();
+}
+
+/* ==========================================================
+   STATIC CHARTS & RANKINGS (tidak berubah per unit)
+========================================================== */
+function renderStatic(){
+  const label=n=>n.replace("UP3 ","");
+
+  /* Insight unit teratas */
+  const rankedAssets=UNITS.map(u=>({unit:u,value:data[u].totalAset})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+  const topA=rankedAssets[0];
+  const topE=UNITS.map(u=>({unit:u,value:data[u].ekuitas})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value)[0];
+  $("insightTopAsset").innerHTML=`<div class="callout blue"><b>${topA.unit}</b> merupakan unit dengan Total Aset terbesar, yaitu <b>${shortRp(topA.value)}</b>.</div>`;
+  $("insightTopEquity").innerHTML=`<div class="callout teal"><b>${topE.unit}</b> memiliki Ekuitas positif terbesar, yaitu <b>${shortRp(topE.value)}</b>.</div>`;
+
+  /* Rasio table (urut Total Aset) */
+  const ratioUnits=UNITS.filter(u=>data[u].totalAset>0).sort((a,b)=>data[b].totalAset-data[a].totalAset);
+  $("ratioTable").innerHTML=ratioUnits.map(u=>{
+    const d=data[u], r=rasioLancar(d);
+    let badge;
+    if(d.ekuitas<0) badge=`<span class="badge red">EKUITAS DEFISIT</span>`;
+    else if(r<0.8)  badge=`<span class="badge gold">RASIO LANCAR &lt; 0,8x</span>`;
+    else            badge=`<span class="badge green">WAJAR</span>`;
+    return `<tr>
+      <td>${u}</td>
+      <td>${rupiah(d.totalAset)}</td>
+      <td>${pct(d.asetTetap,d.totalAset)}</td>
+      <td>${d.asetLancar?pct(d.piutangUsaha,d.asetLancar):"-"}</td>
+      <td>${pct(d.ekuitas,d.totalAset)}</td>
+      <td>${rasioTxt(r)}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join("");
+
+  /* Rasio lancar chart */
+  const rasioUnits=UNITS.filter(u=>data[u].totalAset>0).sort((a,b)=>rasioLancar(data[b])-rasioLancar(data[a]));
+  bar("rasioChart",rasioUnits.map(u=>label(u)),rasioUnits.map(u=>rasioLancar(data[u])),{
+    colors:rasioUnits.map(u=>{const d=data[u];return d.ekuitas<0?C.red:rasioLancar(d)<0.8?C.gold:C.teal;}),
+    fmt:x=>rasioTxt(x),
+    share:false,
+    legGroups:[
+      {label:"Wajar",color:C.teal},
+      {label:"Rasio < 0,8x",color:C.gold},
+      {label:"Ekuitas defisit",color:C.red}
+    ]
+  });
+}
+
+/* ==========================================================
+   SORTABLE TABLES (baris total tetap di bawah)
+========================================================== */
+function makeTableSortable(table){
+  const headers=table.querySelectorAll('thead th');
+  headers.forEach((th,col)=>{
+    th.title='Klik untuk mengurutkan';
+    const ic=document.createElement('span');
+    ic.className='sort-ic';
+    ic.textContent='↕';
+    th.appendChild(ic);
+    th.addEventListener('click',()=>{
+      const tbody=table.tBodies[0];
+      const all=Array.from(tbody.rows);
+      const totals=all.filter(r=>r.classList.contains('total'));
+      const rows=all.filter(r=>!r.classList.contains('total'));
+      const dir=th.dataset.sortDir==='asc'?'desc':'asc';
+      headers.forEach(h=>{
+        delete h.dataset.sortDir;
+        h.classList.remove('sort-asc','sort-desc');
+        const s=h.querySelector('.sort-ic'); if(s) s.textContent='↕';
+      });
+      th.dataset.sortDir=dir;
+      th.classList.add(dir==='asc'?'sort-asc':'sort-desc');
+      th.querySelector('.sort-ic').textContent=dir==='asc'?'↑':'↓';
+      const parse=row=>{
+        const cell=row.cells[col]; if(!cell) return '';
+        const t=cell.textContent.trim();
+        const n=parseFloat(t.replace(/\./g,'').replace(/,/g,'.').replace(/%/g,'').replace(/[()]/g,'').replace(/x$/,''));
+        return Number.isNaN(n)?t.toLowerCase():n;
+      };
+      rows.sort((a,b)=>{
+        const av=parse(a), bv=parse(b);
+        if(typeof av==='number' && typeof bv==='number') return dir==='asc'?av-bv:bv-av;
+        return dir==='asc'?String(av).localeCompare(String(bv),'id'):String(bv).localeCompare(String(av),'id');
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+      totals.forEach(r=>tbody.appendChild(r));
+    });
+  });
+}
+
+/* ==========================================================
+   TAB & POSISI SCROLL
+   - Buka halaman baru (termasuk setelah window ditutup / tombol back):
+     tab paling kiri, scroll dari atas.
+   - Refresh: tetap di tab aktif dan posisi scroll terakhir.
+   - Pindah tab: tab tujuan tampil dari bagian atas.
+   Disimpan di sessionStorage (hilang saat tab/window browser ditutup).
+========================================================== */
+const TAB_KEY='neracaUnit.activeTab';
+const SCROLL_KEY='neracaUnit.scrollY';
+const tabBtns=document.querySelectorAll('.tab[data-tab]');
+
+function storeSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+function storeGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+
+function activateTab(name){
+  const btn=document.querySelector('.tab[data-tab="'+name+'"]');
+  const panel=document.getElementById(name);
+  if(!btn || !panel) return false;
+  tabBtns.forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  panel.classList.add('active');
+  setTimeout(()=>Object.values(charts).forEach(c=>c && c.resize()),100);
+  return true;
+}
+
+tabBtns.forEach(btn=>{
+  btn.addEventListener('click',function(){
+    activateTab(this.dataset.tab);
+    storeSet(TAB_KEY,this.dataset.tab);
+    storeSet(SCROLL_KEY,'0');
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+});
+
+let saveScrollTimer=null;
+window.addEventListener('scroll',function(){
+  clearTimeout(saveScrollTimer);
+  saveScrollTimer=setTimeout(()=>storeSet(SCROLL_KEY,String(Math.round(window.scrollY))),120);
+},{passive:true});
+
+(function restoreOnReload(){
+  let isReload=false;
+  try{
+    const nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if(nav) isReload=nav.type==='reload';
+    else if(performance.navigation) isReload=performance.navigation.type===1;
+  }catch(e){}
+  if(!isReload) return;
+  const saved=storeGet(TAB_KEY);
+  const y=parseInt(storeGet(SCROLL_KEY)||'0',10)||0;
+  if(saved) activateTab(saved);
+  requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));
+  setTimeout(()=>window.scrollTo({top:y,behavior:'auto'}),250);
+})();
+
+/* ==========================================================
+   INIT
+========================================================== */
+/* Isi semua drop menu "Urutkan" dan pasang perilakunya */
+document.querySelectorAll('.chart-toolbar select[data-chart]').forEach(sel=>{
+  sel.innerHTML=SORT_OPTS;
+  sel.value='all';
+  sel.addEventListener('change',()=>{
+    const id=sel.dataset.chart;
+    if(sel.value==='all'){
+      if(LEGHIDE[id]) LEGHIDE[id].clear();
+      SORT_MODE[id]='all';
+    } else if(sel.value!=='custom'){
+      SORT_MODE[id]=sel.value;
+    } else return;
+    if(BAR_REG[id]) drawBar(id);
+    if(HB_REG[id]) drawHbar(id);
+  });
+});
+
+/* Tinggi area grafik "Rincian Liabilitas" proporsional dengan jumlah item */
+(function tightLiabHeights(){
+  const BAND=(460-57)/UNITS.length, SLACK=57;
+  [["liabPanjangChart",LIAB_PANJANG],["liabPendekChart",LIAB_PENDEK]].forEach(([cid,list])=>{
+    const cv=$(cid); if(!cv||!cv.parentElement) return;
+    cv.parentElement.style.height=Math.round(list.length*BAND+SLACK)+"px";
+  });
+})();
+
+renderStatic();
+updateDashboard();
+makeTableSortable(document.getElementById('ratioTableEl'));
+document.querySelectorAll('.table-wrap > table').forEach(t=>{
+  if(t.id!=='ratioTableEl') makeTableSortable(t);
+});
+</script>
+</body>
+</html>

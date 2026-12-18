@@ -194,6 +194,11 @@
         color: var(--navy-d);
         margin: 0 0 14px;
       }
+      .intro {
+        color: #41526B;
+        margin-bottom: 14px;
+        max-width: 1100px;
+      }
 
       /* KPI */
       .cards {
@@ -203,7 +208,7 @@
         margin: 20px 0;
       }
       .card {
-        background: #E8EEF5;
+        background: rgba(227,167,27,.3);
         border: 1px solid var(--line);
         border-top: 3px solid var(--navy);
         border-radius: 4px;
@@ -212,27 +217,27 @@
         box-shadow: 0 1px 4px rgba(11,46,79,.03);
       }
       .card.teal {
-        background: #E3F1F0;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--teal);
       }
       .card.gold {
-        background: #F8F1DC;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--gold);
       }
       .card.green {
-        background: #E4F1EA;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--green);
       }
       .card.st-ok {
-        background: #E4F1EA;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--green);
       }
       .card.st-warn {
-        background: #F8F1DC;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--gold);
       }
       .card.st-bad {
-        background: #F6E3E0;
+        background: rgba(227,167,27,.3);
         border-top-color: var(--red);
       }
       .card-score {
@@ -585,6 +590,48 @@
         line-height: 1.55;
       }
 
+      /* KONTEKS ISU STRATEGIS (mengacu anggaran-investasi.html) */
+      .ctx-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 14px;
+        margin: 14px 0 18px;
+      }
+      .ctx-card {
+        background: rgba(227,167,27,.3);
+        border: 1px solid #E3A71B;
+        border-top: 3px solid #C98F0B;
+        border-radius: 4px;
+        padding: 16px 18px;
+        color: var(--navy-d);
+      }
+      .ctx-card .k {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #7A5A06;
+        font-weight: 700;
+      }
+      .ctx-card h4 {
+        margin: 6px 0 8px;
+        font-family: Arial,serif;
+        font-size: 16px;
+        color: var(--navy-d);
+      }
+      .ctx-card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #20304A;
+      }
+      .ctx-card li {
+        margin-bottom: 5px;
+      }
+      @media(max-width:850px){
+        .ctx-grid{grid-template-columns:1fr}
+      }
+
       /* CALLOUT */
       .callout {
         padding: 15px 18px;
@@ -741,6 +788,9 @@
         .metabar strong {
           font-size: 17px;
           overflow-wrap: anywhere;
+        }
+        .ctx-grid {
+          grid-template-columns: 1fr;
         }
       }
       @media (max-width:380px) {
@@ -1097,6 +1147,41 @@
             <div class="section-note">Temuan dari tab Overview dan BPP Per Unit, diturunkan langsung dari data sumber</div>
             <div class="rule"></div>
           </div>
+
+          <!-- Konteks Isu Strategis: kartu skor berada di bagian paling atas Temuan Utama -->
+          <h3 class="sub-title" style="margin-top:6px">Konteks Isu Strategis Lokal, Nasional, dan Global</h3>
+          <p class="intro">Isu-isu berikut menjadi latar belakang temuan di bawah. Hubungannya dengan data ditunjukkan pada setiap poin.</p>
+          <div class="ctx-grid">
+            <div class="ctx-card">
+              <div class="k">Lokal</div>
+              <h4>Wilayah Kerja UID Jawa Tengah</h4>
+              <ul>
+                <li>Biaya dan energi terpusat di SMG, KDS, SKA, dan TGL, sehingga efisiensi di keempat unit ini paling menentukan BPP gabungan.</li>
+                <li>Beban Pinjaman Rp474,18 M tercatat seluruhnya di KD, sehingga keputusan pendanaan proyek lokal langsung memengaruhi tampilan BPP unit.</li>
+                <li>Pertumbuhan kebutuhan listrik dan beban industri di Jawa Tengah menuntut pasokan stabil dengan biaya pembelian yang terkendali.</li>
+              </ul>
+            </div>
+            <div class="ctx-card">
+              <div class="k">Nasional</div>
+              <h4>Tarif, Bauran Pembangkit, dan Bahan Bakar</h4>
+              <ul>
+                <li>Kebijakan tarif tenaga listrik dan penetapan BPP nasional menjadi acuan penerimaan; BPP yang naik lebih cepat dari tarif memperbesar tekanan kompensasi.</li>
+                <li>Target EBT dalam RUPTL dan rencana pensiun PLTU akan menggeser komposisi pembelian IPP dan PSA dalam beberapa tahun ke depan.</li>
+                <li>Ketentuan harga dan pasokan batu bara domestik memengaruhi biaya bahan bakar pembangkit yang tercermin pada komponen PSA.</li>
+              </ul>
+            </div>
+            <div class="ctx-card">
+              <div class="k">Global</div>
+              <h4>Harga Energi, Kurs, dan Transisi Energi</h4>
+              <ul>
+                <li>Harga batu bara dan gas dunia yang fluktuatif berpengaruh langsung pada biaya pembelian listrik dari pembangkit swasta (PSA).</li>
+                <li>Pelemahan kurs rupiah terhadap dolar AS meningkatkan nilai pembayaran kontrak yang berbasis komponen impor.</li>
+                <li>Tren transisi energi global mendorong investasi pembangkit rendah karbon yang dapat mengubah struktur biaya pasokan jangka menengah.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout red"><b>Catatan Verifikasi:</b> Poin-poin konteks di atas merupakan kerangka umum dan belum diverifikasi dengan berita atau kebijakan terbaru. Sebelum dipakai dalam paparan resmi, perlu dicek ulang ke sumber yang berlaku pada periode laporan.</div>
+
           <div class="insight-grid">
             <div class="ins ok">
               <div class="ins-title">Rekonsiliasi Total Terkunci</div>
@@ -1209,7 +1294,7 @@
         <div class="section">
           <div class="section-head">
             <h2 class="section-title"><span class="num">04</span>Rekomendasi</h2>
-            <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas, dikaitkan dengan konteks nasional, regional, dan global</div>
+            <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas, dikaitkan dengan konteks isu strategis lokal, nasional, dan global</div>
             <div class="rule"></div>
           </div>
           <div class="reco">
