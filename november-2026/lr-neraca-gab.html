@@ -879,6 +879,27 @@
         print-color-adjust: exact;
       }
     }
+
+    /* HOVER LEGEND: latar sewarna simbol (opacity 30%), tanpa outline; simbol tetap, teks menjadi kontras */
+    .ai-donut-legend button,
+    .leg span {
+      border-radius: 3px;
+      transition: background-color .2s, color .2s, opacity .2s;
+    }
+    .leg span {
+      padding: 2px 6px;
+    }
+    .ai-donut-legend button:hover,
+    .leg span:hover {
+      background: color-mix(in srgb, var(--c, #0B2E4F) 30%, transparent);
+      color: #081E36;
+      outline: none;
+      box-shadow: none;
+    }
+    .ai-donut-legend button:hover i,
+    .leg span:hover i {
+      box-shadow: none;
+    }
   </style>
 </head>
 <body>
@@ -1890,7 +1911,7 @@
       charts[canvasId] = ch;
       ch._donut = { legend: legendId, metric: cfg.metric, basis: cfg.basis, total, colors };
       const legEl = document.getElementById(legendId);
-      legEl.innerHTML = labels.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${colors[i]}"></i><span>${t}</span></button>`).join('');
+      legEl.innerHTML = labels.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="true" style="--c:${colors[i]}"><i style="background:${colors[i]}"></i><span>${t}</span></button>`).join('');
       legEl.onclick = e => {
         const button = e.target.closest('button[data-i]');
         if (!button) return;
@@ -1997,13 +2018,13 @@
         ? hatchCss(devColors[0])
         : devColors.map((k, i) => `${hatchCss(k)} ${i === 0 ? 'left' : 'right'} / 50% 100% no-repeat`).join(',');
       const series = [
-        { label: 's.d. 30-Nov-26', css: solid },
-        { label: 's.d. 30-Nov-25', css: soft }
+        { label: 's.d. 30-Nov-26', css: solid, hex: solid },
+        { label: 's.d. 30-Nov-25', css: soft, hex: mode === 'gold' ? C.gold : C.pln }
       ];
-      if (gap) series.push({ label: 'Deviasi (Rp)', css: devSwatch });
+      if (gap) series.push({ label: 'Deviasi (Rp)', css: devSwatch, hex: devColors.length === 1 ? devColors[0] : C.grey });
       let vis = series.map(() => true);
       const drawLegend = () => {
-        legEl.innerHTML = series.map((x, i) => `<span data-i="${i}" class="${vis[i] ? '' : 'off'}"><i style="background:${x.css}"></i>${x.label}</span>`).join('');
+        legEl.innerHTML = series.map((x, i) => `<span data-i="${i}" class="${vis[i] ? '' : 'off'}" style="--c:${x.hex}"><i style="background:${x.css}"></i>${x.label}</span>`).join('');
       };
       /* batang selisih: arsiran tebal berwarna hijau/merah menurut aturan di atas */
       const gapSolid = x => hatch(devColor(x), 'rgba(255,255,255,.62)');

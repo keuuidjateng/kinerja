@@ -1048,6 +1048,31 @@
           print-color-adjust: exact;
         }
       }
+      /* HIGHLIGHT LEGEND SAAT KENA CURSOR (warna simbol, opacity 30%) */
+      .leg span,
+      .dis-legend span,
+      .legend-row .li {
+        padding: 2px 6px;
+        margin-block: -2px;
+        margin-inline: -6px;
+        border-radius: 4px;
+      }
+      .legend-row .li {
+        display: inline-block;
+        margin-right: 0;
+      }
+      .ai-donut-legend button {
+        justify-self: start;
+        border-radius: 4px;
+        padding: 3px 6px;
+      }
+      .leg span:hover,
+      .dis-legend span:hover,
+      .legend-row .li:hover,
+      .ai-donut-legend button:hover {
+        background: color-mix(in srgb, var(--lg) 30%, transparent);
+        color: #000;
+      }
     </style>
   </head>
   <body>
@@ -1140,9 +1165,9 @@
             <h3>Peta Posisi UP3: Rasio Operasi vs Net Profit Margin</h3>
             <div class="chart tall"><canvas id="bubbleChart"></canvas></div>
             <div class="legend-row">
-              <span class="sw" style="background: #0e7c7b"></span>Efisien (&lt; 90%)&nbsp;&nbsp;
-              <span class="sw" style="background: #c9a227"></span>Waspada (90–100%)&nbsp;&nbsp;
-              <span class="sw" style="background: #b23a2e"></span>Rugi bersih&nbsp;&nbsp; · Ukuran lingkaran =
+              <span class="li" style="--lg: #0e7c7b"><span class="sw" style="background: #0e7c7b"></span>Efisien (&lt; 90%)</span>&nbsp;&nbsp;
+              <span class="li" style="--lg: #c9a227"><span class="sw" style="background: #c9a227"></span>Waspada (90–100%)</span>&nbsp;&nbsp;
+              <span class="li" style="--lg: #b23a2e"><span class="sw" style="background: #b23a2e"></span>Rugi bersih</span>&nbsp;&nbsp; · Ukuran lingkaran =
               Pendapatan Usaha · Arahkan kursor untuk menyorot
             </div>
           </div>
@@ -1223,9 +1248,9 @@
               <h3>Rasio Operasi Per Unit (Beban Usaha ÷ Pendapatan Usaha)</h3>
               <div class="chart"><canvas id="ratioChart"></canvas></div>
               <div class="dis-legend">
-                <span><i class="lg-bar" style="background: #0e7c7b"></i>&lt; 90% efisien</span>
-                <span><i class="lg-bar" style="background: #c9a227"></i>90–100% waspada</span>
-                <span><i class="lg-bar" style="background: #b23a2e"></i>&gt; 100% beban melebihi pendapatan</span>
+                <span style="--lg: #0e7c7b"><i class="lg-bar" style="background: #0e7c7b"></i>&lt; 90% efisien</span>
+                <span style="--lg: #c9a227"><i class="lg-bar" style="background: #c9a227"></i>90–100% waspada</span>
+                <span style="--lg: #b23a2e"><i class="lg-bar" style="background: #b23a2e"></i>&gt; 100% beban melebihi pendapatan</span>
               </div>
               <div class="small" style="margin-top: 6px">
                 UID dan UP2D tidak ditampilkan karena tidak memiliki Penjualan Tenaga Listrik.
@@ -1235,9 +1260,9 @@
               <h3>Net Profit Margin Per Unit (Laba Bersih ÷ Pendapatan Usaha)</h3>
               <div class="chart"><canvas id="npmChart"></canvas></div>
               <div class="dis-legend">
-                <span><i class="lg-bar" style="background: #0e7c7b"></i>≥ 10%</span>
-                <span><i class="lg-bar" style="background: #c9a227"></i>0–10%</span>
-                <span><i class="lg-bar" style="background: #b23a2e"></i>negatif (rugi)</span>
+                <span style="--lg: #0e7c7b"><i class="lg-bar" style="background: #0e7c7b"></i>≥ 10%</span>
+                <span style="--lg: #c9a227"><i class="lg-bar" style="background: #c9a227"></i>0–10%</span>
+                <span style="--lg: #b23a2e"><i class="lg-bar" style="background: #b23a2e"></i>negatif (rugi)</span>
               </div>
               <div class="small" style="margin-top: 6px">UID dan UP2D tidak ditampilkan.</div>
             </div>
@@ -1720,7 +1745,7 @@
         const el = document.getElementById(d.el);
         const v = LEGVIS[d.el];
         el.innerHTML = d.series
-          .map((x, i) => `<span data-i="${i}" class="${v[i] ? "" : "off"}"><i style="background:${x.color}"></i>${x.label}</span>`)
+          .map((x, i) => `<span data-i="${i}" class="${v[i] ? "" : "off"}" style="--lg:${x.color}"><i style="background:${x.color}"></i>${x.label}</span>`)
           .join("");
         el.onclick = (e) => {
           const t = e.target.closest("span[data-i]");
@@ -2080,7 +2105,7 @@
         const legend = donutLegendEl(chart);
         legend.innerHTML = ada
           ? cfg.items
-              .map((x, i) => `<button type="button" data-i="${i}" aria-pressed="true"><i style="background:${x.color}"></i><span>${x.label}</span></button>`)
+              .map((x, i) => `<button type="button" data-i="${i}" aria-pressed="true" style="--lg:${x.color}"><i style="background:${x.color}"></i><span>${x.label}</span></button>`)
               .join("")
           : `<div class="small" style="grid-column:1/-1">Tidak ada komponen ${cfg.totalLabel.toLowerCase()} dengan nilai positif untuk unit ini.</div>`;
         const hint = legend.nextElementSibling;

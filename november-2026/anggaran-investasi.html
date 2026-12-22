@@ -85,12 +85,11 @@
 
     .leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
     .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
-    .leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;transition:opacity .2s,font-size .15s}
+    .leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;padding:2px 6px;border-radius:3px;transition:background-color .15s,color .15s,opacity .2s}
+    .leg span:hover{background:var(--hl-bg);color:var(--hl-ink)}
     .leg span.off{text-decoration:line-through;opacity:.4}
-    .leg i{width:11px;height:10px;border-radius:2px;display:inline-block;transition:transform .15s}
+    .leg i{width:11px;height:10px;border-radius:2px;display:inline-block}
     .leg i.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box}
-    .leg span.hot{font-size:15px;font-weight:700;color:var(--navy-d)}
-    .leg span.hot i{transform:scale(1.5)}
     .leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
     .leg-left{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
     .leg-left .leg{justify-content:flex-start}
@@ -179,6 +178,8 @@
     .ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
     .ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
     .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    .ai-donut-legend button{transition:background-color .15s,color .15s}
+    .ai-donut-legend button:hover{background:var(--hl-bg);color:var(--hl-ink);border-radius:3px}
     .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
     .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
     .ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:400}
@@ -850,6 +851,17 @@ const fmtPct = (v,d=2) => v.toLocaleString('id-ID',{minimumFractionDigits:d,maxi
 
 const charts = {};
 
+function legHLStyle(color){
+  const hex = String(color||'#0B2E4F').replace('#','').slice(0,6).padEnd(6,'0');
+  const rgb = [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));
+  const lum = c => { const v = c.map(x=>{ x/=255; return x<=0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055,2.4); }); return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]; };
+  const cr = (a,b) => { const l1=lum(a), l2=lum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+  const A = 0.3;
+  const blend = rgb.map(x=>x*A+255*(1-A));
+  const ink = cr(blend,[8,30,54]) >= cr(blend,[255,255,255]) ? '#081E36' : '#FFFFFF';
+  return `--hl-bg:rgba(${rgb.join(',')},${A});--hl-ink:${ink}`;
+}
+
 const LEGDEF = {};
 const LEG_REDRAW = {};
 function togArr(a,i){
@@ -875,15 +887,13 @@ function legSet(chartKey){
   const c = charts[chartKey]; if(!c) return;
   const el = document.getElementById(d.el);
   const v = LEGVIS[d.el];
-  el.innerHTML = d.series.map((x,i)=>`<span data-i="${i}" class="${v[i]?'':'off'}"><i class="${x.dot?'dot':''}" style="${x.dot?`background:${x.fill||'#FFFFFF'};border:2px solid ${x.color}`:`background:${x.color}`}"></i>${x.label}</span>`).join('');
+  el.innerHTML = d.series.map((x,i)=>`<span data-i="${i}" class="${v[i]?'':'off'}" style="${legHLStyle(x.color)}"><i class="${x.dot?'dot':''}" style="${x.dot?`background:${x.fill||'#FFFFFF'};border:2px solid ${x.color}`:`background:${x.color}`}"></i>${x.label}</span>`).join('');
   el.onclick = e=>{
     const t = e.target.closest('span[data-i]'); if(!t) return;
     if(!togArr(v, +t.dataset.i)) return;
     markLegCustom(d.el);
     if (LEG_REDRAW[chartKey]) LEG_REDRAW[chartKey](); else legSet(chartKey);
   };
-  el.dataset.chart = chartKey;
-  legHoverBind(el);
   v.forEach((on,i)=>c.setDatasetVisibility(i,on));
   c.update('none');
 }
@@ -895,42 +905,6 @@ defLegend('bidangBar','bdBarLeg',[{label:'SKKI Terbit',color:'#0B2E4F'},{label:'
 defLegend('bidangPct','bdPctLeg',[{label:'% Terkontrak',color:C.pln},{label:'% Realisasi thd Kontrak',color:C.greenL}]);
 defLegend('unitBar','unBarLeg',[{label:'SKKI Terbit',color:C.pln},{label:'Total Terkontrak',color:C.gold},{label:'Realisasi Bayar',color:C.greenL}]);
 defLegend('unitPct','unPctLeg',[{label:'% Terkontrak',color:C.pln},{label:'% Realisasi thd Kontrak',color:C.greenL}]);
-
-/* ---------- HOVER LEGEND → SOROT SERI & POP UP BATANG ---------- */
-function legShowSeries(key, i){
-  const c = charts[key]; if(!c) return;
-  const dss = c.data.datasets;
-  let dsi = dss.findIndex(d=>d.legIdx===i);
-  if(dsi<0 && !dss.some(d=>d.legIdx!==undefined)) dsi = i;
-  if(dsi<0 || dsi>=dss.length || !c.isDatasetVisible(dsi)) return;
-  const meta = c.getDatasetMeta(dsi);
-  const idx = meta.data.findIndex((_,k)=>dss[dsi].data[k]!=null && dss[dsi].data[k]!==0);
-  if(idx<0) return;
-  const el = meta.data[idx];
-  c._legDs = dsi;
-  c.setActiveElements([{datasetIndex:dsi,index:idx}]);
-  c.tooltip.setActiveElements([{datasetIndex:dsi,index:idx}],{x:el.x,y:el.y});
-  c.update('none');
-}
-function legHoverOff(el){
-  el.querySelectorAll('span.hot').forEach(s=>s.classList.remove('hot'));
-  const c = charts[el.dataset.chart];
-  if(!c || c._legDs==null) return;
-  c._legDs = null;
-  c.setActiveElements([]);
-  c.tooltip.setActiveElements([],{x:0,y:0});
-  c.update('none');
-}
-function legHoverBind(el){
-  el.onmouseover = e=>{
-    const s = e.target.closest('span[data-i]');
-    if(!s || s.classList.contains('hot')) return;
-    legHoverOff(el);
-    s.classList.add('hot');
-    legShowSeries(el.dataset.chart, +s.dataset.i);
-  };
-  el.onmouseleave = ()=>legHoverOff(el);
-}
 
 const gridY = {grid:{color:C.grid},ticks:{callback:v=>v.toLocaleString('id-ID')}};
 const MONTH_ORDER = ['jan','feb','mar','apr','mei','jun','jul','agu','sep','okt','nov','des'];
@@ -1594,7 +1568,7 @@ const aiLegend = document.getElementById('aiDonutLegend');
 const aiShowAll = document.getElementById('aiDonutShowAll');
 function aiBtn(i, off){
   const p = programs[i];
-  return `<button type="button" data-i="${i}" aria-pressed="${off?'false':'true'}"${off?' class="off"':''}><i style="background:${p.color}"></i><span>${p.code} — ${p.name}</span></button>`;
+  return `<button type="button" data-i="${i}" aria-pressed="${off?'false':'true'}"${off?' class="off"':''} style="${legHLStyle(p.color)}"><i style="background:${p.color}"></i><span>${p.code} — ${p.name}</span></button>`;
 }
 function renderAiLegend(){
   let anyOff = false;
@@ -1852,12 +1826,10 @@ Object.values(LEG_SORT).forEach(id=>{
     sel.appendChild(o);
   }
 });
-function setLegCustom(id, items, onToggle, chartKey){
+function setLegCustom(id, items, onToggle){
   const el = document.getElementById(id);
-  el.innerHTML = items.map((it,i)=>`<span data-i="${i}" class="${it.off?'off':''}"><i class="${it.dot?'dot':''}" style="background:${it.color}"></i>${it.label}</span>`).join('');
+  el.innerHTML = items.map((it,i)=>`<span data-i="${i}" class="${it.off?'off':''}" style="${legHLStyle(it.color)}"><i class="${it.dot?'dot':''}" style="background:${it.color}"></i>${it.label}</span>`).join('');
   el.onclick = e=>{ const s = e.target.closest('span[data-i]'); if(s){ markLegCustom(id); onToggle(+s.dataset.i); } };
-  el.dataset.chart = chartKey;
-  legHoverBind(el);
 }
 function togObj(o, keys, k){
   if(o[k] && keys.filter(x=>o[x]).length===1) return false;
@@ -1908,7 +1880,7 @@ function renderStkProg(){
     type:'bar', plugins:[stackTotalPlugin],
     data:{
       labels: arr.map(p=>p.code),
-      datasets: idxs.map(i=>({label:STK_SER[i].label, legIdx:i, data:arr.map(p=>+STK_SER[i].f(p).toFixed(2)), backgroundColor:STK_SER[i].color, borderRadius:0}))
+      datasets: idxs.map(i=>({label:STK_SER[i].label, data:arr.map(p=>+STK_SER[i].f(p).toFixed(2)), backgroundColor:STK_SER[i].color, borderRadius:0}))
     },
     options:{
       indexAxis:'y', responsive:true, maintainAspectRatio:false,
@@ -1922,7 +1894,7 @@ function renderStkProg(){
       }
     }
   });
-  setLegCustom('stkLeg', STK_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(stkVis,i)) renderStkProg(); }, 'stkChart');
+  setLegCustom('stkLeg', STK_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(stkVis,i)) renderStkProg(); });
   document.getElementById('stkNote').textContent = 'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKI = Nilai SKKI − Total Komitmen. Angka di ujung batang adalah jumlah nilai parameter yang tampil per program. Angka % di ujung batang adalah jumlah tersebut dibandingkan total seluruh nilai angka batang yang tampil, sedangkan % pada pop up setiap batang adalah nilai batang dibandingkan total nilai tumpukan batang program tersebut.';
 }
 
@@ -1964,7 +1936,7 @@ function renderCmpProg(){
   const hasPct   = CMP_ORDER.some(m=>vis[m] && CMP_M[m].type==='line');
   setLegCustom('cmpLeg', CMP_ORDER.map(m=>({label:CMP_M[m].name, color:CMP_M[m].color, off:!vis[m], dot:CMP_M[m].type==='line'})), i=>{
     if(togObj(cmpVis, CMP_ORDER, CMP_ORDER[i])) renderCmpProg();
-  }, 'cmpChart');
+  });
   if(charts.cmpChart){ charts.cmpChart.destroy(); charts.cmpChart = null; }
   const noteEl = document.getElementById('cmpNote');
   if(!hasMoney && !hasPct){ noteEl.textContent = 'Klik legend untuk menampilkan metrik pada grafik.'; return; }
@@ -2112,7 +2084,7 @@ function buildCharts(prefix, items, shortName){
       type:'bar',
       data:{
         labels: list.map(u=>shortName(u.name)),
-        datasets: UBAR_SER.map((x,i)=>({label:x.label, legIdx:i, data:list.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
+        datasets: UBAR_SER.map((x,i)=>({label:x.label, data:list.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
           borderRadius:0, borderSkipped:false, maxBarThickness:22, hidden:!v[i]}))
       },
       options:{
@@ -2148,8 +2120,8 @@ function buildCharts(prefix, items, shortName){
       data:{
         labels: list.map(u=>shortName(u.name)),
         datasets:[
-          {label:'% Terkontrak', legIdx:0, data:list.map(u=>+pct(u.kon,u.skki).toFixed(2)), backgroundColor:C.pln, borderRadius:0, maxBarThickness:14, hidden:!v[0]},
-          {label:'% Realisasi thd Kontrak', legIdx:1, data:list.map(u=>+pct(u.rb,u.kon).toFixed(2)), backgroundColor:C.greenL, borderRadius:0, maxBarThickness:14, hidden:!v[1]}
+          {label:'% Terkontrak', data:list.map(u=>+pct(u.kon,u.skki).toFixed(2)), backgroundColor:C.pln, borderRadius:0, maxBarThickness:14, hidden:!v[0]},
+          {label:'% Realisasi thd Kontrak', data:list.map(u=>+pct(u.rb,u.kon).toFixed(2)), backgroundColor:C.greenL, borderRadius:0, maxBarThickness:14, hidden:!v[1]}
         ]
       },
       options:{
@@ -2212,7 +2184,7 @@ function renderUnitBar(){
     type:'bar',
     data:{
       labels: arr.map(u=>UNIT_ABBR[u.name]||u.name),
-      datasets: UBAR_SER.map((x,i)=>({label:x.label, legIdx:i, data:arr.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
+      datasets: UBAR_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
         borderRadius:0, borderSkipped:false, maxBarThickness:22, hidden:!v[i]}))
     },
     options:{
@@ -2230,7 +2202,7 @@ function renderUnitBar(){
       }
     }
   });
-  setLegCustom('unBarLeg', UBAR_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitBarVis,i)) renderUnitBar(); }, 'unitBarChart');
+  setLegCustom('unBarLeg', UBAR_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitBarVis,i)) renderUnitBar(); });
 }
 
 const UPCT_SER = [
@@ -2247,7 +2219,7 @@ function renderUnitPct(){
     type:'bar',
     data:{
       labels: arr.map(u=>unitShort(u.name)),
-      datasets: UPCT_SER.map((x,i)=>({label:x.label, legIdx:i, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:0, maxBarThickness:14, hidden:!v[i]}))
+      datasets: UPCT_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:0, maxBarThickness:14, hidden:!v[i]}))
     },
     options:{
       indexAxis:'y', responsive:true, maintainAspectRatio:false,
@@ -2258,7 +2230,7 @@ function renderUnitPct(){
       }
     }
   });
-  setLegCustom('unPctLeg', UPCT_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitPctVis,i)) renderUnitPct(); }, 'unitPctChart');
+  setLegCustom('unPctLeg', UPCT_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitPctVis,i)) renderUnitPct(); });
 }
 
 const unitSisaSkki = unitData.map(u=>({name:u.name, v:u.skki-u.kon})).sort((a,b)=>b.v-a.v);

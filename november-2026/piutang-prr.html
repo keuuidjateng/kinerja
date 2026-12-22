@@ -126,6 +126,9 @@
     .leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--text2); justify-content: flex-end; }
     .leg span { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; transition: opacity .2s; }
     .leg span.off { text-decoration: line-through; opacity: .4; }
+    .leg span { padding: 2px 6px; margin: -2px -6px; border-radius: 3px; transition: opacity .2s, background-color .15s, color .15s; }
+    .leg span:hover { background: color-mix(in srgb, var(--lc, #41526B) 30%, transparent); color: color-mix(in srgb, var(--lc, #41526B) 25%, #000); }
+    .leg span.off:hover { opacity: .7; }
     .leg i { width: 11px; height: 10px; border-radius: 2px; display: inline-block; }
     .leg-hint { font-size: 10.5px; font-style: italic; color: var(--grey); }
 
@@ -135,6 +138,9 @@
     .ai-donut-legend button span { min-width: 0; overflow-wrap: anywhere; }
     .ai-donut-legend i { width: 10px; height: 10px; flex: 0 0 10px; margin-top: 1px; border-radius: 2px; }
     .ai-donut-legend button.off { opacity: .4; text-decoration: line-through; }
+    .ai-donut-legend button { border-radius: 3px; transition: opacity .2s, background-color .15s, color .15s; }
+    .ai-donut-legend button:hover { background: color-mix(in srgb, var(--lc, #41526B) 30%, transparent); color: color-mix(in srgb, var(--lc, #41526B) 25%, #000); }
+    .ai-donut-legend button.off:hover { opacity: .7; }
     .ai-donut-legend button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     .donut-showall { display: block; margin: 8px auto 2px; padding: 6px 16px; border: 1px solid #0b645e; border-radius: 0; background: #0b645e; color: #fff; font: 400 12px Arial, Helvetica, sans-serif; cursor: pointer; transition: background-color .2s, color .2s; }
     .donut-showall:hover { background: rgba(11, 100, 94, .3); color: var(--navy-d); }
@@ -687,7 +693,7 @@
       const d = LEG[key];
       const el = document.getElementById(d.el);
       el.innerHTML = d.series.map((x,i)=>
-        `<span data-i="${i}" class="${d.vis[i]?'':'off'}"><i style="background:${x.color}"></i>${x.label}</span>`
+        `<span data-i="${i}" class="${d.vis[i]?'':'off'}" style="--lc:${x.color}"><i style="background:${x.color}"></i>${x.label}</span>`
       ).join('');
       el.onclick = e=>{
         const t = e.target.closest('span[data-i]'); if(!t) return;
@@ -1012,7 +1018,13 @@
       }
       const colors = chart.data.datasets[0].backgroundColor;
       const skin = popupSkin(colors[point.dataIndex] || C.navy, colors);
-      const info = d.info[point.dataIndex];
+      const idx = point.dataIndex;
+      const visSum = d.items.reduce((s, it, k) => chart.getDataVisibility(k) ? s + it.rp : s, 0);
+      const itm = d.items[idx];
+      const info = {
+        label: itm.label,
+        text: d.prefix + ': ' + fmtMiliar(itm.rp) + ' (' + fmtPct(pct(itm.rp, visSum)) + ')'
+      };
       const title = document.createElement('strong');
       title.textContent = info.label;
       const row = document.createElement('div');
@@ -1052,7 +1064,7 @@
       const colors = [...PALETTE, OTHER_COLOR];
       const legendEl = document.getElementById(cfg.legend);
       const d = {
-        items, key:'', buttons:null, chart:null,
+        items, key:'', buttons:null, chart:null, prefix: cfg.prefix,
         info: items.map(it=>({label:it.label, text: cfg.prefix+': '+fmtMiliar(it.rp)+' ('+fmtPct(it.pctv)+')'})),
         popupId: 'popup-' + cfg.canvas,
         grid: legendEl,
@@ -1082,6 +1094,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.i = i;
+        b.style.setProperty('--lc', colors[i]);
         b.setAttribute('aria-pressed','true');
         b.innerHTML = `<i style="background:${colors[i]}"></i><span>${it.label}</span>`;
         return b;

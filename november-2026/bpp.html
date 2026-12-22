@@ -421,7 +421,7 @@
         margin-top: 10px;
       }
 
-      /* LEGEND (klik untuk tampil/sembunyi) */
+      /* LEGEND (klik untuk tampil/sembunyi; hover untuk highlight) */
       .leg-wrap {
         display: flex;
         flex-direction: column;
@@ -443,17 +443,29 @@
         gap: 5px;
         cursor: pointer;
         user-select: none;
-        transition: opacity .2s;
+        padding: 2px 6px;
+        margin: -2px -6px;
+        border-radius: 3px;
+        transition: opacity .2s, background-color .2s, color .2s, box-shadow .2s;
+      }
+      /* hover: latar memakai warna legend dengan opacity 30%, tanpa outline; teks menjadi kontras (navy gelap); simbol tidak berubah */
+      .leg span:hover {
+        background: color-mix(in srgb, var(--lc, #41526B) 30%, transparent);
+        color: var(--navy-d);
       }
       .leg span.off {
         text-decoration: line-through;
         opacity: .4;
+      }
+      .leg span.off:hover {
+        opacity: 1;
       }
       .leg i {
         width: 11px;
         height: 10px;
         border-radius: 2px;
         display: inline-block;
+        transition: background-color .2s, border-color .2s;
       }
       .leg i.dot {
         width: 10px;
@@ -467,6 +479,38 @@
         font-size: 10.5px;
         font-style: italic;
         color: var(--grey);
+      }
+
+      /* LEGEND STATIS (keterangan warna pada grafik Pertumbuhan, tanpa klik) */
+      .leg-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        align-items: center;
+      }
+      .leg-key .item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 6px;
+        margin: -2px -6px;
+        border-radius: 3px;
+        color: var(--text2);
+        cursor: default;
+        transition: background-color .2s, color .2s;
+      }
+      .leg-key .item:hover {
+        background: color-mix(in srgb, var(--lc, #41526B) 30%, transparent);
+        color: var(--navy-d);
+      }
+      .leg-key .sq {
+        display: inline-block;
+      }
+      .leg-key .sq-red {
+        color: #B23A2E;
+      }
+      .leg-key .sq-green {
+        color: #159A98;
       }
 
       /* TABLE */
@@ -940,8 +984,9 @@
               <div class="chart small-chart">
                 <canvas id="growthChart"></canvas>
               </div>
-              <div class="legend-row">
-                <span style="color:#B23A2E">■</span> Naik &nbsp; <span style="color:#159A98">■</span> Turun
+              <div class="legend-row leg-key">
+                <span class="item" style="--lc:#B23A2E"><span class="sq sq-red">■</span> Naik</span>
+                <span class="item" style="--lc:#159A98"><span class="sq sq-green">■</span> Turun</span>
               </div>
             </div>
             <div class="box">
@@ -1440,7 +1485,7 @@
         const c = charts[chartKey]; if (!c) return;
         const box = document.getElementById(d.el);
         const v = LEGVIS[d.el];
-        box.innerHTML = d.series.map((x, i) => `<span data-i="${i}" class="${v[i] ? '' : 'off'}">${x.dot ? `<i class="dot" style="border-color:${x.color}"></i>` : `<i style="background:${x.color}"></i>`}${x.label}</span>`).join('');
+        box.innerHTML = d.series.map((x, i) => `<span data-i="${i}" style="--lc:${x.color}" class="${v[i] ? '' : 'off'}">${x.dot ? `<i class="dot" style="border-color:${x.color}"></i>` : `<i style="background:${x.color}"></i>`}${x.label}</span>`).join('');
         box.onclick = e => {
           const t = e.target.closest('span[data-i]'); if (!t) return;
           if (!togArr(v, +t.dataset.i)) return;

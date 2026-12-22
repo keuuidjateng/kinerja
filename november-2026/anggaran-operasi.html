@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Internal · Anggaran Operasi (AO) · Strictly Private &amp; Confidential</title>
+  <link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <style>
+    :root{
+      --navy:#0B2E4F;--navy-d:#081E36;--navy-soft:#12406B;
+      --gold:#C9A227;--teal:#0E7C7B;--teal2:#159A98;
+      --grey:#6B7280;--lgrey:#E7E9EC;--bg:#FBFBFA;--card:#FFF;
+      --red:#B23A2E;--green:#1E7A4C;--line:#D7DBE1;--blue:#2877A8;--purple:#7656A6;
+      --text2:#41526B;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;color:#20304A;background:var(--bg);line-height:1.5;font-size:14px}
+    button,select,input{font-family:inherit}
+    .wrap{max-width:1380px;margin:auto;padding:0 28px 70px}
+
+    .hero{background:radial-gradient(circle at 80% 20%,rgba(21,154,152,.18),transparent 32%),linear-gradient(135deg,var(--navy-d),var(--navy) 60%,var(--navy-soft));color:#fff;padding:40px 0 34px}
+    .hero-inner{max-width:1380px;margin:auto;padding:0 28px}
+    .eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:13px}
+    .hero h1{font-family:Arial,serif;font-size:36px;margin:0 0 10px;line-height:1.2}
+    .sub{font-size:14px;color:#CBD6E4;max-width:1000px;margin:0 0 20px}
+    .metabar{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid #ffffff2e;padding-top:14px}
+    .metabar div{font-size:11.5px;color:#B9C6D6}
+    .metabar strong{display:block;color:#fff;font-family:Arial,serif;font-size:22px;font-weight:700;margin-top:2px}
+
+    .tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #0000000b}
+    .tabbar{max-width:1380px;margin:auto;padding:0 28px;display:flex;gap:3px;overflow-x:auto}
+    .tab{border:0;background:transparent;padding:15px 18px;font-weight:700;color:#607086;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+    .tab svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .tab:hover{color:var(--navy-d);background:#D9E9F7}
+    .tab.active{background:var(--navy);color:#fff;border-bottom-color:var(--gold)}
+
+    .panel{display:none}
+    .panel.active{display:block}
+    .section{padding:34px 0 5px}
+    .section-title{font-family:Arial,serif;font-size:23px;color:var(--navy-d);margin:0 0 5px;display:flex;align-items:baseline;gap:11px}
+    .num{color:var(--gold);font-size:14px}
+    .rule{height:3px;width:55px;background:var(--gold);margin:12px 0 20px}
+    .intro{color:#41526B;margin-bottom:20px;max-width:1100px}
+    .sub-title{font-family:Arial,serif;font-size:17px;color:var(--navy-d);margin:0 0 14px}
+    .topic-h{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);font-weight:700;margin:20px 0 4px}
+
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+    .card{background:#E8EEF5;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:16px;min-height:132px;box-shadow:0 1px 4px rgba(11,46,79,.03)}
+    .card.teal{background:#E3F1F0;border-top-color:var(--teal)}
+    .card.gold{background:#F8F1DC;border-top-color:var(--gold)}
+    .card.green{background:#E4F1EA;border-top-color:var(--green)}
+    .card-score{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+    .card-score .value{margin:0;min-width:0;overflow-wrap:anywhere}
+    .card-gauge{width:112px;flex:0 0 112px;text-align:center}
+    .card-gauge svg{display:block;width:100%;height:auto}
+    .gauge-basis{font-size:9px;color:var(--grey);line-height:1.3;margin-top:2px}
+    .label{text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;color:var(--grey);font-weight:700}
+    .value{font-family:Arial,serif;font-size:22px;font-weight:700;color:var(--navy-d);margin:7px 0}
+    .delta{font-size:12px;font-weight:700}
+    .pos{color:var(--green)}
+    .neg{color:var(--red)}
+    .neutral{color:var(--grey)}
+    .small{font-size:11px;color:var(--grey)}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .grid-wide{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+    .box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:17px;margin:16px 0;box-shadow:0 1px 4px rgba(11,46,79,.025);min-width:0}
+    .box h3{margin:0 0 12px;font-family:Arial,serif;color:var(--navy-d);font-size:17px}
+    .box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .box-head h3{margin:0}
+    .chart{height:360px;position:relative}
+    .chart.small-chart{height:320px}
+    .chart.small-chart:has(#donutChart){height:340px}
+    .chart.tall{height:460px}
+
+    .chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;justify-content:flex-start}
+    .chart-toolbar label{font-size:12px;font-weight:400;color:var(--grey);white-space:nowrap}
+    .chart-toolbar label, .chart-toolbar label *{font-weight:400 !important}
+    .chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px}
+    .box-head .chart-toolbar{margin:0}
+    .ctrl-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
+    .ctrl-row .chart-toolbar{margin:0}
+
+    .leg-wrap{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:2px}
+    .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--text2);justify-content:flex-end}
+    .leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;transition:opacity .2s}
+    .leg span.off{text-decoration:line-through;opacity:.4}
+    .leg i{width:11px;height:10px;border-radius:2px;display:inline-block}
+    .leg i.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box}
+    .leg-hint{font-size:10.5px;font-style:italic;color:var(--grey)}
+    .leg-left{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+    .leg-left .leg{justify-content:flex-start}
+
+    .dis-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--grey);margin-top:10px}
+    .dis-legend span{display:inline-flex;align-items:center;gap:6px}
+    .lg-bar{width:12px;height:10px;border-radius:2px;background:#0B2E4F;display:inline-block}
+    .lg-soft{background:#0B2E4F73;border:1px solid #0B2E4F}
+    .lg-dot{width:10px;height:10px;border-radius:50%;background:#0B2E4F99;border:1px solid #0B2E4F;display:inline-block}
+    .lg-dash{width:18px;height:0;border-top:2px dashed #1E7A4C;display:inline-block}
+    .dis-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px;margin-top:12px;font-size:11.5px;color:var(--text2)}
+    .dis-key span{display:flex;gap:6px;align-items:center}
+    .dis-key b{color:var(--navy-d)}
+    .dis-key i{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+    table{width:100%;border-collapse:collapse;font-size:12px;margin:0;min-width:760px}
+    th{background:var(--navy-d);color:#fff;text-align:right;padding:10px;white-space:nowrap;cursor:pointer;position:sticky;top:0;z-index:2}
+    th:first-child,td:first-child{text-align:left}
+    th:hover{background:var(--navy-soft)}
+    th .sort-ic{display:inline-block;margin-left:6px;opacity:.5;font-size:10px}
+    th.sort-asc .sort-ic,th.sort-desc .sort-ic{opacity:1;color:var(--gold)}
+    td{padding:8px 9px;border-bottom:1px solid var(--lgrey);text-align:right;white-space:nowrap}
+    tbody tr:nth-child(even){background:#F6F8FA}
+    tbody tr:hover{background:#EEF6F6}
+    tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy)}
+    .unit-name{font-weight:700;color:var(--navy-d)}
+    #unitTable .unit-name{font-weight:400}
+
+    .rank-list{display:flex;flex-direction:column;gap:9px}
+    .rank-row{display:grid;grid-template-columns:32px 1fr 110px;align-items:center;gap:9px}
+    .rank-no{width:28px;height:28px;border-radius:50%;background:var(--navy-d);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px}
+    .rank-info{min-width:0}
+    .rank-label{font-size:12px;font-weight:700;color:var(--navy-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bar-bg{height:8px;background:#E8EDF1;border-radius:10px;overflow:hidden;margin-top:5px}
+    .bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--navy),var(--teal))}
+    .rank-value{text-align:right;font-size:11.5px;font-weight:700;color:var(--navy-d)}
+
+    .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:4px;margin:16px 0;overflow:hidden}
+    .strip > div{padding:14px 16px;border-right:1px solid var(--lgrey)}
+    .strip > div:last-child{border-right:0}
+    .strip .big{font-family:Arial,serif;font-size:19px;font-weight:700;color:var(--navy-d);margin-top:4px}
+    .bar-h{height:6px;background:#E8EDF1;border-radius:6px;overflow:hidden;margin-top:8px}
+    .bar-h span{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--teal))}
+
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch;margin:10px 0}
+    .flow-step{background:var(--navy-d);color:#fff;border-radius:4px;padding:14px;position:relative;min-width:0}
+    .flow-step .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+    .flow-step .v{font-family:Arial,serif;font-size:17px;font-weight:700;margin-top:6px}
+    .flow-step .p{font-size:11px;color:#B9C6D6;margin-top:4px}
+    .flow-step.teal{background:var(--teal)}
+    .flow-step.red{background:var(--red)}
+    .flow-step.green{background:var(--green)}
+
+    .insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+    .ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:2px;padding:18px 20px}
+    .ins.ok{border-left-color:var(--green)}
+    .ins.warn{border-left-color:var(--gold)}
+    .ins.danger{border-left-color:var(--red)}
+    .ins-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .ins.ok .ins-title{color:var(--green)}
+    .ins.warn .ins-title{color:#A87F12}
+    .ins.danger .ins-title{color:var(--red)}
+    .ins-text{font-size:14px;color:var(--navy-d);line-height:1.55}
+
+    .callout{padding:15px 18px;background:#F4F0DF;border-left:4px solid var(--gold);border-radius:2px;margin:18px 0;color:#4A3E14}
+    .callout.blue{background:#EAF1F8;border-left-color:var(--navy);color:#1E3350}
+    .callout.teal{background:#E8F5F4;border-left-color:var(--teal);color:#164B4A}
+    .callout.red{background:#FBEEEC;border-left-color:var(--red);color:#5C2119}
+    .reco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .reco-card{background:var(--navy-d);color:#fff;border-radius:4px;padding:18px}
+    .reco-card .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+    .reco-card p{font-size:12.5px;color:#DCE4EE;margin:8px 0 0}
+
+    .ctx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 18px}
+    .ctx-card{background:rgba(227,167,27,.3);border:1px solid #E3A71B;border-top:3px solid #C98F0B;border-radius:4px;padding:16px 18px;color:var(--navy-d)}
+    .ctx-card .k{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#7A5A06;font-weight:700}
+    .ctx-card h4{margin:6px 0 8px;font-family:Arial,serif;font-size:16px;color:var(--navy-d)}
+    .ctx-card ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#20304A}
+    .ctx-card li{margin-bottom:5px}
+    @media(max-width:850px){.ctx-grid{grid-template-columns:1fr}}
+
+    .ai-donut-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:12px 0 6px}
+    .ai-donut-legend button{display:flex;align-items:flex-start;gap:7px;border:0;background:none;padding:3px;text-align:left;font:400 10px Arial,sans-serif;color:var(--text2);cursor:pointer}
+    .ai-donut-legend button span{min-width:0;overflow-wrap:anywhere}
+    .ai-donut-legend i{width:10px;height:10px;flex:0 0 10px;margin-top:1px;border-radius:2px}
+    .ai-donut-legend button.off{opacity:.4;text-decoration:line-through}
+    .ai-donut-legend button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    .ai-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:250px;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,Helvetica,sans-serif;color:var(--navy-d);background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 3px 10px rgba(8,30,54,.22)}
+    .ai-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
+    .ai-donut-popup .popup-value{display:flex;align-items:center;gap:7px;font-weight:400}
+    .ai-donut-popup .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
+
+    .show-all-btn{font:400 12px Arial,Helvetica,sans-serif;color:#FFFFFF;background:#0B6E6E;border:1px solid #0B6E6E;border-radius:0;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
+    .show-all-btn:hover{background:rgba(11,110,110,.3);color:#081E36}
+    .show-all-btn[hidden]{display:none}
+    .donut-showall{display:block;margin:8px auto 2px;padding:6px 16px;border:1px solid #0b645e;border-radius:0;background:#0b645e;color:#fff;font:400 12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+    .donut-showall:hover{background:rgba(11,100,94,.3);color:var(--navy-d)}
+    .donut-showall:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    .donut-showall[hidden]{display:none}
+
+    .footer{background:var(--navy-d);color:#B9C6D6;padding:25px 0;font-size:11px}
+    .footer .wrap{padding-bottom:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+    @media(max-width:1050px){
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .filter-grid{grid-template-columns:1fr 1fr}
+      .grid-wide{grid-template-columns:1fr}
+      .strip{grid-template-columns:repeat(2,1fr)}
+      .strip > div:nth-child(2n){border-right:0}
+      .flow{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:850px){
+      .grid,.reco,.insight-grid{grid-template-columns:1fr}
+      .hero h1{font-size:28px}
+      .chart{height:300px}
+      .chart.tall{height:380px}
+      .rank-row{grid-template-columns:30px 1fr 110px}
+    }
+    @media(max-width:600px){
+      .chart.small-chart:has(#donutChart){height:300px}
+      .wrap,.hero-inner,.tabbar{padding-left:15px;padding-right:15px}
+      .cards{grid-template-columns:1fr}
+      .filter-grid{grid-template-columns:1fr}
+      .hero{padding-top:32px}
+      .hero h1{font-size:25px}
+      .metabar strong{font-size:17px}
+      .metabar{gap:16px}
+      .section{padding-top:26px}
+      .rank-row{grid-template-columns:28px 1fr 96px}
+      .rank-value{font-size:10px}
+      .flow{grid-template-columns:1fr 1fr}
+      .strip{grid-template-columns:1fr}
+      .strip > div{border-right:0;border-bottom:1px solid var(--lgrey)}
+      .strip > div:last-child{border-bottom:0}
+    }
+    @media print{
+      .tabs,.filter-box,.chart-toolbar{display:none}
+      .panel{display:block!important}
+      .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+    .note{font-size:11.5px;color:var(--grey);margin-top:12px;line-height:1.6}
+    .status-legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12px}
+    .status-legend span{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+    .status-legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+    .sl-good{color:var(--green)}
+    .sl-warn{color:#A87F12}
+    .sl-bad{color:var(--red)}
+    .sl-neg{color:#000000}
+    .unit-donut-popup{position:fixed;z-index:10000;display:none;pointer-events:none;width:max-content;max-width:240px;background:#0B2E4F26;color:#0B2E4F;border:1px solid #0B2E4F99;border-radius:5px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;box-shadow:0 3px 12px rgba(11,46,79,.10)}
+    .unit-donut-popup strong{display:block;margin-bottom:4px;font-size:12px}
+    .unit-donut-popup .popup-value{display:flex;align-items:center;gap:7px}
+    .unit-donut-popup .popup-value span{min-width:0;overflow-wrap:anywhere}
+    .unit-donut-popup .popup-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:1px}
+    .chart.donut-big{height:420px}
+    @media (max-width:600px){.chart.donut-big{height:600px}}
+    .leg span,.dis-legend span,.status-legend span,.dis-key span,.ai-donut-legend button{border-radius:3px;padding:2px 6px;outline:0}
+    .lg-hot{outline:none !important;box-shadow:none !important}
+    .ctx-card a{color:#12406B}
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Laporan Internal · Anggaran Operasi (AO) · Strictly Private &amp; Confidential</div>
+      <h1>Anggaran Operasi (AO)</h1>
+      <p class="sub">Dashboard interaktif monitoring AO, SKKO, PRK, nilai komitmen, permintaan bayar, dan realisasi bayar.</p>
+      <div class="metabar">
+        <div>AO<strong>Rp2.843,3 M</strong></div>
+        <div>SKKO<strong>Rp1.531,2 M</strong></div>
+        <div>Realisasi Bayar<strong>Rp1.040,5 M</strong></div>
+        <div>Periode<strong>s.d. November 2026</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tabbar">
+      <button class="tab active" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</button>
+      <button class="tab" data-tab="program"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v5"/><path d="M14 3v5h5"/><path d="M5 3v18h6"/><line x1="8" y1="11" x2="12" y2="11"/><line x1="8" y1="14" x2="11" y2="14"/><path d="M14.5 21.5l1-3.5 6.5-6.5 2.5 2.5-6.5 6.5z"/></svg>Program &amp; Komitmen</button>
+      <button class="tab" data-tab="unit"><svg viewBox="0 0 24 24"><line x1="3" y1="3" x2="3" y2="21"/><line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="6" width="13" height="3" fill="currentColor" fill-opacity=".35"/><rect x="5" y="11" width="9" height="3" fill="currentColor" fill-opacity=".35"/><rect x="5" y="16" width="5" height="3" fill="currentColor" fill-opacity=".35"/></svg>AO Per Unit</button>
+      <button class="tab" data-tab="insight"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analisis &amp; Rekomendasi</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section id="overview" class="panel active">
+      <div class="section">
+        <h2 class="section-title"><span class="num">01</span>Ringkasan Eksekutif</h2>
+        <div class="rule"></div>
+
+        <div class="cards">
+          <div class="card" data-g="ov-ao"><div class="label">AO</div><div class="value">Rp2.843,3 M</div><div class="delta neutral">353 PRK</div><div class="small">Total anggaran operasi 11 program</div></div>
+          <div class="card teal" data-g="ov-skko"><div class="label">SKKO (% thd AO)</div><div class="value">Rp1.531,2 M</div><div class="delta neutral">53,85% dari AO</div><div class="small">Basis kontrak</div></div>
+          <div class="card gold" data-g="ov-kom"><div class="label">Total Komitmen (% thd SKKO)</div><div class="value">Rp1.370,3 M</div><div class="delta pos">89,49% dari SKKO</div><div class="small">Nota Dinas + Terkontrak; 340/353 PRK</div></div>
+          <div class="card green" data-g="ov-prk"><div class="label">PRK Terkontrak (% thd Total PRK)</div><div class="value">340 / 353</div><div class="delta pos">96,32% dari total PRK</div><div class="small">Terkontrak s.d. November 2026</div></div>
+        </div>
+        <div class="cards">
+          <div class="card teal" data-g="ov-terk"><div class="label">Terkontrak (% thd Total Komitmen)</div><div class="value">Rp1.365,9 M</div><div class="delta pos">99,68% dari Total Komitmen</div><div class="small">Nilai SPK terkontrak</div></div>
+          <div class="card gold" data-g="ov-sisa"><div class="label">Sisa SKKO Belum Komitmen (% thd SKKO)</div><div class="value">Rp160,9 M</div><div class="delta neg">10,51% dari SKKO</div><div class="small">Terbesar di PTL &amp; INS</div></div>
+          <div class="card green" data-g="ov-pb"><div class="label">Permintaan Bayar (% thd Terkontrak)</div><div class="value">Rp1.201,9 M</div><div class="delta pos">87,99% dari Terkontrak</div><div class="small">Tertagih s.d. November 2026</div></div>
+          <div class="card teal" data-g="ov-rb"><div class="label">Realisasi Bayar (% thd SKKO)</div><div class="value">Rp1.040,5 M</div><div class="delta neg">67,96% dari SKKO</div><div class="small">Selisih PB Rp161,3 M</div></div>
+        </div>
+
+        <div class="grid">
+          <div class="box">
+            <h3>Perbandingan Setiap Tahap (Rp Miliar)</h3>
+            <div class="chart"><canvas id="funnelChart"></canvas></div>
+          </div>
+          <div class="box">
+            <h3>Komposisi Nilai AO per Program</h3>
+            <div class="chart small-chart"><canvas id="donutChart"></canvas></div>
+            <div id="aiDonutLegend" class="ai-donut-legend" aria-label="Legend komposisi nilai AO per program"></div>
+            <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            <button type="button" id="aiDonutShowAll" class="donut-showall" hidden>Tampilkan Semua</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>% Realisasi Bayar terhadap SKKO per Program</h3>
+            <div class="chart-toolbar"><label for="disSort">Urutkan</label>
+              <select id="disSort">
+                <option value="all" selected>Semua parameter</option>
+                <option value="skko">Nilai SKKO</option>
+                <option value="rb">Realisasi Bayar</option>
+                <option value="pct">% Realisasi Bayar thd SKKO</option>
+              </select>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <div class="leg-wrap">
+              <div class="leg" id="disLegend"></div>
+              <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            </div>
+          </div>
+          <div class="chart"><canvas id="disburseChart"></canvas></div>
+          <div class="dis-legend">
+            <span><i class="lg-dash" style="border-top-color:#1E7A4C"></i>Total Realisasi thd SKKO (67,96%)</span>
+            <span><i class="lg-dash" style="border-top-color:#1E7A4C"></i>≥ 90% (aman)</span>
+            <span><i class="lg-dash" style="border-top-color:#C9A227"></i>70–90% (waspada)</span>
+            <span><i class="lg-dash" style="border-top-color:#B23A2E"></i>&lt; 70% (perlu perhatian)</span>
+          </div>
+          <div id="disKey" class="dis-key"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRAM & KOMITMEN ===================== -->
+    <section id="program" class="panel">
+      <div class="section">
+        <h2 class="section-title"><span class="num">02</span>Program &amp; Komitmen</h2>
+        <div class="rule"></div>
+
+        <div class="cards">
+          <div class="card" data-g="pg-prk"><div class="label">PRK Terkontrak (% thd Total PRK)</div><div class="value">340 / 353</div><div class="delta pos">96,32% dari total PRK</div><div class="small">Terkontrak s.d. November 2026</div></div>
+          <div class="card teal" data-g="pg-kom"><div class="label">Total Komitmen</div><div class="value">Rp1.370,3 M</div><div class="small">Nota Dinas + Terkontrak (SPK)</div></div>
+          <div class="card gold" data-g="pg-nd"><div class="label">Nota Dinas (% thd Total Komitmen)</div><div class="value">Rp4,3 M</div><div class="delta neutral">0,32% dari total komitmen</div><div class="small">Nota Dinas belum terkontrak</div></div>
+          <div class="card green" data-g="pg-pb"><div class="label">Permintaan Bayar (% thd Terkontrak)</div><div class="value">Rp1.201,9 M</div><div class="delta pos">87,99% dari Terkontrak</div><div class="small">Tagihan masuk s.d. November 2026</div></div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>Komparasi Nilai Antar Program (Rp Miliar)</h3>
+            <div class="chart-toolbar">
+              <label for="cmpSort">Urutkan</label>
+              <select id="cmpSort">
+                <option value="total" selected>Semua parameter</option>
+                <option value="ao">Nilai AO</option>
+                <option value="skko">Nilai SKKO</option>
+                <option value="kom">Nilai Komitmen</option>
+                <option value="pb">Permintaan Bayar</option>
+                <option value="rb">Realisasi Bayar</option>
+                <option value="pctKom">% Terkontrak thd SKKO</option>
+                <option value="pctRb">% Realisasi thd SKKO</option>
+              </select>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <div class="leg-wrap">
+              <div class="leg" id="cmpLeg"></div>
+              <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            </div>
+          </div>
+          <div class="note" id="cmpNote"></div>
+          <div class="chart tall"><canvas id="cmpChart"></canvas></div>
+        </div>
+
+        <div class="box">
+          <h3>Komposisi Nilai SKKO per Program: Nota Dinas, Terkontrak, dan Sisa SKKO (Rp Miliar)</h3>
+          <div class="ctrl-row">
+            <div class="chart-toolbar">
+              <label for="stkSort">Urutkan</label>
+              <select id="stkSort">
+                <option value="total" selected>Semua parameter</option>
+                <option value="nota">Nota Dinas</option>
+                <option value="terk">Terkontrak (SPK)</option>
+                <option value="sisa">Sisa SKKO</option>
+              </select>
+            </div>
+            <div class="leg-wrap">
+              <div class="leg" id="stkLeg"></div>
+              <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            </div>
+          </div>
+          <div class="chart tall"><canvas id="stkChart"></canvas></div>
+          <div class="note" id="stkNote"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>Progres Terkontrak &amp; Realisasi per Program</h3>
+            <div class="chart-toolbar"><label for="progSort">Urutkan</label>
+              <select id="progSort">
+                <option value="all" selected>Semua parameter</option>
+                <option value="komPct">Terkontrak (SPK) thd SKKO</option>
+                <option value="disPct">Realisasi Bayar thd SKKO</option>
+              </select>
+            </div>
+          </div>
+          <div id="progList"></div>
+        </div>
+
+        <div class="box">
+          <h3>Detail Lengkap per Program (Rp)</h3>
+          <div class="table-wrap">
+            <table id="programTable">
+              <thead>
+                <tr>
+                  <th>Program</th><th>Nilai AO</th><th>Nilai SKKO</th>
+                  <th>PRK</th><th>%PRK</th><th>Nota Dinas</th><th>Terkontrak (SPK)</th>
+                  <th>Total Komitmen</th><th>%Terkontrak</th><th>Sisa SKKO</th>
+                  <th>Permintaan Bayar</th><th>Realisasi Bayar</th><th>%Disburse</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot id="programTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AO PER UNIT ===================== -->
+    <section id="unit" class="panel">
+      <div class="section">
+        <h2 class="section-title"><span class="num">03</span>AO Per Unit — SKKO, Komitmen, dan Realisasi Bayar</h2>
+        <div class="rule"></div>
+
+        <div class="cards">
+          <div class="card" data-g="un-skko"><div class="label">Total SKKO</div><div class="value">Rp1.531,2 M</div><div class="delta neutral">15 baris (UID + 14 unit)</div><div class="small">Termasuk UID Jateng &amp; DIY</div></div>
+          <div class="card teal" data-g="un-kon"><div class="label">Total Terkontrak</div><div class="value">Rp1.365,9 M</div><div class="delta pos">89,20% dari SKKO</div><div class="small">Nilai terkontrak unit</div></div>
+          <div class="card green" data-g="un-rb"><div class="label">Realisasi Bayar</div><div class="value">Rp1.040,5 M</div><div class="delta pos">76,19% dari terkontrak</div><div class="small">Dari nilai terkontrak</div></div>
+          <div class="card gold" data-g="un-sisa"><div class="label">Sisa Belum Terbayar</div><div class="value">Rp325,4 M</div><div class="delta neg">23,81% dari terkontrak</div><div class="small">Perlu tindak lanjut</div></div>
+        </div>
+
+        <div class="box">
+          <h3>Komposisi Realisasi Bayar per Unit</h3>
+          <div class="chart donut-big"><canvas id="unitDonutChart"></canvas></div>
+          <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+          <div style="text-align:center;margin-top:8px"><button type="button" id="unitDonutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button></div>
+        </div>
+
+        <div class="box">
+          <h3>SKKO vs Terkontrak vs Sisa Belum Terkontrak vs Realisasi Bayar vs Sisa Belum Terbayar (Rp Miliar)</h3>
+          <div class="ctrl-row">
+            <div class="chart-toolbar"><label for="unitBarSort">Urutkan</label>
+              <select id="unitBarSort">
+                <option value="all" selected>Semua parameter</option>
+                <option value="skko">Nilai SKKO</option>
+                <option value="kon">Total Terkontrak</option>
+                <option value="sisaKon">Sisa Belum Terkontrak</option>
+                <option value="rb">Realisasi Bayar</option>
+                <option value="sisa">Sisa Belum Terbayar</option>
+              </select>
+            </div>
+            <div class="leg-wrap">
+              <div class="leg" id="unBarLeg"></div>
+              <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+            </div>
+          </div>
+          <div class="chart tall"><canvas id="unitBarChart"></canvas></div>
+          <div class="note">Batang Terkontrak dan Sisa Belum Terkontrak ditumpuk, sehingga tingginya sama dengan batang SKKO (Sisa Belum Terkontrak = SKKO − Terkontrak). Batang Realisasi Bayar dan Sisa Belum Terbayar ditumpuk, sehingga tingginya sama dengan batang Terkontrak (Sisa Belum Terbayar = Terkontrak − Realisasi Bayar).</div>
+        </div>
+
+        <div class="grid">
+          <div class="box">
+            <h3>% Terkontrak vs % Realisasi per Unit</h3>
+            <div class="ctrl-row">
+              <div class="chart-toolbar"><label for="unitPctSort">Urutkan</label>
+                <select id="unitPctSort">
+                  <option value="all" selected>Semua parameter</option>
+                  <option value="pctKon">% Terkontrak</option>
+                  <option value="pctRb">% Realisasi thd Terkontrak</option>
+                </select>
+              </div>
+              <div class="leg-wrap">
+                <div class="leg" id="unPctLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+            </div>
+            <div class="chart tall"><canvas id="unitPctChart"></canvas></div>
+          </div>
+          <div class="box">
+            <h3>Sisa SKKO Belum Terkontrak per Unit (Rp Miliar)</h3>
+            <div class="status-legend" style="margin:0 0 12px">
+              <span class="sl-bad"><i style="background:#B23A2E"></i>≥ Rp5,0 M</span>
+              <span class="sl-warn"><i style="background:#C9A227"></i>Rp1,0 – 5,0 M</span>
+              <span class="sl-good"><i style="background:#159A98"></i>Rp0,0 – 1,0 M</span>
+              <span class="sl-neg"><i style="background:#000000"></i>&lt; Rp0,0 M (Kontrak &gt; SKKO)</span>
+            </div>
+            <div class="note">Sisa SKKO = Nilai SKKO − Total Terkontrak per unit.</div>
+            <div class="chart tall"><canvas id="unitSisaSkkiChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Detail Lengkap per Unit (Rp)</h3>
+          <div class="table-wrap">
+            <table id="unitTable">
+              <thead>
+                <tr>
+                  <th>Unit</th><th>SKKO</th><th>Nota Dinas</th><th>Terkontrak (SPK)</th><th>%Terkontrak</th>
+                  <th>Permintaan Bayar</th><th>Realisasi Bayar</th><th>% Realisasi thd Terkontrak</th><th>Sisa Belum Terbayar</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot id="unitTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ANALISIS & REKOMENDASI ===================== -->
+    <section id="insight" class="panel">
+      <div class="section">
+        <h2 class="section-title"><span class="num">04</span>Temuan Utama</h2>
+        <div class="rule"></div>
+
+        <h3 class="sub-title" style="margin-top:6px">Konteks Isu Strategis Lokal, Nasional, dan Global</h3>
+        <p class="intro" style="margin-bottom:6px">Isu-isu berikut menjadi latar belakang temuan di bawah. Hubungannya dengan data ditunjukkan pada setiap poin.</p>
+        <div class="ctx-grid">
+          <div class="ctx-card">
+            <div class="k">Lokal</div>
+            <h4>Siaga Nataru di Jawa Tengah</h4>
+            <div class="value">3.440 personel</div>
+            <div class="small" style="margin-bottom:8px">86 posko, siaga 18 Des 2026 – 8 Jan 2027</div>
+            <ul><li>Masa siaga berimpit dengan tutup tahun: verifikasi BAST dan invoice untuk selisih tagihan Rp161,3 M perlu petugas yang ditunjuk khusus.</li><li>Keandalan saat Nataru bergantung pada pemeliharaan instalasi dan sarana; INS dan SRN masih menyisakan tagihan Rp83,1 M dan Rp23,8 M.</li><li>UP3 dengan realisasi rendah (Tegal, Purwokerto, Magelang) perlu dipantau agar pembayaran mitra tidak tertunda selama siaga.</li></ul>
+            <div class="small">Sumber: <a href="https://jateng.antaranews.com/berita/659291/pln-siagakan-3440-personel-dan-86-posko-di-jawa-tengah-jaga-keandallan-saat-nataru" target="_blank" rel="noopener">ANTARA Jateng</a></div>
+          </div>
+          <div class="ctx-card">
+            <div class="k">Nasional</div>
+            <h4>Tekanan Subsidi & Kompensasi</h4>
+            <div class="value">Rp475,3 T</div>
+            <div class="small" style="margin-bottom:8px">Subsidi & kompensasi s.d. November 2026 (106,3% target APBN)</div>
+            <ul><li>Pemerintah menyatakan masih akan mencairkan lebih dari Rp100 T kepada PLN dan Pertamina pada Desember 2026.</li><li>PLN memproyeksikan subsidi dan kompensasi listrik naik dari Rp245 T (2026) menjadi Rp325 T (2027); disiplin biaya operasi berpotensi makin disorot.</li><li>Implikasi: sisa SKKO Rp160,9 M dan selisih AO–SKKO Rp1.312,1 M perlu penjelasan yang dapat diaudit.</li></ul>
+            <div class="small">Sumber: <a href="https://infobanknews.com/beban-subsidi-energi-membengkak-pemerintah-kembali-kucurkan-rp100-triliun" target="_blank" rel="noopener">Infobanknews</a> · <a href="https://industri.kontan.co.id/news/pln-proyeksikan-subsidi-listrik-naik-jadi-rp-325-triliun-pada-2027" target="_blank" rel="noopener">Kontan</a></div>
+          </div>
+          <div class="ctx-card">
+            <div class="k">Global</div>
+            <h4>Minyak, Rupiah & Suku Bunga</h4>
+            <div class="value">Rp18.413/US$</div>
+            <div class="small" style="margin-bottom:8px">BI-Rate 6,25%; Brent sekitar US$90 (pekan ke-3 Desember 2026)</div>
+            <ul><li>Serangan terhadap kapal tanker di kawasan Teluk mendorong harga Brent naik lebih dari 6% dalam sepekan.</li><li>Rupiah yang lemah berisiko menaikkan harga material impor untuk pemeliharaan pada kontrak 2027.</li><li>Harga energi dapat memengaruhi biaya pembelian tenaga listrik; PTL memegang sisa SKKO terbesar (Rp54,9 M).</li></ul>
+            <div class="small">Sumber: <a href="https://legawa.com/ekonomi/kilas-ekonomi-20-desember-2026/" target="_blank" rel="noopener">Kilas Ekonomi 20 Des 2026</a></div>
+          </div>
+        </div>
+        <div class="callout"><b>Cara membaca:</b> angka konteks berasal dari pemberitaan Desember 2026; kalimat implikasi terhadap data AO adalah analisis, bukan isi sumber.</div>
+
+        <div class="insight-grid">
+          <div class="ins ok">
+            <div class="ins-title">Komitmen Hampir Penuh, Hampir Seluruhnya Terkontrak</div>
+            <div class="ins-text">Total komitmen Rp1.370,3 M (89,49% SKKO), dan 99,68% dari komitmen sudah berupa SPK terkontrak. Nota Dinas tinggal Rp4,3 M.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">Realisasi 67,96% dari SKKO, Tagihan Tertinggal Rp161,3 M</div>
+            <div class="ins-text">Permintaan bayar Rp1.201,9 M sudah diajukan, tetapi realisasi baru Rp1.040,5 M. Selisih ini perlu dikejar sebelum tutup tahun.</div>
+          </div>
+          <div class="ins danger">
+            <div class="ins-title">PTL &amp; INS Penyumbang Sisa SKKO Terbesar</div>
+            <div class="ins-text">Sisa SKKO Rp160,9 M (10,51%). PTL Rp54,9 M (34,1%) dan INS Rp35,3 M menyumbang lebih dari separuh sisa tersebut.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">SDM: AO Besar, SKKO Hanya 1,3%</div>
+            <div class="ins-text">SDM memegang AO Rp1.060,9 M (37,31% AO), tetapi SKKO-nya hanya Rp20,0 M. Basis AO dan SKKO perlu dikonfirmasi.</div>
+          </div>
+          <div class="ins ok">
+            <div class="ins-title">INS Penyerap SKKO Terbesar</div>
+            <div class="ins-text">INS memegang SKKO Rp761,1 M (49,71% SKKO) dengan realisasi Rp536,3 M atau 70,46% dari SKKO-nya.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">BBM &amp; SEWAAHG Realisasi atau Tagihan Melampaui Kontrak</div>
+            <div class="ins-text">BBM merealisasikan Rp1,53 M terhadap SPK Rp1,43 M. SEWAAHG mengajukan permintaan bayar Rp15,1 M terhadap SPK Rp12,5 M.</div>
+          </div>
+          <div class="ins danger">
+            <div class="ins-title">TUL Tertinggal Jauh</div>
+            <div class="ins-text">Hanya 1 dari 3 PRK yang terkontrak, nilai terkontrak 14% dari SKKO, dan realisasi baru 7% dari SKKO.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">13 PRK Belum Terkontrak</div>
+            <div class="ins-text">Dari 353 PRK, 340 (96,32%) sudah terkontrak. Sisa 13 PRK ada di AGA (4), MUM (4), TUL (2), BBM (1), INS (1), dan SRN (1).</div>
+          </div>
+          <div class="ins danger">
+            <div class="ins-title">Level UID Memegang 86% SKKO</div>
+            <div class="ins-text">UID Jateng &amp; DIY mencatat SKKO Rp1.318,96 M dari Rp1.531,2 M. Sisa belum terbayar Rp274,7 M atau 84% dari total berada di level UID.</div>
+          </div>
+          <div class="ins ok">
+            <div class="ins-title">Unit Lapangan Menyerap 71% SKKO</div>
+            <div class="ins-text">Di luar UID, unit mencapai realisasi 71,21% dari SKKO-nya. UP3 Surakarta mencapai 86,88% dari terkontrak dan UP2D Jateng &amp; DIY 82,34%.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">Tiga UP3 Realisasi di Bawah 65%</div>
+            <div class="ins-text">Realisasi terhadap terkontrak masih rendah di UP3 Tegal (61,09%), UP3 Purwokerto (62,27%), dan UP3 Magelang (64,51%).</div>
+          </div>
+          <div class="ins danger">
+            <div class="ins-title">Kontrak UP3 Yogyakarta &amp; Permintaan Bayar UP3 Klaten Perlu Verifikasi</div>
+            <div class="ins-text">Kontrak Yogyakarta 102% dari SKKO (selisih minus Rp0,05 M). Permintaan bayar UP3 Klaten Rp9,9 M melampaui SPK Rp8,7 M.</div>
+          </div>
+                  <div class="ins danger">
+            <div class="ins-title">AO Rp1.312,1 M Belum Menjadi SKKO</div>
+            <div class="ins-text">Sebesar 46,15% AO belum menjadi SKKO. SDM menyumbang Rp1.040,9 M (79%) dan PTL Rp182,6 M.</div>
+          </div>
+          <div class="ins danger">
+            <div class="ins-title">95,8% Selisih Tagihan Ada di Tiga Program</div>
+            <div class="ins-text">INS Rp83,1 M, AGA Rp47,8 M, dan SRN Rp23,8 M membentuk Rp154,6 M dari selisih Rp161,3 M.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">BBM & SRN Melampaui Batas</div>
+            <div class="ins-text">Realisasi BBM Rp1,53 M atau 102,6% dari SKKO. SKKO SRN Rp189,8 M melampaui AO Rp189,6 M.</div>
+          </div>
+          <div class="ins warn">
+            <div class="ins-title">Jumlah PRK Dua Tab Tidak Sama</div>
+            <div class="ins-text">Tab per program mencatat 340/353 PRK, sedangkan tab per unit 344/356. Perlu rekonsiliasi.</div>
+          </div>
+</div>
+        <div class="grid"><div class="box"><h3>5 Selisih Tagihan Terbesar (PB − Realisasi)</h3><div class="rank-list"><div class="rank-row"><div class="rank-no">1</div><div class="rank-info"><div class="rank-label">INS</div><div class="bar-bg"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="rank-value">Rp83,1 M</div></div><div class="rank-row"><div class="rank-no">2</div><div class="rank-info"><div class="rank-label">AGA</div><div class="bar-bg"><div class="bar-fill" style="width:57.5%"></div></div></div><div class="rank-value">Rp47,8 M</div></div><div class="rank-row"><div class="rank-no">3</div><div class="rank-info"><div class="rank-label">SRN</div><div class="bar-bg"><div class="bar-fill" style="width:28.6%"></div></div></div><div class="rank-value">Rp23,8 M</div></div><div class="rank-row"><div class="rank-no">4</div><div class="rank-info"><div class="rank-label">SEWAAHG</div><div class="bar-bg"><div class="bar-fill" style="width:2.6%"></div></div></div><div class="rank-value">Rp2,2 M</div></div><div class="rank-row"><div class="rank-no">5</div><div class="rank-info"><div class="rank-label">NONAHG</div><div class="bar-bg"><div class="bar-fill" style="width:1.8%"></div></div></div><div class="rank-value">Rp1,5 M</div></div></div></div><div class="box"><h3>5 Selisih AO − SKKO Terbesar</h3><div class="rank-list"><div class="rank-row"><div class="rank-no">1</div><div class="rank-info"><div class="rank-label">SDM</div><div class="bar-bg"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="rank-value">Rp1.040,9 M</div></div><div class="rank-row"><div class="rank-no">2</div><div class="rank-info"><div class="rank-label">PTL</div><div class="bar-bg"><div class="bar-fill" style="width:17.5%"></div></div></div><div class="rank-value">Rp182,6 M</div></div><div class="rank-row"><div class="rank-no">3</div><div class="rank-info"><div class="rank-label">INS</div><div class="bar-bg"><div class="bar-fill" style="width:4.0%"></div></div></div><div class="rank-value">Rp41,1 M</div></div><div class="rank-row"><div class="rank-no">4</div><div class="rank-info"><div class="rank-label">MUM</div><div class="bar-bg"><div class="bar-fill" style="width:3.0%"></div></div></div><div class="rank-value">Rp31,2 M</div></div><div class="rank-row"><div class="rank-no">5</div><div class="rank-info"><div class="rank-label">NONAHG</div><div class="bar-bg"><div class="bar-fill" style="width:0.7%"></div></div></div><div class="rank-value">Rp7,4 M</div></div></div></div></div>
+
+        <h3 class="sub-title" style="margin-top:30px">Temuan per Tab</h3>
+        <p class="intro" style="margin-bottom:14px">Seluruh uraian temuan dikumpulkan di sini. Angka pada setiap uraian sama dengan kartu skor, grafik, dan tabel pada tab asalnya.</p>
+
+        <h4 class="topic-h">Tab 01 · Overview</h4>
+        <div class="grid">
+          <div class="callout teal"><b>Realisasi 67,96% dari SKKO.</b> Realisasi Rp1.040,5 M dari SKKO Rp1.531,2 M. Selisih tagihan Rp161,3 M masih terbuka.</div>
+          <div class="callout blue"><b>Komitmen 89,49% dari SKKO.</b> Terkontrak Rp1.365,9 M dan sisa SKKO yang belum berkomitmen Rp160,9 M.</div>
+          <div class="callout"><b>AO Terkonsentrasi di SDM &amp; INS.</b> SDM memegang 37,31% dan INS 28,21% dari total AO Rp2.843,3 M.</div>
+          <div class="callout red"><b>13 PRK Belum Terkontrak.</b> Capaian PRK 340 dari 353 (96,32%) perlu dituntaskan sebelum tutup tahun anggaran.</div>
+        </div>
+
+        <h4 class="topic-h">Tab 02 · Program &amp; Komitmen</h4>
+        <div class="grid">
+          <div class="callout teal"><b>INS — Penyerap Terbesar.</b> SKKO Rp761,1 M dengan terkontrak 95% dan realisasi 70% dari SKKO.</div>
+          <div class="callout red"><b>TUL — Realisasi Terendah.</b> Realisasi 7% dari SKKO dan hanya 1 dari 3 PRK yang terkontrak.</div>
+          <div class="callout"><b>SDM — Basis Anggaran Perlu Dikonfirmasi.</b> AO Rp1.060,9 M, tetapi SKKO Rp20,0 M dengan realisasi 37%.</div>
+          <div class="callout"><b>KIT — PRK Terkontrak, Nilai 15%.</b> PRK 1 dari 1 sudah terkontrak, tetapi nilai terkontrak baru Rp0,99 M dari SKKO Rp6,70 M.</div>
+        </div>
+
+        <h4 class="topic-h">Tab 03 · AO Per Unit</h4>
+        <div class="grid">
+          <div class="callout red"><b>Level UID Mendominasi SKKO.</b> UID Jateng &amp; DIY mencatat Rp1.318,96 M dari SKKO Rp1.531,2 M, dengan sisa belum terbayar Rp274,7 M.</div>
+          <div class="callout teal"><b>UP3 Surakarta — Penagihan Tinggi.</b> Realisasi 86,88% dari terkontrak dengan sisa belum terbayar Rp2,3 M.</div>
+          <div class="callout red"><b>UP3 Tegal, Purwokerto &amp; Magelang.</b> Realisasi terhadap terkontrak masih 61–65%, sisa belum terbayar masing-masing Rp5,9 M, Rp4,6 M, dan Rp3,7 M.</div>
+          <div class="callout"><b>UP3 Kudus — Nota Dinas Terbesar.</b> Nota Dinas Rp3,99 M atau 17% dari komitmen unit, perlu segera dikonversi menjadi SPK.</div>
+        </div>
+
+        <h2 class="section-title" style="margin-top:34px"><span class="num">05</span>Rekomendasi</h2>
+        <div class="rule"></div>
+        <div class="reco">
+          <div class="reco-card"><div class="k">Rekomendasi 1 · Pengejaran Tagihan</div><p>Realisasi baru 67,96% dari SKKO dengan selisih tagihan Rp161,3 M. Susun rencana bayar per unit dan pastikan BAST serta invoice siap sebelum tutup tahun.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 2 · Verifikasi BBM</div><p>Realisasi BBM Rp1,53 M melampaui SPK Rp1,43 M. Periksa apakah ada tambahan kontrak yang belum tercatat atau kesalahan input.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 3 · Verifikasi SEWAAHG</div><p>Permintaan bayar Rp15,1 M melampaui SPK Rp12,5 M. Pastikan tagihan sudah sesuai dengan nilai kontrak sebelum dibayarkan.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 4 · Sisa SKKO PTL &amp; INS</div><p>Sisa SKKO PTL Rp54,9 M dan INS Rp35,3 M menyumbang lebih dari separuh sisa. Jadwalkan kontrak lanjutan agar sisa tidak berakhir sebagai anggaran tak terpakai.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 5 · Basis Anggaran SDM</div><p>AO SDM Rp1.060,9 M tidak sebanding dengan SKKO Rp20,0 M. Konfirmasi komponen AO yang tidak berbentuk kontrak dan tetapkan basis pencatatan yang sama.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 6 · Penuntasan TUL</div><p>Realisasi TUL baru 7% dari SKKO dan 2 PRK belum terkontrak. Susun jadwal lelang dan kontrak per PRK sebagai prioritas.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 7 · PRK Belum Terkontrak</div><p>Tiga belas PRK belum terkontrak (AGA 4, MUM 4, TUL 2, BBM, INS, dan SRN masing-masing 1). Tetapkan batas waktu kontrak untuk setiap PRK.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 8 · Nilai Terkontrak KIT</div><p>PRK KIT sudah terkontrak, tetapi nilainya hanya 15% dari SKKO. Periksa apakah kontrak sudah sesuai lingkup atau perlu addendum.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 9 · Distribusi dari UID ke Unit</div><p>Sebesar 86% SKKO masih di level UID. Tetapkan rencana distribusi nilai ke unit agar penagihan dapat didampingi di tingkat unit.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 10 · Nota Dinas UP3 Kudus</div><p>Nota Dinas Rp3,99 M masih ada di UP3 Kudus. Tetapkan batas waktu konversi menjadi SPK dan laporkan yang belum terkonversi.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 11 · Quality Gate Data</div><p>Kontrak UP3 Yogyakarta melampaui SKKO dan permintaan bayar UP3 Klaten melampaui SPK. Wajibkan catatan penjelasan untuk setiap nilai yang melampaui batas.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 12 · Belajar dari yang Tuntas</div><p>Dokumentasikan praktik UP3 Surakarta (realisasi 86,88% dari terkontrak) dan program INS yang realisasinya di atas 70% sebagai acuan unit lain.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 13 · Siaga Tagihan Akhir Tahun</div><p>Selama siaga Nataru, bentuk tim verifikasi dengan target harian untuk INS, AGA, dan SRN yang memegang 95,8% selisih tagihan.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 14 · Rekonsiliasi AO, SKKO & PRK</div><p>Jelaskan selisih AO–SKKO Rp1.312,1 M serta perbedaan PRK 353 dan 356 sebelum laporan tahunan dikunci.</p></div>
+          <div class="reco-card"><div class="k">Rekomendasi 15 · Mitigasi Harga & Kurs 2027</div><p>Untuk kontrak 2027, petakan material impor, sertakan asumsi kurs, dan siapkan urutan prioritas pekerjaan keandalan.</p></div>
+        </div>
+
+        <div class="callout red"><b>Catatan Basis Data:</b> Footnote Excel “TOTAL AO” Rp56.999,5 M berbeda jauh dari jumlah kolom Nilai AO (Rp2.843,3 M), sehingga dashboard memakai jumlah kolom; cakupan kedua angka perlu dikonfirmasi. Total AKO Rp3.383,9 M hanya tersedia tanpa rincian. Persentase dihitung ulang dari nilai rupiah. Jumlah PRK per unit (356) berbeda dengan per program (353).</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>Sumber: Data AO &amp; Realisasi Bayar Internal · PLN UID Jawa Tengah</div>
+      <div>Data update 10 Desember 2026 · Strictly Private &amp; Confidential</div>
+    </div>
+  </footer>
+
+  <script>
+/* ---------- HELPERS ---------- */
+const C = {
+  pln:'#0B2E4F', pln2:'#12406B', gold:'#C9A227', blue:'#2877A8', teal:'#0E7C7B',
+  green:'#1E7A4C', greenL:'#159A98', amber:'#C9A227', red:'#B23A2E', purple:'#7656A6',
+  text2:'#41526B', grid:'#E7E9EC'
+};
+Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
+Chart.defaults.color = C.text2;
+Chart.defaults.font.size = 11;
+Chart.defaults.font.weight = '400';
+Chart.defaults.plugins.tooltip.titleFont = {weight:'700'};
+Chart.defaults.plugins.tooltip.bodyFont  = {weight:'400'};
+
+const M = v => v/1e9;
+const pct = (a,b) => b>0 ? (a/b*100) : 0;
+const sum = (arr,f) => arr.reduce((s,x)=>s+f(x),0);
+const fmtM = v => 'Rp' + v.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' M';
+const fmtIDR = v => v.toLocaleString('id-ID',{maximumFractionDigits:0});
+const fmtPct = (v,d=2) => v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}) + '%';
+
+const charts = {};
+
+const LEGDEF = {};
+const LEG_REDRAW = {};
+function togArr(a,i){
+  if(a[i] && a.filter(Boolean).length===1) return false;
+  a[i] = !a[i]; return true;
+}
+const LEGVIS = {};
+function defLegend(chartKey, el, series){
+  LEGDEF[chartKey] = {el, series};
+  if(!LEGVIS[el]) LEGVIS[el] = series.map(()=>true);
+}
+function legParam(chartKey, map, val){
+  const d = LEGDEF[chartKey]; if(!d) return;
+  const only = map[val];
+  LEGVIS[d.el] = d.series.map((x,i)=> only === -1 ? true : i === only);
+}
+function legVis(chartKey){
+  const d = LEGDEF[chartKey];
+  return (d && LEGVIS[d.el]) || [];
+}
+function legSet(chartKey){
+  const d = LEGDEF[chartKey]; if(!d) return;
+  const c = charts[chartKey]; if(!c) return;
+  const el = document.getElementById(d.el);
+  const v = LEGVIS[d.el];
+  el.innerHTML = d.series.map((x,i)=>`<span data-i="${i}" class="${v[i]?'':'off'}"><i class="${x.dot?'dot':''}" style="${x.dot?`background:${x.fill||'#FFFFFF'};border:2px solid ${x.color}`:`background:${x.color}${x.line?`;border:1px solid ${x.line};box-sizing:border-box`:''}`}"></i>${x.label}</span>`).join('');
+  el.onclick = e=>{
+    const t = e.target.closest('span[data-i]'); if(!t) return;
+    if(!togArr(v, +t.dataset.i)) return;
+    markLegCustom(d.el);
+    if (LEG_REDRAW[chartKey]) LEG_REDRAW[chartKey](); else legSet(chartKey);
+  };
+  el.dataset.chart = chartKey;
+  v.forEach((on,i)=>c.setDatasetVisibility(i,on));
+  c.update('none');
+}
+
+defLegend('disburse','disLegend',[{label:'Nilai SKKO (Rp M)',color:C.pln},{label:'Realisasi Bayar (Rp M)',color:'#0B2E4F73',line:'#0B2E4F'},{label:'% Realisasi Bayar thd SKKO',color:'#0B2E4F',dot:true,fill:'#0B2E4F99'}]);
+
+const gridY = {grid:{color:C.grid},ticks:{callback:v=>v.toLocaleString('id-ID')}};
+
+const TAB_KEY = 'anggaranOperasi.activeTab';
+const FIRST_TAB = (()=>{ const t = document.querySelector('.tab'); return t ? t.dataset.tab : null; })();
+function navType(){
+  try{
+    const n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if(n && n.type) return n.type;
+    if(performance.navigation) return performance.navigation.type === 1 ? 'reload'
+                              : performance.navigation.type === 2 ? 'back_forward' : 'navigate';
+  }catch(e){}
+  return 'navigate';
+}
+const TAB_STORE = (()=>{
+  try{ sessionStorage.setItem(TAB_KEY+'#probe','1'); sessionStorage.removeItem(TAB_KEY+'#probe'); return sessionStorage; }
+  catch(e){ return { getItem(){ return null; }, setItem(){}, removeItem(){} }; }
+})();
+function readTab(){ try{ return TAB_STORE.getItem(TAB_KEY); }catch(e){ return null; } }
+function writeTab(v){ try{ v ? TAB_STORE.setItem(TAB_KEY, v) : TAB_STORE.removeItem(TAB_KEY); }catch(e){} }
+
+function toTop(){
+  window.scrollTo({top:0, behavior:'auto'});
+  requestAnimationFrame(()=>window.scrollTo({top:0, behavior:'auto'}));
+  setTimeout(()=>window.scrollTo({top:0, behavior:'auto'}), 120);
+}
+function activateTab(name, opts){
+  const btn = document.querySelector('.tab[data-tab="'+name+'"]');
+  const panel = document.getElementById(name);
+  if(!btn || !panel) return false;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  panel.classList.add('active');
+  if(!opts || opts.scrollTop !== false) toTop();
+  setTimeout(()=>Object.values(charts).forEach(c=>c && c.resize()),100);
+  return true;
+}
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    activateTab(this.dataset.tab);
+    writeTab(this.dataset.tab);
+  });
+});
+(function initTab(){
+  const tipe = navType();
+  try{ history.scrollRestoration = (tipe === 'reload') ? 'auto' : 'manual'; }catch(e){}
+  if(tipe !== 'reload') window.addEventListener('load', toTop, {once:true});
+  if(tipe === 'reload'){
+    const saved = readTab();
+    if(saved) activateTab(saved, {scrollTop:false});
+    return;
+  }
+  writeTab(null);
+  if(tipe === 'back_forward'){ activateTab(FIRST_TAB); toTop(); }
+})();
+window.addEventListener('pageshow', e=>{
+  if(!e.persisted) return;
+  writeTab(null);
+  if(FIRST_TAB) activateTab(FIRST_TAB);
+  toTop();
+});
+
+function makeTableSortable(table, skipFirst){
+  const headers = table.querySelectorAll('thead th');
+  headers.forEach((th,col)=>{
+    if(skipFirst && col===0) return;
+    th.title = 'Klik untuk mengurutkan';
+    const ic = document.createElement('span');
+    ic.className = 'sort-ic';
+    ic.textContent = '↕';
+    th.appendChild(ic);
+    th.addEventListener('click',()=>{
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.rows);
+      const dir = th.dataset.sortDir==='asc' ? 'desc' : 'asc';
+      headers.forEach(h=>{
+        delete h.dataset.sortDir;
+        h.classList.remove('sort-asc','sort-desc');
+        const s = h.querySelector('.sort-ic'); if(s) s.textContent='↕';
+      });
+      th.dataset.sortDir = dir;
+      th.classList.add(dir==='asc'?'sort-asc':'sort-desc');
+      th.querySelector('.sort-ic').textContent = dir==='asc'?'↑':'↓';
+      const parse = row => {
+        const t = row.cells[col].textContent.trim();
+        const n = parseFloat(t.replace(/\./g,'').replace(/,/g,'.').replace(/%/g,'').replace(/[()]/g,''));
+        return Number.isNaN(n) ? t.toLowerCase() : n;
+      };
+      rows.sort((a,b)=>{
+        const av=parse(a), bv=parse(b);
+        if(typeof av==='number' && typeof bv==='number') return dir==='asc'?av-bv:bv-av;
+        return dir==='asc'?String(av).localeCompare(String(bv),'id'):String(bv).localeCompare(String(av),'id');
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+    });
+  });
+}
+
+/* ---------- DATA: PROGRAM (sesuai Excel tab Program & Komitmen, Rupiah) ---------- */
+const programs = [
+  {code:'AGA', name:'Administrasi Niaga', color:'#C9A227',
+   ao:339012722171, skko:338588827233, prkT:59, prkK:55, nd:0, spk:331565079695, pb:293016406179, rb:245229171095},
+  {code:'BBM', name:'Bahan Bakar dan Pelumas', color:'#7A8BA6',
+   ao:3293728000, skko:1494575007, prkT:2, prkK:1, nd:0, spk:1425445350, pb:1606787207, rb:1532960632},
+  {code:'INS', name:'Pemeliharaan Instalasi', color:'#0B2E4F',
+   ao:802233378991, skko:761112696198, prkT:65, prkK:64, nd:4292629437, spk:721512734235, pb:619345426638, rb:536287017999},
+  {code:'KIT', name:'Pemeliharaan Instalasi Pembangkit', color:'#0E7C7B',
+   ao:6698563345, skko:6698563345, prkT:1, prkK:1, nd:0, spk:990216348, pb:990216348, rb:990216348},
+  {code:'MUM', name:'Administrasi Umum', color:'#7656A6',
+   ao:67072810365, skko:35893958505, prkT:142, prkK:138, nd:0, spk:33158452858, pb:31730020593, rb:30710990645},
+  {code:'NONAHG', name:'Sewa Non AHG', color:'#B8872F',
+   ao:28682112277, skko:21330325840, prkT:1, prkK:1, nd:0, spk:18140636603, pb:16932447953, rb:15476902178},
+  {code:'PTL', name:'Pembelian Tenaga Listrik', color:'#6B8F3C',
+   ao:309533104000, skko:126955752235, prkT:1, prkK:1, nd:0, spk:72091617826, pb:72043556798, rb:72043556798},
+  {code:'SDM', name:'Kepegawaian', color:'#2877A8',
+   ao:1060923246000, skko:19988197706, prkT:17, prkK:17, nd:0, spk:8646086452, pb:8675946883, rb:7367004842},
+  {code:'SEWAAHG', name:'Utang Usaha AHG', color:'#159A98',
+   ao:19868248016, skko:12942400784, prkT:2, prkK:2, nd:0, spk:12477105001, pb:15100534599, rb:12914029899},
+  {code:'SRN', name:'Pemeliharaan Sarana', color:'#A0526D',
+   ao:189596952346, skko:189807991651, prkT:60, prkK:59, nd:53307427, spk:163588568419, pb:140603918428, rb:116843072807},
+  {code:'TUL', name:'Pemeliharaan TUL', color:'#5B7C99',
+   ao:16388917491, skko:16388917491, prkT:3, prkK:1, nd:0, spk:2311486925, pb:1827791344, rb:1129453390}
+].map(p=>({...p, kom:p.nd+p.spk, sisa:p.skko-(p.nd+p.spk)}))
+ .sort((a,b)=>b.ao-a.ao);
+
+const TOT = {
+  ao:sum(programs,p=>p.ao), skko:sum(programs,p=>p.skko),
+  prkT:sum(programs,p=>p.prkT), prkK:sum(programs,p=>p.prkK), nd:sum(programs,p=>p.nd),
+  spk:sum(programs,p=>p.spk), kom:sum(programs,p=>p.kom), sisa:sum(programs,p=>p.sisa),
+  pb:sum(programs,p=>p.pb), rb:sum(programs,p=>p.rb)
+};
+
+/* ---------- PROGRAM TABLE ---------- */
+const pTbody = document.querySelector('#programTable tbody');
+programs.forEach(p=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><span class="unit-name" style="color:${p.color}">${p.code}</span> ${p.name}</td>
+    <td>${fmtIDR(p.ao)}</td>
+    <td>${fmtIDR(p.skko)}</td>
+    <td>${p.prkK}/${p.prkT}</td>
+    <td>${fmtPct(pct(p.prkK,p.prkT))}</td>
+    <td>${fmtIDR(p.nd)}</td>
+    <td>${fmtIDR(p.spk)}</td>
+    <td>${fmtIDR(p.kom)}</td>
+    <td>${fmtPct(pct(p.spk,p.skko))}</td>
+    <td>${fmtIDR(p.sisa)}</td>
+    <td>${fmtIDR(p.pb)}</td>
+    <td>${fmtIDR(p.rb)}</td>
+    <td>${fmtPct(pct(p.rb,p.skko))}</td>`;
+  pTbody.appendChild(tr);
+});
+const pTot = document.createElement('tr');
+pTot.className = 'total';
+pTot.innerHTML = `<td>TOTAL</td>
+  <td>${fmtIDR(TOT.ao)}</td>
+  <td>${fmtIDR(TOT.skko)}</td>
+  <td>${TOT.prkK}/${TOT.prkT}</td>
+  <td>${fmtPct(pct(TOT.prkK,TOT.prkT))}</td>
+  <td>${fmtIDR(TOT.nd)}</td>
+  <td>${fmtIDR(TOT.spk)}</td>
+  <td>${fmtIDR(TOT.kom)}</td>
+  <td>${fmtPct(pct(TOT.spk,TOT.skko))}</td>
+  <td>${fmtIDR(TOT.sisa)}</td>
+  <td>${fmtIDR(TOT.pb)}</td>
+  <td>${fmtIDR(TOT.rb)}</td>
+  <td>${fmtPct(pct(TOT.rb,TOT.skko))}</td>`;
+document.getElementById('programTableFoot').appendChild(pTot);
+
+/* ---------- PROGRESS LIST ---------- */
+const PROG_SORT = {
+  komPct: p=>pct(p.spk,p.skko),
+  disPct: p=>pct(p.rb,p.skko)
+};
+const progList = document.getElementById('progList');
+function renderProgList(key){
+  const sortBy = key==='all' ? 'komPct' : key;
+  const list = [...programs].sort((a,b)=>PROG_SORT[sortBy](b)-PROG_SORT[sortBy](a));
+  const showKom = key!=='disPct', showDis = key!=='komPct';
+  progList.innerHTML = '';
+  list.forEach(p=>{
+    const komPct = pct(p.spk,p.skko);
+    const disPct = pct(p.rb,p.skko);
+    const row = document.createElement('div');
+    row.innerHTML = `
+      <div class="prog-row" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#41526B;margin-bottom:4px"><span><strong style="color:${p.color}">${p.code}</strong> — ${p.name}</span><strong style="color:#0B2E4F">${fmtM(M(p.ao))}</strong></div>
+        ${showKom?`
+        <div style="height:6px;background:#E8EDF1;border-radius:6px;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${Math.min(komPct,100)}%;background:linear-gradient(90deg,#0B2E4F,#0E7C7B)"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7280;${showDis?'':'margin-bottom:0'}"><span>Terkontrak (SPK) thd SKKO</span><span>${fmtPct(komPct)}</span></div>`:''}
+        ${showDis?`
+        <div style="height:6px;background:#E8EDF1;border-radius:6px;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${Math.min(disPct,100)}%;background:#C9A227"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7280"><span>Realisasi Bayar thd SKKO</span><span>${fmtPct(disPct)}</span></div>`:''}
+      </div>`;
+    progList.appendChild(row);
+  });
+}
+const progSortEl = document.getElementById('progSort');
+progSortEl.addEventListener('change',()=>renderProgList(progSortEl.value));
+renderProgList(progSortEl.value);
+
+/* ---------- FUNNEL ---------- */
+charts.funnel = new Chart(document.getElementById('funnelChart'), {
+  type:'bar',
+  data:{
+    labels:['Nilai AO','SKKO','Total Komitmen','Permintaan Bayar','Realisasi Bayar'],
+    datasets:[{
+      data:[M(TOT.ao),M(TOT.skko),M(TOT.kom),M(TOT.pb),M(TOT.rb)],
+      backgroundColor:[C.pln,C.blue,C.teal,C.gold,C.greenL], borderRadius:0, maxBarThickness:32
+    }]
+  },
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmtM(c.raw)}}},
+    scales:{x:{grid:{color:C.grid},ticks:{callback:v=>v.toLocaleString('id-ID')}}, y:{grid:{display:false}}}
+  }
+});
+
+/* ---------- DONUT PROGRAM ---------- */
+const mod2 = a => { a = a % (2*Math.PI); return a < 0 ? a + 2*Math.PI : a; };
+const alphaHex = a => Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
+
+function pulseLoop(chart){
+  if(chart._pulseRaf) return;
+  const step = () => {
+    chart._pulseRaf = null;
+    if(!chart._pulse){ try{ chart.draw(); }catch(e){} return; }
+    try{ chart.draw(); }catch(e){ chart._pulse = null; return; }
+    chart._pulseRaf = requestAnimationFrame(step);
+  };
+  chart._pulseRaf = requestAnimationFrame(step);
+}
+
+function setDonutHover(chart,hit,p){
+  const st = chart._dfx;
+  const vis = hit >= 0 && chart.getDataVisibility(hit);
+  const want = (vis && st) ? hit : -1;
+  chart.canvas.style.cursor = want >= 0 ? 'pointer' : 'default';
+  if(want === (chart._dhover ?? -1)){
+    if(want >= 0){
+      chart.setActiveElements([{datasetIndex:0,index:want}]);
+      chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p || {x:0,y:0});
+      chart.draw();
+    }
+    return;
+  }
+  chart._dhover = want;
+  if(want >= 0){
+    chart.setActiveElements([{datasetIndex:0,index:want}]);
+    chart.tooltip.setActiveElements([{datasetIndex:0,index:want}],p || {x:0,y:0});
+    const ds = chart.data.datasets[0];
+    chart._pulse = {i:want, color:(ds.glowColors || ds.backgroundColor)[want]};
+    pulseLoop(chart);
+  } else {
+    chart.setActiveElements([]);
+    chart.tooltip.setActiveElements([],{x:0,y:0});
+    chart._pulse = null;
+    if(chart.canvas.id === 'donutChart') hideAiDonutPopup();
+  }
+  chart.update('none');
+}
+
+function drawDonutGlow(chart,ctx,arcs){
+  const pl = chart._pulse;
+  if(!pl || pl.i === undefined || !arcs[pl.i]) return;
+  const ha = arcs[pl.i], now = performance.now();
+  for(let k = 0; k < 2; k++){
+    const ph = ((now/1400)+k*0.5) % 1, r = ha.outerRadius+3+ph*16, a = 1-ph;
+    ctx.beginPath(); ctx.arc(ha.x,ha.y,r,ha.startAngle,ha.endAngle);
+    ctx.lineWidth = 3; ctx.strokeStyle = pl.color+alphaHex(a*0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ha.x,ha.y,ha.outerRadius+1,ha.startAngle,ha.endAngle);
+    ctx.lineWidth = 1; ctx.strokeStyle = pl.color+alphaHex(a*0.5); ctx.stroke();
+  }
+}
+
+const centerTextPlugin = {
+  id:'centerText',
+  afterDraw(chart){
+    const cv = chart.canvas;
+    const val = cv.dataset.center;
+    if(!val) return;
+    const el = chart.getDatasetMeta(0).data[0];
+    if(!el) return;
+    const {x, y, innerRadius} = el;
+    const ctx = chart.ctx;
+    const maxW = innerRadius*1.8;
+    ctx.save();
+    let fs = Math.round(innerRadius*0.5);
+    ctx.font = `700 ${fs}px Arial, Helvetica, sans-serif`;
+    while(ctx.measureText(val).width > maxW && fs > 8){ fs--; ctx.font = `700 ${fs}px Arial, Helvetica, sans-serif`; }
+    ctx.fillStyle = C.pln; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(val,x,y+fs*0.35);
+    const lab = cv.dataset.label;
+    if(lab){
+      const fl = Math.max(9,Math.round(fs*0.42));
+      ctx.font = `600 ${fl}px Arial, Helvetica, sans-serif`;
+      ctx.fillStyle = '#6B7280';
+      ctx.fillText(lab.toUpperCase(),x,y-fs*0.85);
+    }
+    ctx.restore();
+  }
+};
+
+const donutFx = {
+  id:'donutFx',
+  beforeLayout(chart){
+    chart.options.layout.padding = {left:8,right:8,top:8,bottom:8};
+    chart.options.radius = Math.min(chart.width*0.42, chart.height*0.44);
+  },
+  afterEvent(chart,args){
+    const st = chart._dfx; if(!st) return;
+    const e = args.event;
+    if(e.type === 'mouseout'){ setDonutHover(chart,-1,null); return; }
+    if(e.x == null) return;
+    const p = {x:e.x, y:e.y};
+    let hit = -1;
+    const dx = p.x-st.cx, dy = p.y-st.cy, d = Math.hypot(dx,dy);
+    if(d >= st.inner && d <= st.R+8){
+      const a = Math.atan2(dy,dx);
+      for(const A of st.arcs){
+        if(!A.vis) continue;
+        if(mod2(a-A.s) <= A.e-A.s){ hit = A.i; break; }
+      }
+    }
+    if(e.type === 'click' && e.native && e.native.pointerType === 'touch'){
+      setDonutHover(chart, hit, p);
+      return;
+    }
+    if(e.type === 'click'){
+      if(hit >= 0){
+        hideAiDonutPopup();
+        chart.setActiveElements([]);
+        chart.tooltip.setActiveElements([],{x:0,y:0});
+        chart._pulse = null; chart._dhover = -1;
+        chart.toggleDataVisibility(hit);
+        chart.update();
+      }
+      return;
+    }
+    setDonutHover(chart,hit,p);
+  },
+  afterDraw(chart){
+    const arcs = chart.getDatasetMeta(0).data;
+    if(!arcs.length) return;
+    const a0 = arcs[0];
+    chart._dfx = {
+      arcs:arcs.map((a,i)=>({i, s:a.startAngle, e:a.endAngle, vis:chart.getDataVisibility(i) && a.endAngle > a.startAngle})),
+      cx:a0.x, cy:a0.y, R:a0.outerRadius, inner:a0.innerRadius
+    };
+    document.querySelectorAll('#aiDonutLegend button').forEach(button=>{
+      const visible = chart.getDataVisibility(+button.dataset.i);
+      button.classList.toggle('off',!visible); button.setAttribute('aria-pressed',String(visible));
+    });
+    syncShowAll('aiDonutShowAll', chart);
+    const ctx = chart.ctx; ctx.save(); drawDonutGlow(chart,ctx,arcs); ctx.restore();
+  }
+};
+
+const donutEl = document.getElementById('donutChart');
+donutEl.dataset.center = fmtM(M(TOT.ao));
+donutEl.dataset.label = 'Total Nilai AO';
+
+const ALPHA_POPUP = 0.75;
+const hexRgb = h => { h = String(h).replace('#','');
+  if(h.length === 3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h.slice(0,6),16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+const rgbHex = a => '#' + a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixHex = (a,b,t) => { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map((v,i)=>v+(B[i]-v)*t)); };
+const rgbaStr = (h,a) => { const c = hexRgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+const lumHex = h => { const c = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+  return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; };
+const contrastHex = (a,b) => { const l1 = lumHex(a), l2 = lumHex(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+
+const VEILS = [0,0.06,0.12,0.18,0.24,0.30,0.36,0.42];
+const BACKDROPS = ['#FFFFFF','#E8EEF5','#000000','#20304A'].concat(programs.map(p=>p.color));
+function popupSkin(color){
+  const white = '#FFFFFF', ink = '#081E36';
+  const wajah = (veil, veilHex, bg) => { const dasar = mixHex(bg, color, ALPHA_POPUP); return veil ? mixHex(dasar, veilHex, veil) : dasar; };
+  let out = null;
+  [[ink, white], [white, ink]].forEach(pair => {
+    const txt = pair[0], veilHex = pair[1];
+    for(const v of VEILS){
+      const min = Math.min(...BACKDROPS.map(bg => contrastHex(wajah(v, veilHex, bg), txt)));
+      if(min >= 4.5){
+        if(!out || v < out.veil || (v === out.veil && min > out.gain)) out = { text:txt, veilHex, veil:v, gain:min };
+        break;
+      }
+    }
+  });
+  if(!out) out = { text:white, veilHex:ink, veil:0.42, gain:0 };
+  return { hue: rgbaStr(color, ALPHA_POPUP), text: out.text,
+           veil: out.veil ? rgbaStr(out.veilHex, out.veil) : null,
+           edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65),
+           swatch: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.8) };
+}
+
+function hideAiDonutPopup(){
+  const box = document.getElementById('aiDonutPopup');
+  if(box){ box.style.display = 'none'; box.setAttribute('aria-hidden','true'); }
+}
+function externalAiDonutTooltip({chart, tooltip}){
+  let box = document.getElementById('aiDonutPopup');
+  if(!box){
+    box = document.createElement('div'); box.id = 'aiDonutPopup'; box.className = 'ai-donut-popup';
+    box.setAttribute('role','tooltip'); document.body.appendChild(box);
+    const reposition = ()=>{ const active = box._chartRef; if(active) externalAiDonutTooltip({chart:active, tooltip:active.tooltip}); };
+    window.addEventListener('scroll', reposition, true); window.addEventListener('resize', reposition);
+  }
+  box._chartRef = chart;
+  const point = tooltip.dataPoints && tooltip.dataPoints[0];
+  if((chart._dhover ?? -1) < 0 || !point || chart.canvas.offsetParent === null){
+    box.style.display = 'none'; box.setAttribute('aria-hidden','true'); return;
+  }
+  const color = chart.data.datasets[0].backgroundColor[point.dataIndex] || C.pln;
+  const skin = popupSkin(color);
+  const title = document.createElement('strong');
+  title.textContent = programs[point.dataIndex].name;
+  const row = document.createElement('div'); row.className = 'popup-value';
+  const value = document.createElement('span');
+  const visibleTotal = chart.data.datasets[0].data.reduce((s, v, i) => s + (chart.getDataVisibility(i) ? v : 0), 0);
+  value.textContent = point.label + ': ' + fmtM(point.raw) + ' (' + fmtPct(pct(point.raw, visibleTotal)) + ')';
+  row.append(value);
+  box.replaceChildren(title, row);
+  box.style.backgroundColor = skin.hue;
+  box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
+  box.style.color = skin.text;
+  box.style.borderColor = skin.edge;
+  box.style.display = 'block'; box.setAttribute('aria-hidden','false');
+  const r = chart.canvas.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  box.style.maxWidth = Math.max(120, Math.min(250, vw-16)) + 'px';
+  const w = box.offsetWidth, h = box.offsetHeight, gap = 12;
+  const clampN = (n,max)=>Math.max(8, Math.min(max, n));
+  const cx = r.left + tooltip.caretX, cy = r.top + tooltip.caretY;
+  const choices = [
+    {side:'above', x:clampN(cx-w/2, vw-w-8), y:clampN(cy-h-gap, vh-h-8)},
+    {side:'below', x:clampN(cx-w/2, vw-w-8), y:clampN(cy+gap, vh-h-8)},
+    {side:'right', x:clampN(cx+gap, vw-w-8), y:clampN(cy-h/2, vh-h-8)},
+    {side:'left',  x:clampN(cx-w-gap, vw-w-8), y:clampN(cy-h/2, vh-h-8)}
+  ];
+  const fits = q=>q.x>=8 && q.y>=8 && q.x+w<=vw-8 && q.y+h<=vh-8;
+  const position = choices.find(fits) || choices[0];
+  box.style.left = position.x + 'px'; box.style.top = position.y + 'px'; box.dataset.side = position.side;
+}
+
+charts.donut = new Chart(donutEl, {
+  type:'doughnut',
+  data:{
+    labels:programs.map(p=>p.code),
+    datasets:[{data:programs.map(p=>M(p.ao)), backgroundColor:programs.map(p=>p.color),
+      glowColors:programs.map(p=>p.color), borderColor:'#FFFFFF', borderWidth:2, hoverOffset:10}]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, animation:false, cutout:'62%',
+    layout:{padding:8},
+    plugins:{legend:{display:false}, tooltip:{enabled:false, external:externalAiDonutTooltip}}
+  },
+  plugins:[centerTextPlugin, donutFx]
+});
+
+const aiLegend = document.getElementById('aiDonutLegend');
+const aiShowAll = document.getElementById('aiDonutShowAll');
+function aiBtn(i, off){
+  const p = programs[i];
+  return `<button type="button" data-i="${i}" aria-pressed="${off?'false':'true'}"${off?' class="off"':''}><i style="background:${p.color}"></i><span>${p.code} — ${p.name}</span></button>`;
+}
+function renderAiLegend(){
+  let anyOff = false;
+  aiLegend.innerHTML = programs.map((_,i)=>{ const off = !charts.donut.getDataVisibility(i); if(off) anyOff = true; return aiBtn(i,off); }).join('');
+  aiShowAll.hidden = !anyOff;
+}
+function aiToggle(i){
+  const c = charts.donut;
+  setDonutHover(c,-1,null);
+  c.toggleDataVisibility(i);
+  c.update('none');
+  renderAiLegend();
+}
+aiLegend.onclick = e=>{ const b = e.target.closest('button[data-i]'); if(!b) return; aiToggle(+b.dataset.i); };
+aiShowAll.addEventListener('click', ()=>{
+  const c = charts.donut;
+  programs.forEach((_,i)=>{ if(!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+  setDonutHover(c,-1,null);
+  c.update('none');
+  renderAiLegend();
+});
+renderAiLegend();
+
+/* ---------- DISBURSE PER PROGRAM ---------- */
+const DIS_SORT = {
+  skko: p=>p.skko,
+  rb:   p=>p.rb,
+  pct:  p=>pct(p.rb,p.skko)
+};
+const TOTAL_DISBURSE = +pct(TOT.rb,TOT.skko).toFixed(2);
+
+const disKeyEl = document.getElementById('disKey');
+disKeyEl.innerHTML = programs.map(p=>`<span><i style="background:${p.color}"></i><b>${p.code}</b> = ${p.name}</span>`).join('');
+
+const disZonePlugin = {
+  id:'disZones',
+  beforeDatasetsDraw(chart){
+    if(chart.canvas.id!=='disburseChart' || !chart.isDatasetVisible(2)) return;
+    const {ctx, chartArea:a, scales:{y}} = chart;
+    if(!a) return;
+    const zones = [
+      {from:0,   to:70,  c:'rgba(178,58,46,.08)'},
+      {from:70,  to:90,  c:'rgba(201,162,39,.12)'},
+      {from:90,  to:120, c:'rgba(30,122,76,.12)'}
+    ];
+    ctx.save();
+    zones.forEach(z=>{
+      const yTop = y.getPixelForValue(z.to);
+      const yBot = y.getPixelForValue(z.from);
+      ctx.fillStyle = z.c;
+      ctx.fillRect(a.left, yTop, a.right-a.left, yBot-yTop);
+    });
+    ctx.restore();
+  }
+};
+
+const disLinePlugin = {
+  id:'disLine',
+  afterDatasetsDraw(chart){
+    if(chart.canvas.id!=='disburseChart' || !chart.isDatasetVisible(2)) return;
+    const {ctx, chartArea:a, scales:{y}} = chart;
+    if(!a) return;
+    const yPos = y.getPixelForValue(TOTAL_DISBURSE);
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([6,4]);
+    ctx.strokeStyle = '#1E7A4C';
+    ctx.lineWidth = 2;
+    ctx.moveTo(a.left, yPos);
+    ctx.lineTo(a.right, yPos);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+function renderDisburse(key){
+  legParam('disburse', {all:-1, skko:0, rb:1, pct:2}, key);
+  const v = legVis('disburse');
+  const sk = key==='all' ? 'skko' : key;
+  const list = [...programs].sort((a,b)=>DIS_SORT[sk](b)-DIS_SORT[sk](a));
+  if(charts.disburse) charts.disburse.destroy();
+  charts.disburse = new Chart(document.getElementById('disburseChart'), {
+    type:'bar',
+    plugins:[disZonePlugin, disLinePlugin],
+    data:{
+      labels:list.map(p=>p.code),
+      datasets:[
+        {
+          type:'bar', label:'Nilai SKKO',
+          data:list.map(p=>+M(p.skko).toFixed(2)),
+          backgroundColor:list.map(p=>p.color),
+          borderColor:list.map(p=>p.color),
+          borderWidth:1, borderRadius:0, maxBarThickness:30,
+          yAxisID:'y1', order:2, hidden:!v[0]
+        },
+        {
+          type:'bar', label:'Realisasi Bayar',
+          data:list.map(p=>+M(p.rb).toFixed(2)),
+          backgroundColor:list.map(p=>p.color+'73'),
+          borderColor:list.map(p=>p.color),
+          borderWidth:1, borderRadius:0, maxBarThickness:30,
+          yAxisID:'y1', order:2, hidden:!v[1]
+        },
+        {
+          type:'line', label:'% Realisasi Bayar thd SKKO',
+          data:list.map(p=>+pct(p.rb,p.skko).toFixed(2)),
+          showLine:false,
+          pointStyle:'circle',
+          pointRadius:7, pointHoverRadius:11, pointHitRadius:14,
+          pointBackgroundColor:list.map(p=>p.color+'99'),
+          pointBorderColor:list.map(p=>p.color),
+          pointBorderWidth:1.5,
+          yAxisID:'y', order:1, hidden:!v[2]
+        }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          usePointStyle:true,
+          callbacks:{
+            label:c=> c.dataset.yAxisID==='y'
+              ? c.dataset.label+': '+fmtPct(c.raw)
+              : c.dataset.label+': '+fmtM(c.raw),
+            labelPointStyle:ctx=>({
+              pointStyle: ctx.dataset.yAxisID==='y' ? 'circle' : 'rect',
+              rotation:0
+            })
+          }
+        }
+      },
+      scales:{
+        x:{grid:{display:false}},
+        y:{
+          display:v[2], position:'left', min:0, max:120,
+          grid:{color:C.grid},
+          ticks:{stepSize:20, callback:v=>v+'%'},
+          title:{display:true, text:'% Realisasi Bayar thd SKKO'}
+        },
+        y1:{
+          display:(v[0]||v[1]), position:'right', min:0, grid:{display:false},
+          ticks:{callback:v=>v.toLocaleString('id-ID')+' M'},
+          title:{display:true, text:'Rp Miliar'}
+        }
+      }
+    }
+  });
+  legSet('disburse');
+}
+const disSortEl = document.getElementById('disSort');
+disSortEl.addEventListener('change',()=>renderDisburse(disSortEl.value));
+renderDisburse(disSortEl.value);
+
+/* ---------- LEGEND SORT SYNC ---------- */
+const LEG_SORT = {stkLeg:'stkSort', cmpLeg:'cmpSort', unBarLeg:'unitBarSort', unPctLeg:'unitPctSort', disLegend:'disSort'};
+function markLegCustom(legId){
+  const sel = document.getElementById(LEG_SORT[legId]); if(!sel) return;
+  if(sel.value !== 'custom'){ sel.dataset.prev = sel.value; sel.value = 'custom'; }
+}
+function selVal(sel){ return sel.value==='custom' ? (sel.dataset.prev || sel.options[0].value) : sel.value; }
+Object.values(LEG_SORT).forEach(id=>{
+  const sel = document.getElementById(id);
+  if(sel && !sel.querySelector('option[value="custom"]')){
+    const o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Sesuai legend'; o.disabled = true;
+    sel.appendChild(o);
+  }
+});
+function setLegCustom(id, items, onToggle, chartKey){
+  const el = document.getElementById(id);
+  el.innerHTML = items.map((it,i)=>`<span data-i="${i}" class="${it.off?'off':''}"><i class="${it.dot?'dot':''}" style="background:${it.color}"></i>${it.label}</span>`).join('');
+  el.onclick = e=>{ const s = e.target.closest('span[data-i]'); if(s){ markLegCustom(id); onToggle(+s.dataset.i); } };
+  el.dataset.chart = chartKey;
+}
+function togObj(o, keys, k){
+  if(o[k] && keys.filter(x=>o[x]).length===1) return false;
+  o[k] = !o[k]; return true;
+}
+
+/* ---------- STACKED SKKO PER PROGRAM ---------- */
+let stkLabelEnd = [];
+const stackTotalPlugin = {
+  id:'stackTotal',
+  afterDatasetsDraw(chart){
+    const cfg = chart.options.plugins.stackTotal || {};
+    stkLabelEnd = [];
+    if(!cfg.enabled) return;
+    const dss = chart.data.datasets; if(!dss.length) return;
+    const last = chart.getDatasetMeta(dss.length-1), ctx = chart.ctx;
+    ctx.save();
+    ctx.font = '700 11px Arial, Helvetica, sans-serif';
+    ctx.fillStyle = C.pln; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    last.data.forEach((el,i)=>{
+      const t = dss.reduce((s,ds)=>s+(ds.data[i]||0),0);
+      const txt = fmtM(t)+' ('+(cfg.texts[i]||'')+')';
+      ctx.fillText(txt, el.x+6, el.y);
+      stkLabelEnd[i] = el.x + 6 + ctx.measureText(txt).width;
+    });
+    ctx.restore();
+  }
+};
+Chart.Tooltip.positioners.stackOutside = function(items){
+  if(!items.length) return false;
+  const el = items[0].element;
+  return {x: el.x, y: el.y};
+};
+
+const STK_SER = [
+  {k:'nota', label:'Nota Dinas',       color:C.gold,    f:p=>M(p.nd)},
+  {k:'terk', label:'Terkontrak (SPK)', color:C.pln,     f:p=>M(p.spk)},
+  {k:'sisa', label:'Sisa SKKO',        color:'#C9CED8', f:p=>M(p.sisa)}
+];
+const stkVis = [true,true,true];
+const stkSel = document.getElementById('stkSort');
+function renderStkProg(){
+  const v = stkVis;
+  const idxs = STK_SER.map((x,i)=>i).filter(i=>v[i]);
+  const tot = p => idxs.reduce((s,i)=>s+STK_SER[i].f(p),0);
+  const arr = [...programs].filter(p=>tot(p)>0).sort((a,b)=>tot(b)-tot(a));
+  const maxT = Math.max(1, ...arr.map(p=>tot(p)));
+  const grand = arr.reduce((s,p)=>s+tot(p),0);
+  mkChart('stkChart', {
+    type:'bar', plugins:[stackTotalPlugin],
+    data:{
+      labels: arr.map(p=>p.code),
+      datasets: idxs.map(i=>({label:STK_SER[i].label, data:arr.map(p=>+STK_SER[i].f(p).toFixed(2)), backgroundColor:STK_SER[i].color, borderRadius:0}))
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      layout:{padding:{right:120}},
+      plugins:{legend:{display:false}, stackTotal:{enabled:true, texts: arr.map(p=>fmtPct(pct(tot(p), grand)))}, tooltip:{enabled:false}},
+      scales:{
+        x:{stacked:true, min:0, max:maxT*1.18, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
+        y:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:11, weight:'400'}}}
+      }
+    }
+  });
+  setLegCustom('stkLeg', STK_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(stkVis,i)) renderStkProg(); }, 'stkChart');
+  document.getElementById('stkNote').textContent = 'Total Komitmen = Nota Dinas + Terkontrak. Sisa SKKO = Nilai SKKO − Total Komitmen. Angka di ujung batang adalah jumlah nilai parameter yang tampil per program. Angka % di ujung batang adalah jumlah tersebut dibandingkan total seluruh nilai batang yang tampil.';
+}
+
+/* ---------- KOMPARASI PROGRAM ---------- */
+const CMP_M = {
+  ao:      {name:'Nilai AO',               label:'Nilai AO (Rp M)',          color:C.blue,    type:'bar',  f:p=>M(p.ao)},
+  skko:    {name:'Nilai SKKO',             label:'Nilai SKKO (Rp M)',        color:C.pln,     type:'bar',  f:p=>M(p.skko)},
+  kom:     {name:'Nilai Komitmen',         label:'Nilai Komitmen (Rp M)',    color:C.gold,    type:'bar',  f:p=>M(p.kom)},
+  pb:      {name:'Permintaan Bayar',       label:'Permintaan Bayar (Rp M)',  color:'#7A8BA6', type:'bar',  f:p=>M(p.pb)},
+  rb:      {name:'Realisasi Bayar',        label:'Realisasi Bayar (Rp M)',   color:C.greenL,  type:'bar',  f:p=>M(p.rb)},
+  pctKom:  {name:'% Terkontrak thd SKKO',  label:'% Terkontrak thd SKKO',    color:C.green,   type:'line', f:p=>pct(p.spk,p.skko)},
+  pctRb:   {name:'% Realisasi thd SKKO',   label:'% Realisasi thd SKKO',     color:C.red,     type:'line', f:p=>pct(p.rb,p.skko)}
+};
+const CMP_ORDER = ['ao','skko','kom','pb','rb','pctKom','pctRb'];
+const cmpVis = {ao:true, skko:true, kom:true, pb:true, rb:true, pctKom:true, pctRb:true};
+const cmpSel = document.getElementById('cmpSort');
+/* Efek denyut pada titik persentase yang sedang disorot */
+const disPulsePlugin = {
+  id:'disPulse',
+  afterDatasetsDraw(chart){
+    const act = chart.getActiveElements().filter(a=>chart.data.datasets[a.datasetIndex].type==='line' && chart.isDatasetVisible(a.datasetIndex));
+    if(!act.length) return;
+    const ctx = chart.ctx, now = performance.now();
+    ctx.save();
+    act.forEach(a=>{
+      const el = chart.getDatasetMeta(a.datasetIndex).data[a.index];
+      const color = chart.data.datasets[a.datasetIndex].pointBorderColor[a.index];
+      for(let k=0;k<2;k++){
+        const ph = (now/1400 + k*0.5) % 1;
+        ctx.globalAlpha = (1-ph)*0.8;
+        ctx.beginPath(); ctx.arc(el.x, el.y, 11 + ph*12, 0, 2*Math.PI);
+        ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke();
+      }
+    });
+    ctx.restore();
+    if(!chart.$pulseRaf) chart.$pulseRaf = requestAnimationFrame(()=>{ chart.$pulseRaf = null; if(chart.ctx) chart.draw(); });
+  },
+  beforeDestroy(chart){ if(chart.$pulseRaf) cancelAnimationFrame(chart.$pulseRaf); chart.$pulseRaf = null; }
+};
+
+const cmpRefPlugin = {
+  id:'cmpRef',
+  afterDatasetsDraw(chart){
+    if(chart.canvas.id!=='cmpChart') return;
+    const {ctx, chartArea:a, scales:{y}} = chart;
+    if(!a || !y || !y.options.display) return;
+    const yPos = y.getPixelForValue(100);
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([6,4]);
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    ctx.moveTo(a.left, yPos);
+    ctx.lineTo(a.right, yPos);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+function renderCmpProg(){
+  const sel = selVal(cmpSel), selM = CMP_M[sel==='total' ? 'skko' : sel], vis = cmpVis;
+  const arr = [...programs].sort((a,b)=>selM.f(b)-selM.f(a));
+  const hasMoney = CMP_ORDER.some(m=>vis[m] && CMP_M[m].type==='bar');
+  const hasPct   = CMP_ORDER.some(m=>vis[m] && CMP_M[m].type==='line');
+  setLegCustom('cmpLeg', CMP_ORDER.map(m=>({label:CMP_M[m].name, color:CMP_M[m].color, off:!vis[m], dot:CMP_M[m].type==='line'})), i=>{
+    if(togObj(cmpVis, CMP_ORDER, CMP_ORDER[i])) renderCmpProg();
+  }, 'cmpChart');
+  if(charts.cmpChart){ charts.cmpChart.destroy(); charts.cmpChart = null; }
+  const noteEl = document.getElementById('cmpNote');
+  if(!hasMoney && !hasPct){ noteEl.textContent = 'Klik legend untuk menampilkan metrik pada grafik.'; return; }
+  const parts = [];
+  if(hasMoney) parts.push('nilai dalam Rp Miliar (sumbu kanan)');
+  if(hasPct) parts.push('% pada sumbu kiri');
+  parts.push('diurutkan dari '+selM.name+' terbesar');
+  noteEl.textContent = parts.join('; ').replace(/^./, c=>c.toUpperCase())+'.';
+
+  const datasets = CMP_ORDER.map(m=>{
+    const d = CMP_M[m];
+    const base = {label:d.label, data:arr.map(p=>+d.f(p).toFixed(2)), hidden:!vis[m]};
+    if(d.type==='bar') return {...base, type:'bar', backgroundColor:d.color, borderColor:d.color,
+      borderWidth:1, borderRadius:0, maxBarThickness:30, yAxisID:'y1', order:2};
+    return {...base, type:'line', showLine:false, pointStyle:'circle',
+      pointRadius:7, pointHoverRadius:11, pointHitRadius:14,
+      pointBackgroundColor:arr.map(()=>d.color+'99'), pointBorderColor:arr.map(()=>d.color), pointBorderWidth:1.5,
+      yAxisID:'y', order:1};
+  });
+  charts.cmpChart = new Chart(document.getElementById('cmpChart'), {
+    type:'bar',
+    plugins:[disPulsePlugin, cmpRefPlugin],
+    data:{labels:arr.map(p=>p.code), datasets},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          usePointStyle:true,
+          callbacks:{
+            label:c=>{
+              const d = CMP_M[CMP_ORDER[c.datasetIndex]];
+              return d.name+': '+(d.type==='line' ? fmtPct(c.raw) : fmtM(c.raw));
+            },
+            labelPointStyle:ctx=>({
+              pointStyle: CMP_M[CMP_ORDER[ctx.datasetIndex]].type==='line' ? 'circle' : 'rect',
+              rotation:0
+            })
+          }
+        }
+      },
+      scales:{
+        x:{grid:{display:false}},
+        y:{
+          display:hasPct, position:'left', min:0, max:120,
+          grid:{color:C.grid},
+          ticks:{stepSize:20, callback:v=>v+'%'},
+          title:{display:true, text:'% Realisasi'}
+        },
+        y1:{
+          display:hasMoney, position:'right', min:0, grid:{display:false},
+          ticks:{callback:v=>v.toLocaleString('id-ID')+' M'},
+          title:{display:true, text:'Rp Miliar'}
+        }
+      }
+    }
+  });
+}
+renderStkProg();
+stkSel.addEventListener('change', ()=>{ const v = stkSel.value; STK_SER.forEach((x,i)=>{ stkVis[i] = (v==='total') ? true : (x.k===v); }); renderStkProg(); });
+cmpSel.addEventListener('change', ()=>{ const v = cmpSel.value; CMP_ORDER.forEach(m=>{ cmpVis[m] = (v==='total') ? true : (m===v); }); renderCmpProg(); });
+renderCmpProg();
+
+/* ---------- DATA: UNIT (sesuai Excel tab AO Per Unit, Rupiah) ---------- */
+const unitData = [
+  {name:'UID Jawa Tengah & D.I. Yogyakarta', skko:1318958817798, nd:0,        spk:1164102014992, pb:1031859566651, rb:889388304083},
+  {name:'UP3 Kudus',         skko:24747737537,  nd:3992929437, spk:19041439156,  pb:17302461270,  rb:12743392366},
+  {name:'UP3 Surakarta',     skko:17958217511,  nd:0,          spk:17333106034,  pb:15306210841,  rb:15059468058},
+  {name:'UP3 Yogyakarta',    skko:2705400872,   nd:0,          spk:2754687333,   pb:2220812947,   rb:2220812947},
+  {name:'UP3 Magelang',      skko:10645742881,  nd:0,          spk:10379805628,  pb:9834128281,   rb:6696137718},
+  {name:'UP3 Purwokerto',    skko:12606835362,  nd:0,          spk:12137437608,  pb:7558326002,   rb:7558326002},
+  {name:'UP3 Tegal',         skko:15302256941,  nd:0,          spk:15139522397,  pb:9248899178,   rb:9248899178},
+  {name:'UP3 Semarang',      skko:19388321040,  nd:0,          spk:19215796472,  pb:16803243482,  rb:14169078743},
+  {name:'UP3 Salatiga',      skko:10676976730,  nd:0,          spk:10534154682,  pb:10287777701,  rb:7310284422},
+  {name:'UP3 Klaten',        skko:8775619403,   nd:0,          spk:8681322537,   pb:9865443816,   rb:8447234057},
+  {name:'UP3 Pekalongan',    skko:15554322221,  nd:0,          spk:15326405256,  pb:12766582024,  rb:10296317720},
+  {name:'UP3 Cilacap',       skko:12383087592,  nd:0,          spk:12197294567,  pb:10992967088,  rb:9563610893},
+  {name:'UP3 Grobogan',      skko:8969363409,   nd:353007427,  spk:8158211027,   pb:5934520787,   rb:5930397545},
+  {name:'UP3 Sukoharjo',     skko:11344913970,  nd:0,          spk:11218361258,  pb:9208558644,   rb:9208558644},
+  {name:'UP2D Jateng & DIY', skko:41184592728,  nd:0,          spk:39687870765,  pb:32683554246,  rb:32683554246}
+].map(u=>({...u, kom:u.nd+u.spk, sisa:Math.max(u.spk-u.rb,0)})).sort((a,b)=>b.skko-a.skko);
+
+const UNIT_ABBR = {
+  'UID Jawa Tengah & D.I. Yogyakarta':'UID JATENG & DIY',
+  'UP3 Kudus':'UP3 KDS','UP3 Semarang':'UP3 SMG','UP3 Pekalongan':'UP3 PKL','UP3 Tegal':'UP3 TGL',
+  'UP3 Grobogan':'UP3 GBO','UP3 Purwokerto':'UP3 PWT','UP3 Cilacap':'UP3 CLP','UP3 Magelang':'UP3 MGL',
+  'UP3 Klaten':'UP3 KLT','UP3 Salatiga':'UP3 SLT','UP3 Sukoharjo':'UP3 SKH','UP3 Surakarta':'UP3 SKA',
+  'UP3 Yogyakarta':'UP3 YGY','UP2D Jateng & DIY':'UP2D JATENG'
+};
+const unitShort = n => UNIT_ABBR[n] || n;
+
+const TOTU = {
+  skko:sum(unitData,u=>u.skko), spk:sum(unitData,u=>u.spk), rb:sum(unitData,u=>u.rb),
+  nd:sum(unitData,u=>u.nd), pb:sum(unitData,u=>u.pb), sisa:sum(unitData,u=>u.sisa)
+};
+
+/* ---------- UNIT TABLE ---------- */
+(function fillUnitTable(){
+  const tb = document.querySelector('#unitTable tbody');
+  const colors = [C.pln,C.blue,C.teal,C.gold,'#B8872F',C.greenL,C.purple,C.red,'#8B5E34','#4B7BA8','#B8860B','#6B8F3C','#A0526D','#5B7C99','#1E7A4C'];
+  unitData.forEach((u,i)=>{
+    const col = colors[i % colors.length];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="unit-name" style="color:${col}">${u.name}</span></td>
+      <td>${fmtIDR(u.skko)}</td>
+      <td>${u.nd>0?fmtIDR(u.nd):'-'}</td>
+      <td>${fmtIDR(u.spk)}</td>
+      <td>${fmtPct(pct(u.spk,u.skko))}</td>
+      <td>${fmtIDR(u.pb)}</td>
+      <td>${fmtIDR(u.rb)}</td>
+      <td>${fmtPct(pct(u.rb,u.spk))}</td>
+      <td>${u.sisa>0?fmtIDR(u.sisa):'-'}</td>`;
+    tb.appendChild(tr);
+  });
+  document.querySelector('#unitTable tfoot').innerHTML = `<tr class="total"><td>TOTAL</td>
+    <td>${fmtIDR(TOTU.skko)}</td>
+    <td>${fmtIDR(TOTU.nd)}</td>
+    <td>${fmtIDR(TOTU.spk)}</td>
+    <td>${fmtPct(pct(TOTU.spk,TOTU.skko))}</td>
+    <td>${fmtIDR(TOTU.pb)}</td>
+    <td>${fmtIDR(TOTU.rb)}</td>
+    <td>${fmtPct(pct(TOTU.rb,TOTU.spk))}</td>
+    <td>${fmtIDR(TOTU.sisa)}</td></tr>`;
+})();
+
+/* ---------- UNIT CHARTS ---------- */
+const UBAR_SER = [
+  {k:'skko',    label:'SKKO',                     color:'#0B2E4F',   stack:'skko',  f:u=>M(u.skko)},
+  {k:'kon',     label:'Total Terkontrak',         color:'#B8860B',   stack:'kon',   f:u=>M(u.spk)},
+  {k:'sisaKon', label:'Sisa Belum Terkontrak',    color:'#B8860B80', stack:'kon',   f:u=>M(Math.max(u.skko-u.spk,0))},
+  {k:'rb',      label:'Realisasi Bayar',          color:'#0B6E6E',   stack:'bayar', f:u=>M(u.rb)},
+  {k:'sisa',    label:'Sisa Belum Terbayar',      color:'#0B6E6E80', stack:'bayar', f:u=>M(Math.max(u.spk-u.rb,0))}
+];
+const unitBarVis = UBAR_SER.map(()=>true);
+
+function unitBarSortValue(u, v){
+  const first = UBAR_SER.findIndex((x,i)=>v[i]);
+  if(first < 0) return M(u.skko);
+  const stk = UBAR_SER[first].stack;
+  return UBAR_SER.reduce((s,x,i)=> s + (v[i] && x.stack===stk ? x.f(u) : 0), 0);
+}
+function renderUnitBar(){
+  const v = unitBarVis;
+  const arr = [...unitData].sort((a,b)=>unitBarSortValue(b,v)-unitBarSortValue(a,v));
+  mkChart('unitBarChart', {
+    type:'bar',
+    data:{
+      labels: arr.map(u=>unitShort(u.name)),
+      datasets: UBAR_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), stack:x.stack, backgroundColor:x.color, borderColor:x.color, borderWidth:0,
+        borderRadius:0, borderSkipped:false, maxBarThickness:22, hidden:!v[i]}))
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{enabled:false}},
+      scales:{
+        x:{stacked:true, grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}},
+        y:{stacked:true, beginAtZero:true, grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}}
+      }
+    }
+  });
+  setLegCustom('unBarLeg', UBAR_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitBarVis,i)) renderUnitBar(); }, 'unitBarChart');
+}
+
+const UPCT_SER = [
+  {k:'pctKon', label:'% Terkontrak thd SKKO',      color:C.pln,   f:u=>+pct(u.spk,u.skko).toFixed(2)},
+  {k:'pctRb',  label:'% Realisasi thd Terkontrak', color:C.greenL, f:u=>+pct(u.rb,u.spk).toFixed(2)}
+];
+const unitPctVis = [true,true];
+const unitPctSortEl = document.getElementById('unitPctSort');
+function renderUnitPct(){
+  const key = selVal(unitPctSortEl)==='all' ? 'pctKon' : selVal(unitPctSortEl), v = unitPctVis;
+  const get = key==='pctRb' ? (u=>pct(u.rb,u.spk)) : (u=>pct(u.spk,u.skko));
+  const arr = [...unitData].sort((a,b)=>get(b)-get(a));
+  mkChart('unitPctChart', {
+    type:'bar',
+    data:{
+      labels: arr.map(u=>unitShort(u.name)),
+      datasets: UPCT_SER.map((x,i)=>({label:x.label, data:arr.map(u=>x.f(u)), backgroundColor:x.color, borderRadius:0, maxBarThickness:14, hidden:!v[i]}))
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{enabled:false}},
+      scales:{
+        x:{min:0, max:100, grid:{color:C.grid}, ticks:{callback:t=>t+'%'}},
+        y:{grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
+      }
+    }
+  });
+  setLegCustom('unPctLeg', UPCT_SER.map((x,i)=>({label:x.label, color:x.color, off:!v[i]})), i=>{ if(togArr(unitPctVis,i)) renderUnitPct(); }, 'unitPctChart');
+}
+
+function mkChart(id, cfg){
+  if(charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), cfg);
+  return charts[id];
+}
+
+const unitSisaSkko = unitData.map(u=>({name:u.name, v:u.skko-u.spk})).sort((a,b)=>b.v-a.v);
+mkChart('unitSisaSkkiChart', {
+  type:'bar',
+  data:{
+    labels: unitSisaSkko.map(x=>unitShort(x.name)),
+    datasets:[{
+      label:'Sisa SKKO Belum Terkontrak',
+      data: unitSisaSkko.map(x=>M(x.v)),
+      backgroundColor: unitSisaSkko.map(x=>M(x.v)<0 ? '#000000' : (M(x.v)>=5 ? C.red : (M(x.v)>=1 ? C.amber : C.greenL))),
+      borderRadius:0, maxBarThickness:18
+    }]
+  },
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{enabled:false}},
+    scales:{
+      x:{grid:{color:C.grid}, ticks:{callback:t=>t.toLocaleString('id-ID')}},
+      y:{grid:{display:false}, ticks:{color:C.pln, font:{size:10.5, weight:'400'}}}
+    }
+  }
+});
+
+/* ---------- UNIT DONUT ---------- */
+function externalUnitTooltip({ chart, tooltip }) {
+  let box = document.getElementById('unitDonutPopup');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'unitDonutPopup';
+    box.className = 'unit-donut-popup';
+    box.setAttribute('role', 'tooltip');
+    document.body.appendChild(box);
+    const reposition = () => {
+      const active = box._chartRef;
+      if (active) externalUnitTooltip({ chart: active, tooltip: active.tooltip });
+    };
+    window.addEventListener('scroll', reposition, true);
+    window.addEventListener('resize', reposition);
+  }
+  box._chartRef = chart;
+  const point = tooltip.dataPoints?.[0];
+  if (!tooltip.opacity || !point || chart.canvas.offsetParent === null) {
+    box.style.display = 'none';
+    box.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  const title = document.createElement('strong');
+  title.textContent = point.label;
+  const row = document.createElement('div');
+  row.className = 'popup-value';
+  const popupColor = point.dataset.backgroundColor[point.dataIndex] || point.dataset.glowColors?.[point.dataIndex] || '#000000';
+  box.style.backgroundColor = popupColor + '26';
+  box.style.borderColor = popupColor + '99';
+  const value = document.createElement('span');
+  const unitVisibleTotal = chart.data.datasets[0].data.reduce((s, v, i) => s + (chart.getDataVisibility(i) ? v : 0), 0);
+  value.textContent = 'Realisasi Bayar: ' + fmtM(point.raw) + ' (' + fmtPct(pct(point.raw, unitVisibleTotal)) + ')';
+  row.append(value);
+  box.replaceChildren(title, row);
+  box.style.display = 'block';
+  box.setAttribute('aria-hidden', 'false');
+  const r = chart.canvas.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const st = chart._dfx, sx = r.width / chart.width, sy = r.height / chart.height;
+  const screen = p => ({ x: r.left + p.x * sx, y: r.top + p.y * sy });
+  const labels = (st?.labels || []).map(l => ({
+    i: l.i,
+    left: r.left + l.xL * sx,
+    right: r.left + l.xR * sx,
+    top: r.top + (l.ty - l.height / 2) * sy,
+    bottom: r.top + (l.ty + l.height / 2) * sy
+  }));
+  const target = labels.find(l => l.i === point.dataIndex);
+  if (!target) {
+    box.style.display = 'none';
+    return;
+  }
+  const sideSpace = Math.max(target.left - 20, vw - target.right - 20);
+  box.style.maxWidth = Math.max(96, Math.floor(Math.min(240, vw < 500 ? vw * .48 : 240, sideSpace))) + 'px';
+  const w = box.offsetWidth, h = box.offsetHeight, gap = 12, centerY = (target.top + target.bottom) / 2;
+  const center = screen({ x: st.cx, y: st.cy }), radius = (st.R + 22) * Math.max(sx, sy);
+  const lineHits = (a, b, rect) => {
+    let lo = 0, hi = 1;
+    for (const [axis, min, max] of [['x', rect.left, rect.right], ['y', rect.top, rect.bottom]]) {
+      const delta = b[axis] - a[axis];
+      if (Math.abs(delta) < 1e-8) {
+        if (a[axis] < min || a[axis] > max) return false;
+        continue;
+      }
+      let first = (min - a[axis]) / delta, last = (max - a[axis]) / delta;
+      if (first > last) [first, last] = [last, first];
+      lo = Math.max(lo, first);
+      hi = Math.min(hi, last);
+      if (lo > hi) return false;
+    }
+    return true;
+  };
+  const safe = p => {
+    if (p.x < 8 || p.y < 8 || p.x + w > vw - 8 || p.y + h > vh - 8) return false;
+    const bounds = { left: p.x - 7, right: p.x + w + 7, top: p.y - 7, bottom: p.y + h + 7 };
+    if (labels.some(l => bounds.left < l.right && bounds.right > l.left && bounds.top < l.bottom && bounds.bottom > l.top)) return false;
+    const nx = Math.max(bounds.left, Math.min(center.x, bounds.right)), ny = Math.max(bounds.top, Math.min(center.y, bounds.bottom));
+    if (Math.hypot(nx - center.x, ny - center.y) < radius) return false;
+    return !(st.labels || []).some(l => l.vis && l.path.some((v, i, a) => i > 0 && lineHits(screen(a[i - 1]), screen(v), bounds)));
+  };
+  const preferred = (target.left + target.right) / 2 >= center.x ? 'right' : 'left';
+  const choices = [];
+  for (const side of [preferred, preferred === 'right' ? 'left' : 'right']) {
+    for (const extra of [0, 12, 24, 48, 80, 120, 180, 260]) {
+      for (const dy of [0, -16, 16, -32, 32, -64, 64, -96, 96, -128, 128, -192, 192, -256, 256]) {
+        const x = side === 'right' ? target.right + gap + extra : target.left - gap - extra - w, y = centerY - h / 2 + dy;
+        const candidate = { side, x, y, score: extra + Math.abs(dy) * 3 + (side === preferred ? 0 : 8) };
+        if (safe(candidate)) choices.push(candidate);
+      }
+    }
+  }
+  if (!choices.length) {
+    for (let y = 8; y + h <= vh - 8; y += 16) {
+      for (let x = 8; x + w <= vw - 8; x += 16) {
+        if (x + w > target.left - gap && x < target.right + gap) continue;
+        const candidate = {
+          side: x >= target.right ? 'right' : 'left',
+          x,
+          y,
+          score: Math.abs(y + h / 2 - centerY) * 3 + Math.min(Math.abs(x - target.right), Math.abs(x + w - target.left))
+        };
+        if (safe(candidate)) choices.push(candidate);
+      }
+    }
+  }
+  const position = choices.sort((a, b) => a.score - b.score)[0];
+  if (!position) {
+    box.style.display = 'none';
+    box.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  box.style.left = position.x + 'px';
+  box.style.top = position.y + 'px';
+  box.dataset.side = position.side;
+}
+
+function syncShowAll(btnId, chart){
+  const b = document.getElementById(btnId); if(!b) return;
+  let hid = false;
+  for(let i=0;i<chart.data.labels.length;i++) if(!chart.getDataVisibility(i)) hid = true;
+  b.hidden = !hid;
+}
+const unitDonutFx = {
+  id:'unitDonutFx',
+  beforeLayout(chart){
+    chart.options.layout.padding = {left:8, right:8, top:8, bottom:8};
+    chart.options.radius = Math.min(chart.width*0.28, chart.height*0.36);
+  },
+  afterEvent(chart,args){
+    const st = chart._dfx; if(!st) return;
+    const e = args.event;
+    if(e.type === 'mouseout'){ setDonutHover(chart,-1,null); return; }
+    if(e.x == null) return;
+    const p = {x:e.x, y:e.y};
+    let hit = -1;
+    for(const L of st.labels){
+      if(p.x >= L.xL-4 && p.x <= L.xR+4 && Math.abs(p.y-L.ty) <= L.height/2+3){ hit = L.i; break; }
+      if(L.vis && L.path.some((v,i,a)=>{
+        if(!i) return false;
+        const u = a[i-1], dx = v.x-u.x, dy = v.y-u.y;
+        const t = Math.max(0, Math.min(1, ((p.x-u.x)*dx + (p.y-u.y)*dy) / (dx*dx + dy*dy || 1)));
+        return Math.hypot(p.x-u.x-t*dx, p.y-u.y-t*dy) <= 4;
+      })){ hit = L.i; break; }
+    }
+    if(hit < 0){
+      const dx = p.x-st.cx, dy = p.y-st.cy, d = Math.hypot(dx,dy);
+      if(d >= st.inner && d <= st.R+8){
+        const a = Math.atan2(dy,dx);
+        for(const A of st.arcs){
+          if(!A.vis) continue;
+          if(mod2(a-A.s) <= A.e-A.s){ hit = A.i; break; }
+        }
+      }
+    }
+    if(e.type === 'click'){
+      if(hit >= 0){
+        chart.setActiveElements([]);
+        chart.tooltip.setActiveElements([],{x:0,y:0});
+        chart._pulse = null; chart._dhover = -1;
+        chart.toggleDataVisibility(hit);
+        chart.update();
+      }
+      return;
+    }
+    setDonutHover(chart,hit,p);
+  },
+  afterDraw(chart){
+    const arcs = chart.getDatasetMeta(0).data;
+    if(!arcs.length) return;
+    const ctx = chart.ctx, labels = chart.data.labels, colors = chart.data.datasets[0].backgroundColor;
+    const a0 = arcs[0], cx = a0.x, cy = a0.y, R = a0.outerRadius, inner = a0.innerRadius;
+    const RA = R + 3, EX = R + 22, GAP = 17, H = chart.height;
+    const L = arcs.map((a, i) => {
+      const vis = chart.getDataVisibility(i) && (a.endAngle - a.startAngle) > 1e-4;
+      const s = a.startAngle, e = a.endAngle, mid = (s + e) / 2;
+      const o = { i, s, e, vis, color: colors[i] || '#000000', mid };
+      if (!vis) {
+        o.sd = 1;
+        o.ty0 = H - 12;
+        o.yMin = o.ty0;
+        o.yMax = o.ty0;
+        return o;
+      }
+      o.sd = Math.cos(mid) >= 0 ? 1 : -1;
+      const ys = [];
+      for (let k = 0; k <= 16; k++) {
+        const th = s + (e - s) * k / 16;
+        if (Math.sign(Math.cos(th)) === o.sd) ys.push(cy + RA * Math.sin(th));
+      }
+      o.yMin = ys.length ? Math.min(...ys) : cy + RA * Math.sin(mid);
+      o.yMax = ys.length ? Math.max(...ys) : o.yMin;
+      o.ty0 = Math.min(o.yMax, Math.max(o.yMin, cy + RA * Math.sin(mid)));
+      return o;
+    });
+
+    const isProgram = chart.canvas.id === 'donutChart';
+    const fontSize = isProgram || chart.width < 260 ? 9 : chart.width < 400 ? 10 : 11, lineHeight = isProgram || chart.width < 260 ? 12 : chart.width < 400 ? 13 : 14;
+    const W = chart.width, pad = 7;
+    const key = [W, H, cx, cy, R, ...L.map(o => `${o.s.toFixed(5)}:${o.e.toFixed(5)}:${o.vis}`)].join('|');
+    ctx.save();
+    ctx.font = `400 ${fontSize}px Arial, Helvetica, sans-serif`;
+    const sideMem = chart._sideMem || (chart._sideMem = {});
+    L.forEach(o => { if (o.vis) sideMem[o.i] = o.sd > 0 ? 'right' : 'left'; });
+    const hiddenL = L.filter(o => !o.vis);
+    const hiddenObs = [];
+    if (hiddenL.length) {
+      const cols = { right: [], left: [] };
+      hiddenL.forEach(o => {
+        o.text = String(labels[o.i]);
+        o.lines = [o.text];
+        o.height = lineHeight;
+        o.width = ctx.measureText(o.text).width + 4;
+        cols[sideMem[o.i] === 'left' ? 'left' : 'right'].push(o);
+      });
+      ['right', 'left'].forEach(sd => {
+        const list = cols[sd].slice().sort((p,q)=>Math.sin(p.mid)-Math.sin(q.mid));
+        if (!list.length) return;
+        const colW = Math.max(...list.map(o => o.width));
+        const xL = sd === 'right' ? W - pad - colW : pad;
+        const step = lineHeight + 6;
+        const y0 = H / 2 - (list.length - 1) * step / 2;
+        const ys = list.map((o, k) => y0 + k * step);
+        const topLim = pad + lineHeight / 2, botLim = H - pad - lineHeight / 2;
+        const shift = Math.max(0, topLim - ys[0]) - Math.max(0, ys[ys.length - 1] - botLim);
+        list.forEach((o, k) => {
+          const y = ys[k] + shift;
+          const ox = sd === 'right' ? W - pad - o.width : pad;
+          o.xL = ox; o.xR = ox + o.width; o.yT = y - lineHeight / 2; o.yB = o.yT + lineHeight;
+          o.tx = ox + o.width / 2; o.ty = y; o.side = sd; o.p0 = null; o.p1 = null; o.path = [];
+          hiddenObs.push(o);
+        });
+      });
+    }
+    const visCount = L.filter(o => o.vis).length;
+    if (chart._labelLayout?.key === key) {
+      L.forEach((o, i) => { if (o.vis) Object.assign(o, chart._labelLayout.items[i]); });
+    } else {
+      const intersects = (a, b) => a.xL < b.xR + 4 && a.xR + 4 > b.xL && a.yT < b.yB + 4 && a.yB + 4 > b.yT;
+      const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+      const segmentHit = (a, b, c, d) => {
+        if (Math.max(a.x, b.x) < Math.min(c.x, d.x) - 1e-6 || Math.max(c.x, d.x) < Math.min(a.x, b.x) - 1e-6 || Math.max(a.y, b.y) < Math.min(c.y, d.y) - 1e-6 || Math.max(c.y, d.y) < Math.min(a.y, b.y) - 1e-6) return false;
+        return cross(a, b, c) * cross(a, b, d) <= 1e-6 && cross(c, d, a) * cross(c, d, b) <= 1e-6;
+      };
+      const crosses = (p, b) => {
+        const corners = [{ x: b.xL - 2, y: b.yT - 2 }, { x: b.xR + 2, y: b.yT - 2 }, { x: b.xR + 2, y: b.yB + 2 }, { x: b.xL - 2, y: b.yB + 2 }];
+        return corners.some((c, i) => segmentHit(p.p0, p.p1, c, corners[(i + 1) % 4]));
+      };
+      const candidates = L.map(o => {
+        if (!o.vis) return [];
+        const raw = String(labels[o.i]);
+        o.text = isProgram ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : raw;
+        const list = [];
+        const widths = isProgram ? [160, 115, 85, 65] : [125, 95, 70];
+        widths.forEach(maxWidth => {
+          const lines = [];
+          let line = '';
+          o.text.split(/\s+/).forEach(word => {
+            const next = line ? line + ' ' + word : word;
+            if (line && ctx.measureText(next).width > maxWidth) {
+              lines.push(line);
+              line = word;
+            } else line = next;
+          });
+          if (line) lines.push(line);
+          const width = Math.max(...lines.map(t => ctx.measureText(t).width)) + 4, height = lines.length * lineHeight;
+          const add = (p0, xL, yT, side, p1) => {
+            const box = { xL, xR: xL + width, yT, yB: yT + height };
+            if (box.xL < pad || box.xR > W - pad || box.yT < pad || box.yB > H - pad) return;
+            const nx = Math.max(box.xL, Math.min(cx, box.xR)), ny = Math.max(box.yT, Math.min(cy, box.yB));
+            if (Math.hypot(nx - cx, ny - cy) < R + 8) return;
+            if (o.vis && (p1.x - p0.x) * (p0.x - cx) + (p1.y - p0.y) * (p0.y - cy) < 0) return;
+            list.push({
+              ...box, p0, p1, vis: o.vis, lines, text: o.text, height, side, tx: xL + width / 2, ty: yT + height / 2,
+              score: Math.hypot(p1.x - p0.x, p1.y - p0.y) + lines.length * 9 + (side === 'top' || side === 'bottom' ? 18 : 0)
+            });
+          };
+          for (let k = 0; k <= (o.vis ? 0 : 12); k++) {
+            const t = o.vis ? o.mid : -Math.PI / 2 + 2 * Math.PI * k / 12;
+            const p0 = { x: cx + R * Math.cos(t), y: cy + R * Math.sin(t) };
+            const right = Math.cos(t) >= 0, bottom = Math.sin(t) >= 0;
+            for (let length = 12; length <= W; length += 10) {
+              const xL = right ? p0.x + length : p0.x - length - width;
+              [-0.3, 0, 0.3].forEach(shift => add(p0, xL, p0.y - height / 2 + shift * height, right ? 'right' : 'left', { x: right ? xL - 3 : xL + width + 3, y: p0.y }));
+            }
+            for (let length = 12; length <= H; length += 10) {
+              const yT = bottom ? p0.y + length : p0.y - length - height;
+              [-0.4, 0, 0.4].forEach(shift => add(p0, p0.x - width / 2 + shift * width, yT, bottom ? 'bottom' : 'top', { x: p0.x, y: bottom ? yT - 3 : yT + height + 3 }));
+            }
+            [12, 36, 72, 120].forEach(length => {
+              const xL = right ? p0.x + length : p0.x - length - width;
+              for (let yT = pad; yT <= H - pad - height; yT += 14) {
+                add(p0, xL, yT, right ? 'right' : 'left', { x: right ? xL - 3 : xL + width + 3, y: yT + height / 2 });
+              }
+            });
+            [12, 30, 52, 80, 110, 150, 190, 230].forEach(length => {
+              const yT = bottom ? p0.y + length : p0.y - length - height;
+              for (let xL = pad; xL <= W - pad - width; xL += 18) {
+                add(p0, xL, yT, bottom ? 'bottom' : 'top', { x: xL + width / 2, y: bottom ? yT - 3 : yT + height + 3 });
+              }
+            });
+          }
+        });
+        return list.sort((a, b) => a.score - b.score);
+      });
+      let solution = null;
+      for (let attempt = 0; attempt < 256 && !solution; attempt++) {
+        const order = L.map((o, i) => i).filter(i => L[i].vis).sort((a, b) => {
+          if (attempt === 0) return (L[a].e - L[a].s) - (L[b].e - L[b].s);
+          return Math.sin((a + 1) * (attempt + 3) * 12.9898) - Math.sin((b + 1) * (attempt + 3) * 12.9898);
+        });
+        const chosen = hiddenObs.slice();
+        const result = [];
+        for (const i of order) {
+          let pick = null, best = Infinity;
+          for (const p of candidates[i]) {
+            if (p.score > best) break;
+            if (chosen.some(b => intersects(p, b) || (p.vis && crosses(p, b)) || (b.vis && crosses(b, p)) || (p.vis && b.vis && segmentHit(p.p0, p.p1, b.p0, b.p1)))) continue;
+            const score = p.score + (attempt % 4 === 1 ? Math.abs(p.ty - H * 0.1) * 3 : attempt % 4 === 2 ? Math.abs(p.tx - W * 0.15) * 2 : attempt % 4 === 3 ? Math.abs(p.tx - W * 0.85) * 2 : 0);
+            if (score < best) {
+              best = score;
+              pick = p;
+            }
+          }
+          if (!pick) break;
+          chosen.push(pick);
+          result[i] = pick;
+        }
+        if (chosen.length === visCount + hiddenObs.length) solution = result;
+      }
+      if (!solution) {
+        chart._layoutFailed = true;
+        ctx.restore();
+        return;
+      }
+      chart._layoutFailed = false;
+      L.forEach((o, i) => { if (o.vis) Object.assign(o, solution[i], { path: [solution[i].p0, solution[i].p1] }); });
+      chart._labelLayout = {
+        key,
+        items: L.map(o => ({
+          text: o.text,
+          lines: o.lines,
+          height: o.height,
+          side: o.side,
+          tx: o.tx,
+          ty: o.ty,
+          xL: o.xL,
+          xR: o.xR,
+          yT: o.yT,
+          yB: o.yB,
+          p0: o.p0,
+          p1: o.p1,
+          path: o.path
+        }))
+      };
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.font = `400 ${fontSize}px Arial, Helvetica, sans-serif`;
+    ctx.textBaseline = 'middle';
+    const st = { labels: [], arcs: L.map(o => ({ i: o.i, s: o.s, e: o.e, vis: o.vis })), cx, cy, R, inner, colors };
+    const hot = chart._dhover ?? -1;
+    L.forEach(o => {
+      const isHot = hot === o.i;
+      const txt = o.text;
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = o.vis ? 1 : 0.4;
+      if (o.vis) {
+        ctx.strokeStyle = o.color;
+        ctx.lineWidth = isHot ? 2.2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(o.p0.x, o.p0.y);
+        (o.path || [o.p0, o.p1]).slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(o.p0.x, o.p0.y, 2.3, 0, 2 * Math.PI);
+        ctx.fillStyle = o.color;
+        ctx.fill();
+      }
+      ctx.fillStyle = o.color;
+      if (isHot && o.vis) {
+        const w = Math.max(...o.lines.map(l => ctx.measureText(l).width));
+        ctx.globalAlpha = 0.3;
+        ctx.fillRect(o.tx - w/2 - 6, o.ty - o.lines.length*lineHeight/2 - 2, w + 12, o.lines.length*lineHeight + 4);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = mixHex(o.color, '#000000', 0.55);
+      }
+      o.lines.forEach((line, k) => ctx.fillText(line, o.tx, o.ty + (k - (o.lines.length - 1) / 2) * lineHeight));
+      const tw = Math.max(...o.lines.map(line => ctx.measureText(line).width));
+      if (!o.vis) {
+        const x0 = o.tx - tw / 2;
+        ctx.strokeStyle = o.color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x0, o.ty);
+        ctx.lineTo(x0 + tw, o.ty);
+        ctx.stroke();
+      }
+      st.labels.push({
+        i: o.i, vis: o.vis, ty: o.ty, height: o.height, text: txt, lines: o.lines,
+        lx0: o.vis ? Math.min((o.path || [o.p0, o.p1]).slice(-2)[0].x, o.p1.x) : 0, lx1: o.vis ? Math.max((o.path || [o.p0, o.p1]).slice(-2)[0].x, o.p1.x) : 0,
+        path: o.vis ? (o.path || [o.p0, o.p1]) : [], anchor: o.vis ? o.p0 : null,
+        xL: o.xL, xR: o.xR, side: o.side
+      });
+    });
+    ctx.globalAlpha = 1;
+
+    drawDonutGlow(chart, ctx, arcs);
+    ctx.restore();
+    chart._dfx = st;
+    if (chart.canvas.id === 'unitDonutChart') syncShowAll('unitDonutShowAll', chart);
+  }
+};
+
+const unitDonutEl = document.getElementById('unitDonutChart');
+const unitColorList = [C.pln,C.blue,C.teal,C.gold,'#B8872F',C.greenL,C.purple,C.red,'#8B5E34','#4B7BA8','#B8860B','#6B8F3C','#A0526D','#5B7C99','#1E7A4C'];
+const UDN = [...unitData].sort((a,b)=>b.rb-a.rb);
+const udColor = name => unitColorList[unitData.findIndex(u=>u.name===name) % unitColorList.length];
+unitDonutEl.dataset.center = fmtM(sum(unitData,u=>M(u.rb)));
+unitDonutEl.dataset.label = 'Total ' + unitData.length + ' Unit';
+document.getElementById('unitDonutShowAll').addEventListener('click', ()=>{
+  const c = charts.unitDonut; if(!c) return;
+  c.data.labels.forEach((_,i)=>{ if(!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+  c.setActiveElements([]); c._dhover = -1; c._pulse = null;
+  c.update();
+});
+charts.unitDonut = new Chart(unitDonutEl, {
+  type:'doughnut',
+  data:{
+    labels: UDN.map(u=>unitShort(u.name)),
+    datasets:[{
+      data: UDN.map(u=>M(u.rb)),
+      backgroundColor: UDN.map(u=>udColor(u.name)),
+      glowColors: UDN.map(u=>udColor(u.name)),
+      borderColor:'#FFFFFF', borderWidth:2, hoverOffset:10
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, animation:false, cutout:'58%',
+    layout:{padding:8},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        enabled:false, external: externalUnitTooltip,
+        callbacks:{
+          label:c=>c.label+': '+fmtM(c.raw),
+          labelColor:c=>({backgroundColor:udColor(UDN[c.dataIndex].name), borderColor:'#FFFFFF', borderWidth:2})
+        }
+      }
+    }
+  },
+  plugins:[centerTextPlugin, unitDonutFx]
+});
+
+renderUnitBar();
+renderUnitPct();
+const unitBarSortEl = document.getElementById('unitBarSort');
+unitBarSortEl.addEventListener('change', ()=>{
+  const k = unitBarSortEl.value;
+  UBAR_SER.forEach((x,i)=>{ unitBarVis[i] = (k==='all') || x.k===k; });
+  renderUnitBar();
+});
+unitPctSortEl.addEventListener('change', ()=>{
+  const k = unitPctSortEl.value;
+  UPCT_SER.forEach((x,i)=>{ unitPctVis[i] = (k==='all') || x.k===k; });
+  renderUnitPct();
+});
+
+/* ---------- SPEEDOMETER CARDS ---------- */
+function speedometer(label, amount, reference, basis, cls){
+  const percent = pct(amount, reference);
+  const max = Math.max(100, Math.ceil(percent/25)*25);
+  const fraction = Math.max(0, Math.min(1, percent/max));
+  const angle = Math.PI + Math.PI*fraction;
+  const x = 80 + 52*Math.cos(angle), y = 78 + 52*Math.sin(angle);
+  const color = {teal:C.teal, gold:C.gold, green:C.green}[cls] || C.pln;
+  const ticks = [0,.25,.5,.75,1].map(t=>{
+    const a = Math.PI + Math.PI*t;
+    return `<line x1="${80+56*Math.cos(a)}" y1="${78+56*Math.sin(a)}" x2="${80+61*Math.cos(a)}" y2="${78+61*Math.sin(a)}" stroke="#8D9AAC" stroke-width="1"/>`;
+  }).join('');
+  return `<div class="card-gauge" data-amount="${amount}" data-reference="${reference}" data-percent="${percent}" data-max="${max}" data-angle="${angle*180/Math.PI}">
+    <svg viewBox="0 0 160 110" role="img" aria-label="Speedometer ${label}: ${fmtPct(percent)}, ${basis}">
+      <title>${label}: ${fmtPct(percent)}, ${basis}</title>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="#CED8E3" stroke-width="9" stroke-linecap="round"/>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="${fraction>0?'round':'butt'}" pathLength="100" stroke-dasharray="${fraction*100} 100"/>
+      ${ticks}<line class="gauge-needle" x1="80" y1="78" x2="${x}" y2="${y}" stroke="${C.pln}" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="80" cy="78" r="4.5" fill="${C.pln}"/>
+      <text x="8" y="96" font-size="10" fill="#6B7280">0%</text>
+      <text x="153" y="96" text-anchor="end" font-size="10" fill="#6B7280">${max}%</text>
+      <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="${C.pln}">${fmtPct(percent)}</text>
+    </svg><div class="gauge-basis">${basis}</div></div>`;
+}
+
+const UNT = {skko:TOTU.skko, spk:TOTU.spk, rb:TOTU.rb, sisa:TOTU.sisa};
+
+const GAUGES = {
+  'ov-ao':     {amount:TOT.ao,    reference:TOT.ao,    basis:'Dari total AO'},
+  'ov-skko':   {amount:TOT.skko,  reference:TOT.ao,    basis:'Dari AO'},
+  'ov-kom':    {amount:TOT.kom,   reference:TOT.skko,  basis:'Dari SKKO'},
+  'ov-prk':    {amount:TOT.prkK,  reference:TOT.prkT,  basis:'Dari total PRK'},
+  'ov-terk':   {amount:TOT.spk,   reference:TOT.kom,   basis:'Dari Total Komitmen'},
+  'ov-sisa':   {amount:TOT.sisa,  reference:TOT.skko,  basis:'Dari SKKO'},
+  'ov-pb':     {amount:TOT.pb,    reference:TOT.spk,   basis:'Dari Terkontrak'},
+  'ov-rb':     {amount:TOT.rb,    reference:TOT.skko,  basis:'Dari SKKO'},
+
+  'pg-prk':    {amount:TOT.prkK,  reference:TOT.prkT,  basis:'Dari total PRK'},
+  'pg-kom':    {amount:TOT.kom,   reference:TOT.skko,  basis:'Dari SKKO'},
+  'pg-nd':     {amount:TOT.nd,    reference:TOT.kom,   basis:'Dari total komitmen'},
+  'pg-pb':     {amount:TOT.pb,    reference:TOT.spk,   basis:'Dari Terkontrak'},
+
+  'un-skko':   {amount:UNT.skko,  reference:UNT.skko,  basis:'Dari total SKKO'},
+  'un-kon':    {amount:UNT.spk,   reference:UNT.skko,  basis:'Dari SKKO'},
+  'un-rb':     {amount:UNT.rb,    reference:UNT.spk,   basis:'Dari terkontrak'},
+  'un-sisa':   {amount:UNT.sisa,  reference:UNT.spk,   basis:'Dari terkontrak'}
+};
+
+document.querySelectorAll('.card[data-g]').forEach(card=>{
+  const g = GAUGES[card.dataset.g];
+  const val = card.querySelector('.value'), lab = card.querySelector('.label');
+  if(!g || !val || !lab) return;
+  const cls = ['teal','gold','green'].find(c=>card.classList.contains(c)) || '';
+  const score = document.createElement('div');
+  score.className = 'card-score';
+  card.insertBefore(score, val);
+  score.appendChild(val);
+  score.insertAdjacentHTML('beforeend', speedometer(lab.textContent, g.amount, g.reference, g.basis, cls));
+});
+
+document.querySelectorAll('table').forEach(t=>makeTableSortable(t, false));
+</script>
+<script>
+(()=>{
+  const SEL='.leg span,.dis-legend span,.status-legend span,.dis-key span,.ai-donut-legend button';
+  const INK='#081E36', WHITE='#FFFFFF', ALPHA=0.3;
+  const chan = v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+  const lum = (r,g,b) => 0.2126*chan(r) + 0.7152*chan(g) + 0.0722*chan(b);
+  const hexLum = h => { const n=parseInt(h.slice(1),16); return lum(n>>16&255, n>>8&255, n&255); };
+  const ratio = (a,b) => (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+  let cur = null;
+  const clear = () => {
+    if(!cur) return;
+    const [el, saved] = cur;
+    el.style.cssText = saved;
+    el.classList.remove('lg-hot');
+    cur = null;
+  };
+  const on = e => {
+    const el = e.target.closest && e.target.closest(SEL);
+    if(cur && cur[0] === el) return;
+    clear();
+    if(!el) return;
+    const i = el.querySelector('i'); if(!i) return;
+    const cs = getComputedStyle(i);
+    const line = parseFloat(cs.borderTopWidth) > 0;
+    const parts = (line ? cs.borderTopColor : cs.backgroundColor).match(/[\d.]+/g);
+    const c = (parts || [11,46,79]).slice(0,3).map(Number);
+    const L = lum(...c.map(v => ALPHA*v + (1-ALPHA)*255));
+    const txt = ratio(L, hexLum(INK)) >= ratio(L, hexLum(WHITE)) ? INK : WHITE;
+    cur = [el, el.style.cssText];
+    el.style.backgroundColor = 'rgba(' + c.join(',') + ',' + ALPHA + ')';
+    el.style.color = txt;
+    el.classList.add('lg-hot');
+  };
+  document.addEventListener('mouseover', on);
+  document.addEventListener('focusin', on);
+  document.documentElement.addEventListener('mouseleave', clear);
+})();
+</script>
+</body>
+</html>
