@@ -1471,28 +1471,81 @@ const CMP_M = {
 const CMP_ORDER = ['ao','skko','kom','pb','rb','pctKom','pctRb'];
 const cmpVis = {ao:true, skko:true, kom:true, pb:true, rb:true, pctKom:true, pctRb:true};
 const cmpSel = document.getElementById('cmpSort');
-/* Efek denyut pada titik persentase yang sedang disorot */
 const disPulsePlugin = {
   id:'disPulse',
+  afterEvent(chart,args){
+    const lis = chart.data.datasets.map((d,k)=>d.type==='line'?k:-1).filter(k=>k>=0);
+    if(!lis.length) return;
+    const e = args.event;
+    let hit = null;
+    if(e.type!=='mouseout' && e.x!=null && e.y!=null){
+      const visLines = lis.filter(d=>chart.isDatasetVisible(d));
+      if(!visLines.length){ chart._pulse = null; return; }
+      const barDs = chart.data.datasets.map((_,d)=>d).filter(d=>!lis.includes(d) && chart.isDatasetVisible(d));
+      const nearestLine = i => visLines.reduce((best,li)=>{
+        const p = chart.getDatasetMeta(li).data[i]; if(!p) return best;
+        if(best===null) return li;
+        return Math.abs(p.y-e.y) < Math.abs(chart.getDatasetMeta(best).data[i].y-e.y) ? li : best;
+      }, null);
+      let ds = null, idx = -1;
+      visLines.forEach(li=>{
+        chart.getDatasetMeta(li).data.forEach((pt,i)=>{
+          if(idx>=0) return;
+          const rr = (pt.options.radius||7) + 4;
+          if(Math.hypot(e.x-pt.x, e.y-pt.y) <= rr){ idx = i; ds = li; }
+        });
+      });
+      if(idx < 0){
+        for(let k = 0; k < barDs.length && idx < 0; k++){
+          chart.getDatasetMeta(barDs[k]).data.forEach((bar,i)=>{
+            if(idx < 0 && bar.inRange(e.x, e.y)){ idx = i; ds = nearestLine(i); }
+          });
+        }
+      }
+      if(idx < 0){
+        const cats = chart.getDatasetMeta(visLines[0]).data.length;
+        for(let i = 0; i < cats && idx < 0; i++){
+          const bars = barDs.map(d=>chart.getDatasetMeta(d).data[i]).filter(Boolean);
+          if(!bars.length) continue;
+          const left  = Math.min(...bars.map(b=>b.x - b.width/2));
+          const right = Math.max(...bars.map(b=>b.x + b.width/2));
+          const top   = Math.min(...bars.map(b=>b.y));
+          const pts   = visLines.map(li=>chart.getDatasetMeta(li).data[i]).filter(Boolean);
+          const yMin = Math.min(top, ...pts.map(p=>p.y)), yMax = Math.max(top, ...pts.map(p=>p.y));
+          if(e.x >= left && e.x <= right && e.y >= yMin && e.y <= yMax){ idx = i; ds = nearestLine(i); }
+        }
+      }
+      if(idx >= 0 && ds !== null){
+        const pt = chart.getDatasetMeta(ds).data[idx];
+        hit = {x:pt.x, y:pt.y, r:(pt.options.radius||7), color:chart.data.datasets[ds].pointBorderColor[idx]};
+      }
+    }
+    chart._pulse = hit;
+    if(hit) pulseLoop(chart);
+  },
   afterDatasetsDraw(chart){
-    const act = chart.getActiveElements().filter(a=>chart.data.datasets[a.datasetIndex].type==='line' && chart.isDatasetVisible(a.datasetIndex));
-    if(!act.length) return;
+    const pl = chart._pulse;
+    if(!pl || pl.i !== undefined) return;
     const ctx = chart.ctx, now = performance.now();
     ctx.save();
-    act.forEach(a=>{
-      const el = chart.getDatasetMeta(a.datasetIndex).data[a.index];
-      const color = chart.data.datasets[a.datasetIndex].pointBorderColor[a.index];
-      for(let k=0;k<2;k++){
-        const ph = (now/1400 + k*0.5) % 1;
-        ctx.globalAlpha = (1-ph)*0.8;
-        ctx.beginPath(); ctx.arc(el.x, el.y, 11 + ph*12, 0, 2*Math.PI);
-        ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke();
-      }
-    });
+    const a = chart.chartArea;
+    ctx.setLineDash([4,3]);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = pl.color;
+    ctx.beginPath();
+    ctx.moveTo(pl.x, pl.y + pl.r + 2);
+    ctx.lineTo(pl.x, a.bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for(let k = 0; k < 2; k++){
+      const ph = ((now/1400)+k*0.5) % 1;
+      const r = pl.r+4+ph*18, al = 1-ph;
+      ctx.beginPath(); ctx.arc(pl.x,pl.y,r,0,Math.PI*2);
+      ctx.fillStyle = pl.color+alphaHex(al*0.22); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = pl.color+alphaHex(al*0.9); ctx.stroke();
+    }
     ctx.restore();
-    if(!chart.$pulseRaf) chart.$pulseRaf = requestAnimationFrame(()=>{ chart.$pulseRaf = null; if(chart.ctx) chart.draw(); });
-  },
-  beforeDestroy(chart){ if(chart.$pulseRaf) cancelAnimationFrame(chart.$pulseRaf); chart.$pulseRaf = null; }
+  }
 };
 
 const cmpRefPlugin = {
@@ -1526,7 +1579,7 @@ function renderCmpProg(){
   if(!hasMoney && !hasPct){ noteEl.textContent = 'Klik legend untuk menampilkan metrik pada grafik.'; return; }
   const parts = [];
   if(hasMoney) parts.push('nilai dalam Rp Miliar (sumbu kanan)');
-  if(hasPct) parts.push('% pada sumbu kiri');
+  if(hasPct) parts.push('% Realisasi pada sumbu kiri');
   parts.push('diurutkan dari '+selM.name+' terbesar');
   noteEl.textContent = parts.join('; ').replace(/^./, c=>c.toUpperCase())+'.';
 
