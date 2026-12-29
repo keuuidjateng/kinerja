@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Internal · Non Allowable Cost (Unaudited) · Strictly Private &amp; Confidential</title>
+<!-- Kode Favicon -->
+<link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+<style>
+:root {
+  --navy: #0B2E4F;
+  --navy-d: #081E36;
+  --navy-soft: #12406B;
+  --gold: #C9A227;
+  --teal: #0E7C7B;
+  --teal2: #159A98;
+  --grey: #6B7280;
+  --lgrey: #E7E9EC;
+  --bg: #FBFBFA;
+  --card: #FFF;
+  --red: #B23A2E;
+  --green: #1E7A4C;
+  --amber: #A87F12;
+  --line: #D7DBE1;
+  --blue: #2877A8;
+  --purple: #7656A6;
+  --text2: #41526B;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20304A;
+  background: var(--bg);
+  line-height: 1.5;
+  font-size: 14px;
+}
+button, select, input { font-family: inherit; }
+.wrap { max-width: 1380px; margin: auto; padding: 0 28px 70px; }
+
+/* HEADER */
+.hero {
+  background: radial-gradient(circle at 80% 20%, rgba(21, 154, 152, .18), transparent 32%), linear-gradient(135deg, var(--navy-d), var(--navy) 60%, var(--navy-soft));
+  color: #fff;
+  padding: 40px 0 34px;
+}
+.hero-inner { max-width: 1380px; margin: auto; padding: 0 28px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+.hero h1 { font-size: 36px; margin: 0 0 10px; line-height: 1.2; }
+.sub { font-size: 14px; color: #CBD6E4; max-width: 1000px; margin: 0 0 20px; }
+.metabar { display: flex; gap: 30px; flex-wrap: wrap; border-top: 1px solid #ffffff2e; padding-top: 14px; }
+.metabar div { font-size: 11.5px; color: #B9C6D6; }
+.metabar strong { display: block; color: #fff; font-size: 22px; font-weight: 700; margin-top: 2px; }
+.metabar small { display: block; font-size: 11px; color: #8FA3BC; margin-top: 2px; }
+
+/* TABS */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 8px #0000000b;
+}
+.tabbar {
+  max-width: 1380px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 15px 18px;
+  font-weight: 700;
+  color: #607086;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.tab svg {
+  width: 15px; height: 15px; flex-shrink: 0;
+  stroke: currentColor; fill: none; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tab:hover { color: var(--navy-d); background: #D9E9F7; }
+.tab.active { background: var(--navy); color: #fff; border-bottom-color: var(--gold); }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* SECTIONS */
+section { padding: 34px 0 5px; }
+.section-head { margin-bottom: 20px; }
+.section-title {
+  font-size: 23px;
+  color: var(--navy-d);
+  margin: 0 0 5px;
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.section-title .num { color: var(--gold); font-size: 14px; }
+.section-note { font-size: 12px; color: var(--grey); margin-top: 2px; }
+.rule { height: 3px; width: 55px; background: var(--gold); margin: 12px 0 0; }
+.sub-title { font-size: 17px; color: var(--navy-d); margin: 0 0 14px; }
+
+/* KPI CARDS / KARTU SKOR */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+.card {
+  background: #E8EEF5;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: 4px;
+  padding: 16px;
+  min-height: 132px;
+  box-shadow: 0 1px 4px rgba(11, 46, 79, .03);
+}
+.card.teal { background: #E3F1F0; border-top-color: var(--teal); }
+.card.gold { background: #F8F1DC; border-top-color: var(--gold); }
+.card.green { background: #E4F1EA; border-top-color: var(--green); }
+.card-score { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+.card-score .value { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.card-gauge { width: 112px; flex: 0 0 112px; text-align: center; }
+.card-gauge svg { display: block; width: 100%; height: auto; }
+.gauge-basis { font-size: 9px; color: var(--grey); line-height: 1.3; margin-top: 2px; }
+.label {
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  font-size: 10.5px;
+  color: var(--grey);
+  font-weight: 700;
+}
+.value { font-size: 22px; font-weight: 700; color: var(--navy-d); margin: 7px 0; }
+.small { font-size: 11px; color: var(--grey); }
+
+/* KONTEKS ISU (kartu skor) */
+.ctx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 24px; }
+.ctx-card { min-height: auto; }
+.ctx-card .ctx-title { font-size: 14px; font-weight: 700; color: var(--navy-d); margin: 6px 0 8px; }
+.ctx-card ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--navy-d); line-height: 1.6; }
+.ctx-card li { margin-bottom: 6px; }
+.ctx-card li:last-child { margin-bottom: 0; }
+/* Kartu konteks isu strategis: kuning kunyit transparan 30% (sesuai anggaran-investasi.html) */
+.card.ctx-card { background: rgba(227,167,27,.3); border: 1px solid #E3A71B; border-top: 3px solid #C98F0B; color: var(--navy-d); }
+
+/* Legend: sorot saat kursor di atas, latar warna legend transparan 30%, font kontras, tanpa outline */
+.leg span { padding: 2px 6px; border-radius: 3px; transition: background-color .15s, color .15s, opacity .2s; }
+.leg span:hover, .ai-donut-legend button:hover { background: var(--hl-bg); color: var(--hl-ink); }
+.ai-donut-legend button { padding: 3px 5px; border-radius: 3px; transition: background-color .15s, color .15s; }
+
+/* GAUGES */
+.gauge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gauge-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 18px 20px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(11, 46, 79, .025);
+}
+.gauge-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.gauge-svg { width: 200px; height: 110px; }
+.gauge-bg { fill: none; stroke: #E8EDF1; stroke-width: 14; }
+.gauge-fg { fill: none; stroke-width: 14; stroke-linecap: butt; }
+.gauge-value { font-size: 30px; font-weight: 700; margin-top: -22px; }
+.gauge-caption { font-size: 12px; color: var(--grey); margin-bottom: 8px; }
+.gap {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 11px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.gap-over { background: #F8F1DC; color: var(--amber); }
+.gap-even { background: #E4F1EA; color: var(--green); }
+.gap-risk { background: #FBEEEC; color: var(--red); }
+.gauge-figs {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--lgrey);
+  padding-top: 12px;
+  margin-top: 4px;
+  gap: 12px;
+}
+.gauge-figs div { display: flex; flex-direction: column; text-align: left; min-width: 0; }
+.gauge-figs span { font-size: 10px; color: var(--grey); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.gauge-figs b { font-size: 13px; margin-top: 3px; color: var(--navy-d); }
+
+/* BOXES & CHARTS */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 16px; }
+.box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 17px;
+  margin: 16px 0;
+  box-shadow: 0 1px 4px rgba(11, 46, 79, .025);
+  min-width: 0;
+}
+.box h3, .chart-card h3 { margin: 0 0 4px; color: var(--navy-d); font-size: 17px; }
+.box .chart-sub, .chart-card .chart-sub { font-size: 12px; color: var(--grey); margin-bottom: 14px; line-height: 1.6; }
+.box-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.box-head h3 { margin: 0; }
+.chart { height: 320px; position: relative; }
+.chart.small-chart { height: 320px; }
+.chart.small-chart:has(#donutKategori) { height: 340px; }
+.chart.tall { height: 440px; }
+.chart-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 17px;
+  margin: 16px 0;
+  box-shadow: 0 1px 4px rgba(11, 46, 79, .025);
+  min-width: 0;
+}
+
+/* LEGEND HTML (klik untuk tampil/sembunyi) */
+.leg-wrap { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; gap: 2px; }
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 11.5px;
+  color: var(--text2);
+  justify-content: flex-end;
+}
+.leg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity .2s;
+}
+.leg span.off { text-decoration: line-through; opacity: .4; }
+.leg i { width: 11px; height: 10px; border-radius: 2px; display: inline-block; }
+.leg-hint { font-size: 10.5px; font-style: italic; color: var(--grey); }
+.ctrl-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin: 2px 0 10px; }
+.ctrl-row .chart-toolbar { margin: 0; }
+
+/* KUNCI WARNA STATIS */
+.dis-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11.5px; color: var(--grey); margin-top: 10px; }
+.dis-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg-bar { width: 12px; height: 10px; border-radius: 2px; background: #0B2E4F; display: inline-block; }
+
+/* LEGEND & POP-UP DONUT */
+.ai-donut-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px 12px;
+  margin: 12px 0 6px;
+}
+.ai-donut-legend button {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 3px;
+  text-align: left;
+  font: 400 10px Arial, sans-serif;
+  color: var(--text2);
+  cursor: pointer;
+}
+.ai-donut-legend button span { min-width: 0; overflow-wrap: anywhere; }
+.ai-donut-legend i { width: 10px; height: 10px; flex: 0 0 10px; margin-top: 1px; border-radius: 2px; }
+.ai-donut-legend button.off { opacity: .4; text-decoration: line-through; }
+.ai-donut-legend button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.ai-donut-popup {
+  position: fixed;
+  z-index: 10000;
+  display: none;
+  pointer-events: none;
+  width: max-content;
+  max-width: 250px;
+  border-radius: 5px;
+  padding: 10px 12px;
+  font: 12px/1.45 Arial, Helvetica, sans-serif;
+  color: var(--navy-d);
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 10px rgba(8, 30, 54, .22);
+}
+.ai-donut-popup strong { display: block; margin-bottom: 4px; font-size: 12px; }
+.ai-donut-popup .popup-value { display: block; font-weight: 400; }
+.ai-donut-popup .popup-swatch { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 1px; }
+
+/* TOMBOL TAMPILKAN SEMUA (donut) */
+.show-all-wrap { text-align: center; margin-top: 8px; }
+.show-all-btn {
+  display: block;
+  margin: 8px auto 0;
+  font: 400 12px Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+  background: #0B6E6E;
+  border: 1px solid #0B6E6E;
+  border-radius: 0;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.show-all-btn:hover { background: rgba(11, 110, 110, .3); color: #081E36; }
+.show-all-btn[hidden] { display: none; }
+
+/* CHART TOOLBAR (dropdown Urutkan) */
+.chart-toolbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; justify-content: flex-start; }
+.chart-toolbar label { font-size: 12px; font-weight: 400; color: var(--grey); white-space: nowrap; }
+.chart-toolbar select {
+  width: auto;
+  min-width: 200px;
+  border: 1px solid #CCD3DB;
+  background: #fff;
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--navy-d);
+  outline: none;
+  cursor: pointer;
+}
+.chart-toolbar select:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(14, 124, 123, .10); }
+.box-head .chart-toolbar { margin: 0; }
+
+/* ACCOUNTING NOTE */
+.acct {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 2px;
+  padding: 16px 20px 8px;
+  margin-bottom: 22px;
+}
+.acct-head {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.acct-list { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--navy-d); line-height: 1.6; }
+.acct-list li { margin-bottom: 6px; }
+.acct-list b { color: var(--navy); }
+
+/* INSIGHTS */
+.insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+.ins {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 2px;
+  padding: 18px 20px;
+}
+.ins.ok { border-left-color: var(--green); }
+.ins.warn { border-left-color: var(--gold); }
+.ins.danger { border-left-color: var(--red); }
+.ins-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.ins.ok .ins-title { color: var(--green); }
+.ins.warn .ins-title { color: var(--amber); }
+.ins.danger .ins-title { color: var(--red); }
+.ins-text { font-size: 14px; color: var(--navy-d); line-height: 1.55; }
+.ins-text b { color: var(--navy-d); }
+
+/* REKOMENDASI */
+.reco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 20px; }
+.reco-card { background: var(--navy-d); color: #fff; border-radius: 4px; padding: 18px; }
+.reco-card .k {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.reco-card p { font-size: 12.5px; color: #DCE4EE; margin: 8px 0 0; line-height: 1.6; }
+
+/* CALLOUT */
+.callout {
+  padding: 15px 18px;
+  background: #F4F0DF;
+  border-left: 4px solid var(--gold);
+  border-radius: 2px;
+  margin: 18px 0;
+  color: #4A3E14;
+}
+.callout.navy {
+  background: var(--navy);
+  color: #fff;
+  border-left-color: var(--gold);
+  padding: 20px 22px;
+  margin: 0;
+}
+.callout-label {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.callout-value { font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+.callout-text { font-size: 12.5px; color: #C7D3E3; line-height: 1.6; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* TOP LIST */
+.top-wrap { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 8px 22px; }
+.top-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 150px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--lgrey);
+}
+.top-row:last-child { border-bottom: none; }
+.top-rank {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--navy-d);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.top-name { font-size: 13.5px; color: var(--navy-d); font-weight: 700; margin-bottom: 3px; }
+.top-meta { font-size: 11.5px; color: var(--grey); margin-bottom: 7px; }
+.top-track { height: 8px; background: #E8EDF1; border-radius: 10px; overflow: hidden; }
+.top-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--teal)); border-radius: 10px; }
+.top-val { font-size: 12px; text-align: right; color: var(--navy-d); font-weight: 700; }
+
+/* CATEGORY */
+.kat-summary {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  background: var(--navy-d);
+  color: #fff;
+  border-radius: 4px;
+  padding: 18px 22px;
+}
+.kat-summary .ks { min-width: 145px; }
+.kat-summary .ks-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #9FB2CC; font-weight: 700; }
+.kat-summary .ks-val { font-size: 16px; font-weight: 700; margin-top: 4px; color: #fff; }
+.item-row { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; margin-bottom: 10px; }
+.item-main { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.item-no {
+  font-size: 11.5px; color: var(--grey); background: #E8EDF1;
+  padding: 2px 7px; border-radius: 2px; font-weight: 700;
+}
+.item-name { font-size: 14px; font-weight: 700; color: var(--navy); flex: 1; min-width: 200px; }
+.item-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+.tag-high { background: #E4F1EA; color: var(--green); }
+.tag-mid { background: #F8F1DC; color: var(--amber); }
+.tag-minor { background: #EEF0F4; color: var(--text2); }
+.tag-contra { background: #EEF0F4; color: var(--text2); }
+.tag-risk { background: #FBEEEC; color: var(--red); }
+.item-figures { display: flex; gap: 28px; margin-bottom: 12px; flex-wrap: wrap; }
+.fig { display: flex; flex-direction: column; min-width: 130px; }
+.fig-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--grey); font-weight: 700; margin-bottom: 3px;
+}
+.fig-val { font-size: 12.5px; color: var(--navy-d); }
+.item-bar-wrap { display: flex; align-items: center; gap: 12px; }
+.item-bar-track { position: relative; flex: 1; height: 8px; background: #E8EDF1; border-radius: 10px; overflow: hidden; }
+.item-bar-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 10px; }
+.status-fill-high { background: var(--green); }
+.status-fill-mid { background: var(--gold); }
+.status-fill-minor { background: var(--grey); }
+.status-fill-contra { background: var(--grey); }
+.status-fill-risk { background: var(--red); }
+.item-bar-pct { font-size: 11.5px; color: var(--text2); white-space: nowrap; min-width: 170px; text-align: right; }
+
+/* TABLES */
+.table-wrap { background: #fff; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+table.unit-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 760px; }
+table.unit-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #fff;
+  background: var(--navy-d);
+  padding: 10px;
+  white-space: nowrap;
+}
+table.unit-table th.sortable { cursor: pointer; user-select: none; }
+table.unit-table th.sortable:hover { background: var(--navy-soft); }
+table.unit-table th .sort-ic { display: inline-block; margin-left: 6px; opacity: .5; font-size: 10px; }
+table.unit-table th.sort-asc .sort-ic, table.unit-table th.sort-desc .sort-ic { opacity: 1; color: var(--gold); }
+table.unit-table td { padding: 8px 10px; border-bottom: 1px solid var(--lgrey); color: var(--navy-d); vertical-align: middle; }
+table.unit-table tbody tr:nth-child(even) { background: #F6F8FA; }
+table.unit-table tbody tr:hover { background: #EEF6F6; }
+table.unit-table tr:last-child td { border-bottom: none; }
+table.unit-table tr.total td { font-weight: 700; background: #EEF2F6; border-top: 1.5px solid var(--navy); color: var(--navy-d); }
+table.unit-table td.num { text-align: right; white-space: nowrap; }
+table.unit-table th.num { text-align: right; }
+table.unit-table td.rank { color: var(--navy); font-weight: 700; }
+.unit-sub { font-size: 11px; color: var(--grey); font-weight: 400; margin-left: 6px; }
+.unit-name { font-weight: 700; color: var(--navy-d); }
+.derived {
+  font-size: 10px; color: var(--amber); font-weight: 700; margin-left: 6px;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.mini-track { width: 100%; height: 6px; background: #E8EDF1; border-radius: 6px; overflow: hidden; min-width: 80px; }
+.mini-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--teal)); border-radius: 6px; }
+
+/* FOOTER */
+.footer { background: var(--navy-d); color: #B9C6D6; padding: 25px 0; font-size: 11px; }
+.footer .wrap { padding-bottom: 0; }
+.fnote { margin-bottom: 6px; line-height: 1.6; }
+.fnote b { color: #fff; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #B9C6D6; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-wide { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+  .grid, .two-col, .insight-grid, .gauge-grid, .reco, .ctx-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .chart { height: 300px; }
+  .chart.tall { height: 380px; }
+  .top-row { grid-template-columns: 30px 1fr; }
+  .top-val { grid-column: 2; text-align: left; margin-top: 4px; }
+  .opt { display: none; }
+  .item-bar-pct { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .chart.small-chart:has(#donutKategori) { height: 300px; }
+  .wrap, .hero-inner, .tabbar { padding-left: 15px; padding-right: 15px; }
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding-top: 32px; }
+  .hero h1 { font-size: 25px; }
+  section { padding-top: 26px; }
+  .metabar strong { font-size: 17px; }
+  .metabar { gap: 16px; }
+  .item-figures { gap: 16px; }
+  .fig { min-width: 120px; }
+  .tab { padding: 12px 12px; font-size: 12px; }
+  .value { font-size: 20px; }
+}
+@media print {
+  .tabs { display: none; }
+  .panel { display: block !important; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Laporan Internal · Non Allowable Cost (Unaudited) · Strictly Private &amp; Confidential</div>
+    <h1>Non Allowable Cost (NAC)</h1>
+    <p class="sub">Dashboard interaktif monitoring NAC s.d. November 2026 berdasarkan 2 kategori biaya, 14 unit
+      pelaksana, serta pencapaian KPI terhadap target revisi 2 Tahun 2026.</p>
+    <div class="metabar">
+      <div>Total Realisasi s.d Nov<strong>Rp288,43 M</strong><small>realisasi 2026</small></div>
+      <div>Target Revisi 2 Tahun 2026<strong>Rp355,12 M</strong><small>naik 21,45% dari revisi 1 (Rp292,39 M)</small></div>
+      <div>Realisasi Tahun 2025<strong>Rp303,63 M</strong><small>referensi tahun sebelumnya</small></div>
+      <div>Sisa thd Target Revisi 2<strong>Rp66,69 M</strong><small>selisih target revisi 2 dan realisasi s.d Nov</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="tab active" data-tab="overview">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      Overview
+    </button>
+    <button class="tab" data-tab="rincian">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/>
+        <line x1="9" y1="7" x2="15" y2="7"/>
+        <line x1="9" y1="11" x2="15" y2="11"/>
+        <line x1="9" y1="15" x2="13" y2="15"/>
+      </svg>
+      Rincian NAC
+    </button>
+    <button class="tab" data-tab="kpi">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 17l6-6 4 4 8-8"/>
+        <path d="M14 7h7v7"/>
+      </svg>
+      KPI NAC
+    </button>
+    <button class="tab" data-tab="insight">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 18h6"/>
+        <path d="M10 22h4"/>
+        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+      </svg>
+      Analisis &amp; Rekomendasi
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== TAB 1: OVERVIEW ===================== -->
+  <div id="tab-overview" class="panel active">
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Ringkasan Eksekutif</h2>
+        <div class="section-note">Posisi s.d. November 2026 &middot; seluruh nominal dalam Rupiah</div>
+        <div class="rule"></div>
+      </div>
+
+      <div class="acct">
+        <div class="acct-head">Catatan Akuntansi</div>
+        <ol class="acct-list">
+          <li>Target NAC tahun 2026 hasil revisi 2 sebesar <b>Rp355,120 Miliar</b>, naik <b>21,45%</b> (Rp62,726 Miliar)
+            dari target revisi 1 Rp292,394 Miliar.</li>
+          <li>Realisasi NAC s.d. November 2026 sebesar <b>Rp288,426 Miliar</b>, atau <b>86,95%</b> dari target s.d.
+            November sebesar Rp331,708 Miliar (selisih <b>Rp43,282 Miliar</b> di bawah target).</li>
+          <li>Kategori A membukukan <b>Rp266,473 Miliar</b> (<b>92,39%</b> dari total) dan Kategori B <b>Rp21,953
+            Miliar</b> (<b>7,61%</b> dari total).</li>
+          <li>Beban PPh 21 Pegawai menjadi realisasi terbesar, yaitu <b>Rp172,038 Miliar</b> atau <b>59,65%</b> dari
+            total realisasi NAC.</li>
+          <li>Beban Penyisihan Piutang (kontra) sebesar <b>Rp19,617 Miliar</b>, berbalik dari nilai negatif <b>Rp45,153
+            Miliar</b> pada 2025.</li>
+          <li>Realisasi bulan November sekitar <b>Rp14,380 Miliar</b> (selisih realisasi s.d. November dan s.d. Oktober
+            pada dashboard sebelumnya), di bawah rata-rata Januari&ndash;November sebesar Rp26,22 Miliar per bulan.</li>
+        </ol>
+      </div>
+
+      <div class="cards">
+        <div class="card" data-g="ov-real">
+          <div class="label">Total Realisasi NAC</div>
+          <div class="value">Rp288,43 M</div>
+          <div class="small">Rp288.425.716.337</div>
+        </div>
+        <div class="card teal" data-g="ov-pct">
+          <div class="label">Realisasi thd Target s/d Nov</div>
+          <div class="value">86,95%</div>
+          <div class="small">target s/d Nov Rp331,71 M</div>
+        </div>
+        <div class="card gold" data-g="ov-unit">
+          <div class="label">Kontributor Unit Terbesar</div>
+          <div class="value">UID</div>
+          <div class="small">Rp78,40 M &middot; 27,18% dari total</div>
+        </div>
+        <div class="card green" data-g="ov-biaya">
+          <div class="label">Kontributor Jenis Biaya Terbesar</div>
+          <div class="value">PPh 21</div>
+          <div class="small">Rp172,04 M &middot; 59,65% dari total</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Realisasi (Polarisasi Negatif)</h2>
+        <div class="section-note">Realisasi s.d. November terhadap target s.d. November, untuk total dan per kategori</div>
+        <div class="rule"></div>
+      </div>
+      <div class="gauge-grid" id="gaugeGrid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Komposisi &amp; Distribusi</h2>
+        <div class="section-note">Grafik interaktif &mdash; arahkan kursor untuk detail</div>
+        <div class="rule"></div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Komposisi Kategori NAC</h3>
+          <div class="chart-sub">Kategori A dan B membentuk total realisasi s.d. November</div>
+          <div class="chart small-chart"><canvas id="donutKategori"></canvas></div>
+          <div id="nacDonutLegend" class="ai-donut-legend" aria-label="Legend komposisi kategori NAC"></div>
+          <div class="leg-hint" style="text-align:center">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+          <button type="button" id="donutShowAll" class="show-all-btn" hidden>Tampilkan Semua</button>
+        </div>
+        <div class="chart-card">
+          <h3>Komposisi Realisasi per Unit</h3>
+          <div class="chart-sub">14 unit pelaksana, diurutkan dari realisasi terbesar &middot; persentase = kontribusi terhadap total NAC</div>
+          <div class="chart tall"><canvas id="unitChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div class="callout navy">
+          <div class="callout-label">Target Revisi 2 Tahun 2026</div>
+          <div class="callout-value">Rp355,12 M</div>
+          <div class="callout-text">
+            Target revisi 1 sebesar Rp292,39 M dinaikkan menjadi Rp355,12 M pada revisi 2. Realisasi s.d. November
+            mencapai 81,22% dari target revisi 2 tahunan, dengan sisa Rp66,69 Miliar.
+          </div>
+        </div>
+        <div class="callout navy">
+          <div class="callout-label">Realisasi Tahun 2025</div>
+          <div class="callout-value">Rp303,63 M</div>
+          <div class="callout-text">
+            Realisasi 11 bulan 2026 setara 94,99% dari realisasi 12 bulan 2025. Rata-rata bulanan 2026 sebesar Rp26,22 M
+            dibanding Rp25,30 M pada 2025.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== TAB 2: RINCIAN NAC ===================== -->
+  <div id="tab-rincian" class="panel">
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Struktur Realisasi per Jenis Biaya</h2>
+        <div class="section-note">Top 8 kontributor s.d. November</div>
+        <div class="rule"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Top Jenis Biaya</h3>
+        <div class="chart-sub">Kontribusi dihitung terhadap total NAC Rp288,43 M</div>
+        <div class="chart"><canvas id="topChart"></canvas></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Kontributor Jenis Biaya</h2>
+        <div class="section-note">Seluruh jenis biaya bernilai realisasi positif, terbesar ke terkecil</div>
+        <div class="rule"></div>
+      </div>
+      <div class="top-wrap" id="topItemsWrap"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Peringkat 14 Unit Pelaksana</h2>
+        <div class="section-note">Terbesar ke terkecil &middot; realisasi s.d. November &middot; klik judul kolom untuk mengurutkan</div>
+        <div class="rule"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="unit-table" id="unitTable">
+          <thead>
+            <tr>
+              <th style="width:40px">#</th>
+              <th class="sortable" data-col="1" data-type="text">Unit</th>
+              <th class="opt sortable" data-col="2" data-type="num" style="width:200px">Proporsi</th>
+              <th class="num sortable" data-col="3" data-type="num" style="width:110px">% dari Total</th>
+              <th class="num sortable" data-col="4" data-type="num" style="width:170px">Target s/d Nov</th>
+              <th class="num sortable" data-col="5" data-type="num" style="width:170px">Selisih</th>
+              <th class="num sortable" data-col="6" data-type="num" style="width:170px">Realisasi</th>
+            </tr>
+          </thead>
+          <tbody id="unitTableBody"></tbody>
+          <tfoot id="unitTableFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Rincian Kategori A</h2>
+        <div class="section-note">Beban usaha &middot; terbesar ke terkecil</div>
+        <div class="rule"></div>
+      </div>
+      <div class="kat-summary" id="katSummaryA"></div>
+      <div id="katItemsA"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Rincian Kategori B</h2>
+        <div class="section-note">Terbesar ke terkecil</div>
+        <div class="rule"></div>
+      </div>
+      <div class="kat-summary" id="katSummaryB"></div>
+      <div id="katItemsB"></div>
+    </section>
+  </div>
+
+  <!-- ===================== TAB 3: KPI NAC ===================== -->
+  <div id="tab-kpi" class="panel">
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Ringkasan KPI</h2>
+        <div class="section-note">Target revisi 2 dan realisasi s.d. November 2026 &middot; pencapaian = realisasi &divide; target</div>
+        <div class="rule"></div>
+      </div>
+      <div class="cards">
+        <div class="card" data-g="kpi-rev">
+          <div class="label">Target Revisi 2 NAC 2026</div>
+          <div class="value">Rp355,12 M</div>
+          <div class="small">355.120,02 juta &middot; naik 21,45% dari revisi 1</div>
+        </div>
+        <div class="card teal" data-g="kpi-tsept">
+          <div class="label">Target s/d November</div>
+          <div class="value">Rp331,71 M</div>
+          <div class="small">331.707,64 juta</div>
+        </div>
+        <div class="card gold" data-g="kpi-real">
+          <div class="label">Realisasi s/d November</div>
+          <div class="value">Rp288,43 M</div>
+          <div class="small">288.425,72 juta &middot; pencapaian 86,95%</div>
+        </div>
+        <div class="card green" data-g="kpi-unit">
+          <div class="label">Unit Melampaui Target</div>
+          <div class="value">0 / 14</div>
+          <div class="small">Seluruh 14 unit pelaksana berada di bawah target s/d November</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Realisasi vs Target per Unit</h2>
+        <div class="section-note">Target s/d November vs realisasi s/d November</div>
+        <div class="rule"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Perbandingan Target dan Realisasi</h3>
+        <div class="chart-sub">Satuan Miliar (Rp) &middot; warna batang realisasi mengikuti pencapaian terhadap target</div>
+        <div class="ctrl-row">
+          <div class="chart-toolbar"><label for="kpiSort">Urutkan</label>
+            <select id="kpiSort">
+              <option value="all" selected>Semua parameter</option>
+              <option value="real">Realisasi s/d Nov</option>
+              <option value="tsept">Target s/d Nov</option>
+            </select></div>
+          <div class="leg-wrap">
+            <div class="leg" id="kpiLeg"></div>
+            <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+          </div>
+        </div>
+        <div class="chart tall"><canvas id="kpiChart"></canvas></div>
+        <div class="dis-legend">
+          <span><i class="lg-bar" style="background:#1E7A4C"></i>&lt; 95% target</span>
+          <span><i class="lg-bar" style="background:#C9A227"></i>95&ndash;99% target</span>
+          <span><i class="lg-bar" style="background:#B23A2E"></i>&ge; 100% target</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Pencapaian per Unit</h2>
+        <div class="section-note">Polarisasi negatif = target &divide; realisasi &middot; diurutkan dari tertinggi ke terendah &middot; merah &lt; 95%, kuning 95&ndash;99%, hijau &ge; 100%</div>
+        <div class="rule"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Persentase Pencapaian s/d November</h3>
+        <div class="chart-sub">Rumus Pencapaian Polarisasi Negatif = target s/d November &divide; realisasi s/d November &times; 100% &middot; warna batang mengikuti pencapaian</div>
+        <div class="chart tall"><canvas id="kpiPctChart"></canvas></div>
+        <div class="dis-legend">
+          <span><i class="lg-bar" style="background:#B23A2E"></i>&lt; 95%</span>
+          <span><i class="lg-bar" style="background:#C9A227"></i>95&ndash;99%</span>
+          <span><i class="lg-bar" style="background:#1E7A4C"></i>&ge; 100%</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Tabel KPI per Unit</h2>
+        <div class="section-note">Terbesar ke terkecil &middot; satuan Rp juta &middot; % realisasi = realisasi &divide; target &middot; klik judul kolom untuk mengurutkan</div>
+        <div class="rule"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="unit-table" id="kpiTable">
+          <thead>
+            <tr>
+              <th style="width:40px">#</th>
+              <th class="sortable" data-col="1" data-type="text">Unit</th>
+              <th class="num sortable opt" data-col="2" data-type="num" style="width:150px">Target Revisi 2 2026</th>
+              <th class="num sortable" data-col="3" data-type="num" style="width:150px">Target s/d Nov</th>
+              <th class="num sortable" data-col="4" data-type="num" style="width:150px">Realisasi s/d Nov</th>
+              <th class="num sortable" data-col="5" data-type="num" style="width:130px">Selisih</th>
+              <th class="num sortable" data-col="6" data-type="num" style="width:120px">% Realisasi</th>
+              <th class="sortable" data-col="7" data-type="num" style="width:230px">Status</th>
+            </tr>
+          </thead>
+          <tbody id="kpiTableBody"></tbody>
+          <tfoot id="kpiTableFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== TAB 4: ANALISIS & REKOMENDASI ===================== -->
+  <div id="tab-insight" class="panel">
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Temuan Utama</h2>
+        <div class="section-note">Temuan dari tab Overview, Rincian NAC, dan KPI NAC, diturunkan langsung dari data sumber</div>
+        <div class="rule"></div>
+      </div>
+
+      <div class="ctx-grid">
+        <div class="card teal ctx-card">
+          <div class="label">Lokal &middot; Jawa Tengah</div>
+          <div class="ctx-title">Konteks Isu Strategis Lokal</div>
+          <ul>
+            <li>Kebutuhan listrik Jawa Tengah tumbuh lebih dari 10%, sekitar dua kali pertumbuhan nasional yang sekitar 5%. PLN menyiagakan 3.440 personel untuk Nataru 2026/2027.</li>
+            <li>Daya mampu sistem kelistrikan Jawa Tengah 8.731 MW, dengan proyeksi beban puncak 5.329 MW pada Natal 2026 dan 5.257 MW pada Tahun Baru 2027.</li>
+            <li>Transaksi kendaraan listrik di Jawa Tengah pada Januari&ndash;November 2026 lebih dari 15 ribu, naik 90% dibanding periode yang sama tahun sebelumnya.</li>
+            <li>Kontrak Yantek multiyears PLN ES dengan UID Jawa Tengah ditujukan untuk menjaga keandalan distribusi bagi sekitar 7,1 juta pelanggan.</li>
+          </ul>
+        </div>
+        <div class="card gold ctx-card">
+          <div class="label">Nasional &middot; Tarif &amp; Subsidi</div>
+          <div class="ctx-title">Konteks Isu Strategis Nasional</div>
+          <ul>
+            <li>Tarif listrik nonsubsidi ditahan pada triwulan III dan IV 2026 demi menjaga daya beli, meski parameter formula tarif sebenarnya mengarah ke kenaikan.</li>
+            <li>PLN memproyeksikan subsidi dan kompensasi listrik 2027 sekitar Rp325 triliun, naik Rp80 triliun dari realisasi 2026 sebesar Rp245 triliun.</li>
+            <li>APBN 2027 yang disahkan DPR pada 29 September 2026 membuka penyesuaian tarif nonsubsidi dan membatasi subsidi rumah tangga bagi keluarga yang terdaftar di DTSEN.</li>
+            <li>Transformasi PLN oleh Danantara dan rencana perampingan entitas usaha menjadi 23 unit pada 2028 menekankan efisiensi dan tata kelola.</li>
+            <li>Laba PLN 2025 turun antara lain karena kerugian kurs yang meningkat dan beban keuangan yang naik menjadi Rp24,86 triliun.</li>
+          </ul>
+        </div>
+        <div class="card ctx-card">
+          <div class="label">Global &middot; Tekanan Eksternal</div>
+          <div class="ctx-title">Konteks Isu Strategis Global</div>
+          <ul>
+            <li>Ketidakpastian kondisi geopolitik global menjadi salah satu alasan pemerintah menjaga stabilitas tarif listrik sepanjang 2026.</li>
+            <li>Pelemahan rupiah memperbesar kerugian kurs PLN. Dampaknya terasa pada laba 2025 dan berpotensi berlanjut pada beban pengadaan berbasis valuta asing.</li>
+            <li>Harga batu bara (HBA dan kebijakan DMO) menjadi parameter formula tarif. Kenaikan harga energi global berpotensi menambah beban biaya pokok penyediaan.</li>
+            <li>Wacana skema performance-based regulation dan pemisahan biaya komersial dari kewajiban pelayanan publik (PSO) menjadi arah reformasi biaya PLN.</li>
+            <li>Transisi energi mendorong penguatan pembangkit bersih, sementara pemadaman di Semarang menjadi sorotan atas ketergantungan pada bahan bakar fosil.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <div class="ins ok">
+          <div class="ins-title">Realisasi Masih di Bawah Target s.d. November</div>
+          <div class="ins-text">
+            Realisasi <b>Rp288,43 Miliar</b> berada <b>Rp43,28 Miliar</b> di bawah target s.d. November (<b>Rp331,71 Miliar</b>),
+            dengan pencapaian <b>86,95%</b>. Pada polarisasi negatif, capaian di bawah 100% berarti biaya lebih rendah dari batas.
+          </div>
+        </div>
+
+        <div class="ins danger">
+          <div class="ins-title">Target Revisi 2 Naik 21,45%</div>
+          <div class="ins-text">
+            Target revisi 2 bertambah <b>Rp62,73 Miliar</b> dari <b>Rp292,39 Miliar</b> menjadi <b>Rp355,12 Miliar</b>.
+            Realisasi s.d. November baru <b>81,22%</b> dari target setahun, sehingga dasar penambahan target ini perlu diuji
+            agar tidak menutupi kenaikan biaya.
+          </div>
+        </div>
+
+        <div class="ins danger">
+          <div class="ins-title">PPh 21 dan Insentif Menguasai 69% NAC</div>
+          <div class="ins-text">
+            <b>PPh 21 Pegawai</b> sebesar <b>Rp172,04 Miliar</b> (<b>59,65%</b>) dan <b>Insentif Kinerja Perusahaan</b>
+            <b>Rp27,82 Miliar</b> menyumbang <b>69,29%</b> total. PPh 21 sudah mencapai <b>101,38%</b> dari realisasi
+            setahun 2025, padahal baru 11 bulan.
+          </div>
+        </div>
+
+        <div class="ins warn">
+          <div class="ins-title">Beban Kepegawaian Sebagian Besar Tidak Terkendali di Unit</div>
+          <div class="ins-text">
+            Realisasi yang masuk <b>uncontrollable unit</b> berupa Kepegawaian mencapai <b>Rp236,65 Miliar</b> (<b>82,05%</b>),
+            sedangkan porsi <b>controllable</b> hanya <b>Rp51,77 Miliar</b> (<b>17,95%</b>). Pengendalian NAC perlu
+            bergeser ke kebijakan pusat dan proyeksi kepegawaian.
+          </div>
+        </div>
+
+        <div class="ins danger">
+          <div class="ins-title">Penyisihan Piutang Berbalik Menjadi Beban</div>
+          <div class="ins-text">
+            Beban penyisihan piutang (kontra) sebesar <b>Rp19,62 Miliar</b> pada 2026, dibanding nilai negatif
+            <b>Rp45,15 Miliar</b> pada 2025. Pergeseran sebesar <b>Rp64,77 Miliar</b> ini menjadi pendorong utama
+            kenaikan Kategori A.
+          </div>
+        </div>
+
+        <div class="ins warn">
+          <div class="ins-title">Kenaikan Kategori A Ditopang Pembalikan Piutang</div>
+          <div class="ins-text">
+            Kategori A <b>Rp266,47 Miliar</b> atau <b>109,79%</b> dari 2025. Tanpa pergeseran penyisihan piutang, Kategori A
+            hanya <b>Rp201,70 Miliar</b> (<b>83,11%</b> dari 2025). Kategori B <b>Rp21,95 Miliar</b> baru <b>36,03%</b> dari 2025,
+            terutama karena Administrasi turun ke <b>Rp11,99 Miliar</b> dari Rp37,91 Miliar.
+          </div>
+        </div>
+
+        <div class="ins danger">
+          <div class="ins-title">UID Menyumbang Sepertiga Selisih Terhadap Target</div>
+          <div class="ins-text">
+            Kantor Induk (UID) membukukan <b>Rp78,40 Miliar</b> (<b>27,18%</b>) dengan pencapaian <b>84,76%</b>. Selisih
+            UID <b>Rp14,10 Miliar</b> menyumbang <b>32,57%</b> dari total selisih unit (Rp43,28 Miliar). Perlu dipastikan
+            apakah ini efisiensi nyata atau pencatatan yang tertunda.
+          </div>
+        </div>
+
+        <div class="ins ok">
+          <div class="ins-title">Seluruh 14 Unit Berada di Bawah Target</div>
+          <div class="ins-text">
+            Pencapaian unit berkisar dari <b>84,66%</b> (UP3 Salatiga) hingga <b>92,37%</b> (UP3 Semarang). Semarang
+            menjadi unit paling dekat dengan batas target sehingga layak dipantau setiap bulan.
+          </div>
+        </div>
+
+        <div class="ins warn">
+          <div class="ins-title">Realisasi November Melambat</div>
+          <div class="ins-text">
+            Realisasi November sekitar <b>Rp14,38 Miliar</b> (selisih realisasi s.d. November dan s.d. Oktober pada dashboard
+            sebelumnya), jauh di bawah rata-rata Januari&ndash;Oktober sebesar <b>Rp27,40 Miliar</b> per bulan. Angka ini perlu
+            dikonfirmasi karena dapat dipengaruhi jadwal pencatatan.
+          </div>
+        </div>
+
+        <div class="ins ok">
+          <div class="ins-title">Proyeksi Akhir Tahun Masih dalam Target Revisi 2</div>
+          <div class="ins-text">
+            Rata-rata realisasi Januari&ndash;November sebesar <b>Rp26,22 Miliar</b> per bulan. Jika laju ini berlanjut, total
+            akhir tahun sekitar <b>Rp314,65 Miliar</b>, masih <b>Rp40,47 Miliar</b> di bawah target revisi 2 dan <b>3,63%</b>
+            di atas realisasi 2025. Proyeksi ini bersifat sederhana (rata-rata linier).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title"><span class="num"></span>Rekomendasi</h2>
+        <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+        <div class="rule"></div>
+      </div>
+      <div class="reco">
+        <div class="reco-card">
+          <div class="k">Rekomendasi 1 · Acuan Bulan Desember</div>
+          <p>Gunakan target Desember sekitar Rp23,41 Miliar (selisih target revisi 2 dan target s.d. November) sebagai acuan
+            bulan terakhir, lalu pantau realisasi harian pada pos PPh 21 dan Insentif Kinerja Perusahaan.</p>
+        </div>
+        <div class="reco-card">
+          <div class="k">Rekomendasi 2 · Verifikasi Kepegawaian</div>
+          <p>Rekonsiliasi PPh 21 dan Insentif Kinerja dengan data gaji serta kebijakan pusat sebelum penutupan bulan, karena
+            kedua pos ini menjadi bagian dari Kepegawaian yang 82,05% tidak terkendali di tingkat unit.</p>
+        </div>
+        <div class="reco-card">
+          <div class="k">Rekomendasi 3 · Kebijakan Penyisihan Piutang</div>
+          <p>Tinjau dasar perhitungan penyisihan piutang yang berbalik dari nilai negatif menjadi beban Rp19,62 Miliar,
+            termasuk umur piutang, dan minta rincian per unit agar pergeseran ini dapat dianalisis lebih lanjut.</p>
+        </div>
+        <div class="reco-card">
+          <div class="k">Rekomendasi 4 · Telaah Selisih UID</div>
+          <p>Telaah sebab realisasi UID yang Rp14,10 Miliar di bawah target. Pastikan selisih berasal dari efisiensi nyata,
+            bukan jurnal yang tertunda, dan pastikan akrual sudah lengkap sebelum akhir tahun.</p>
+        </div>
+        <div class="reco-card">
+          <div class="k">Rekomendasi 5 · Pantau Unit Mendekati Batas</div>
+          <p>Pantau UP3 Semarang (92,37%), UP3 Purwokerto (90,35%), dan UP3 Sukoharjo (90,34%) setiap bulan agar tidak
+            mendekati 95%, sambil menjaga unit lain yang sudah efisien.</p>
+        </div>
+        <div class="reco-card">
+          <div class="k">Rekomendasi 6 · Lengkapi Data Kategori</div>
+          <p>Lengkapi rincian realisasi per unit per kategori dan data Kategori C, D, serta E yang belum
+            terisi, agar perbandingan per unit dan per kategori dapat dilakukan lengkap.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fnote">
+      <b>Sumber data:</b> Excel Target NAC 2026 (Kategori A&ndash;E; data terisi untuk Kategori A dan B) dan Realisasi NAC 2026
+      per unit, dengan posisi realisasi s.d. November 2026, target s.d. November, dan target revisi 2 tahun 2026.
+    </div>
+    <div class="fnote">
+      <b>Catatan periode:</b> Nilai persentase dihitung terhadap target s/d November 2026. Target revisi 2 tahun 2026 dipakai
+      sebagai acuan tahunan.
+    </div>
+    <div class="fnote">
+      <b>Catatan metodologi:</b> Untuk NAC (polarisasi negatif), nilai &lt; 95% berarti hijau, 95&ndash;100% kuning, dan &ge; 100%
+      merah karena realisasi melebihi target. Rincian realisasi per unit per kategori tidak tersedia pada
+      data terbaru, sehingga Kategori A dan B dibandingkan dengan target s.d. November masing-masing kategori. Item tanpa realisasi dan tanpa data 2025 tidak
+      ditampilkan.
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i> Kontributor dominan / di bawah target</span>
+      <span><i style="background:var(--gold)"></i> Kontributor signifikan / hampir batas</span>
+      <span><i style="background:var(--red)"></i> Fokus / melampaui target</span>
+      <span><i style="background:var(--grey)"></i> Minor / akun kontra</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===================== DATA: TOTAL (Rupiah) ===================== */
+  var TOT = {
+    y25:    303625206804,
+    revisi1: 292394372108,
+    revisi: 355120020573,
+    tsept:  331707642929,
+    real:   288425716337
+  };
+
+  var CAT = {
+    A: { name:"Kategori A", y25:242700338718, real:266472698756, tsept:271950189940 },
+    B: { name:"Kategori B", y25:60924868086,  real:21953017582, tsept:59757452989 }
+  };
+
+  /* Target & realisasi per unit (Rp juta): target revisi 2 setahun, target s/d Nov, realisasi s/d Nov */
+  var UNIT_DATA = [
+    {code:"UID",  name:"Kantor Induk (UID)", rev:99182.84, tsept:92499.97, real:78404},
+    {code:"KDS",  name:"UP3 Kudus",          rev:24032.95, tsept:22443.46, real:19912},
+    {code:"SKA",  name:"UP3 Surakarta",      rev:21732.07, tsept:20292.60, real:17371},
+    {code:"MGL",  name:"UP3 Magelang",       rev:20575.96, tsept:19267.46, real:16649},
+    {code:"PKT",  name:"UP3 Purwokerto",     rev:20011.84, tsept:18738.64, real:16931},
+    {code:"TGL",  name:"UP3 Tegal",          rev:25940.29, tsept:24216.21, real:20800},
+    {code:"SMG",  name:"UP3 Semarang",       rev:34366.46, tsept:32138.31, real:29687},
+    {code:"SLG",  name:"UP3 Salatiga",       rev:14749.35, tsept:13755.95, real:11646},
+    {code:"KLT",  name:"UP3 Klaten",         rev:17366.90, tsept:16264.19, real:14177},
+    {code:"PKL",  name:"UP3 Pekalongan",     rev:15915.36, tsept:14844.68, real:12639},
+    {code:"CLP",  name:"UP3 Cilacap",        rev:17735.61, tsept:16577.90, real:14563},
+    {code:"GRB",  name:"UP3 Grobogan",       rev:14421.12, tsept:13446.06, real:11471},
+    {code:"SKH",  name:"UP3 Sukoharjo",      rev:17196.08, tsept:16106.26, real:14550},
+    {code:"UP2D", name:"UP2D",               rev:11893.19, tsept:11115.93, real:9626}
+  ];
+
+  /* Item biaya (Rp): y25 = realisasi 2025 (null jika tidak ada), real = realisasi s.d. November */
+  var ITEMS = {
+    A: [
+      {n:"PPh 21 Pegawai",                                       y25:169695878308, real:172037582527},
+      {n:"Insentif Kinerja Perusahaan",                          y25:44225795695,  real:27821331186},
+      {n:"Beban Penyisihan Piutang (kontra)",                    y25:-45153465885, real:19616616046, contra:true},
+      {n:"Beban Tunjangan Cuti Tahunan",                         y25:31316324000,  real:12894733000},
+      {n:"Iuran BPJS Hari Tua (Pemberi Kerja)",                  y25:7799940029,   real:6934936056},
+      {n:"Iuran BPJS Kesehatan (Pemberi Kerja)",                 y25:7769221842,   real:6890917052},
+      {n:"Beban Penghargaan Kesetiaan Kerja (Winduan)",          y25:5679822000,   real:3770215000},
+      {n:"Bahan Makanan & Konsumsi",                             y25:9409908200,   real:6657701256},
+      {n:"Iuran BPJS Jaminan Pensiun (Pemberi Kerja)",           y25:3718523093,   real:3361189634},
+      {n:"Pembinaan Spiritual, Budaya & Olah Raga (SBO)",        y25:2500875000,   real:2459085221},
+      {n:"Iuran BPJS Kecelakaan Kerja (Pemberi Kerja)",          y25:2677277531,   real:2380370863},
+      {n:"Iuran BPJS Kecelakaan Kematian (Pemberi Kerja)",       y25:632427570,    real:562292112},
+      {n:"Penyusutan Wisma & Rumah Dinas",                       y25:851418982,    real:681630246},
+      {n:"Beban Penyisihan Material (kontra)",                   y25:-31557681,    real:305616786, contra:true},
+      {n:"Bantuan Kematian / Pemakaman",                         y25:1519443000,   real:72173000},
+      {n:"Administrasi Wisma & Rumah Dinas",                     y25:46417725,     real:18997332},
+      {n:"Penyusutan Aset Tetap dari Revaluasi (Fungsi Pendukung)", y25:42089309, real:7311439}
+    ],
+    B: [
+      {n:"Administrasi",                   y25:37914563671, real:11995901734},
+      {n:"Pemeliharaan",                   y25:17510370624, real:9450693948},
+      {n:"Kepegawaian",                    y25:1518320819,  real:975834412},
+      {n:"Penyusutan Aset Tetap",          y25:1658974472,  real:-469412512},
+      {n:"Penyesuaian Tahun Lalu",         y25:1761850526,  real:0},
+      {n:"Bahan Bakar dan Minyak Pelumas", y25:560787974,   real:0}
+    ]
+  };
+
+  /* ===================== DATA: KPI (Rp juta) ===================== */
+  var KPI_TOT = {rev:355120.02, tsept:331707.64, real:288425.72};
+  var KPI_UNITS = UNIT_DATA.map(function(u){
+    return {n:u.name, rev:u.rev, tsept:u.tsept, real:u.real};
+  });
+
+  /* ===================== HELPERS ===================== */
+  function n2(v, d){
+    return Number(v).toLocaleString('id-ID', {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function fmtRp(v){
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (neg ? '-' : '') + 'Rp' + s;
+  }
+  function fmtM(v, d){
+    return 'Rp' + n2(v / 1e9, d === undefined ? 2 : d) + ' M';
+  }
+  function fmtPct(v, d){
+    return n2(v, d === undefined ? 2 : d) + '%';
+  }
+  function ratio(a, b){
+    return (b === null || b === undefined || b <= 0) ? null : a / b * 100;
+  }
+
+  // Warna highlight legend: latar = warna legend transparan 30%, teks kontras (WCAG), tanpa outline
+  function legHLStyle(color){
+    var hex = String(color || '#0B2E4F').replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(function(c){ return c + c; }).join('');
+    hex = hex.slice(0, 6);
+    var rgb = [0, 2, 4].map(function(i){ return parseInt(hex.slice(i, i + 2), 16); });
+    var lum = function(c){
+      var v = c.map(function(x){ x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    };
+    var cr = function(a, b){ var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+    var A = 0.3;
+    var blend = rgb.map(function(x){ return x * A + 255 * (1 - A); });
+    var ink = cr(blend, [8, 30, 54]) >= cr(blend, [255, 255, 255]) ? '#081E36' : '#FFFFFF';
+    return '--hl-bg:rgba(' + rgb.join(',') + ',' + A + ');--hl-ink:' + ink;
+  }
+
+  // Polarisasi negatif (realisasi / target) untuk gauge & kategori
+  function pctColNeg(p){
+    return p <= 90 ? 'var(--green)' : (p <= 100 ? 'var(--gold)' : 'var(--red)');
+  }
+  // Realisasi / target pada grafik & tabel KPI: <95 hijau, 95-99 kuning, >=100 merah
+  function pctHex(p){
+    return p < 95 ? '#1E7A4C' : (p < 100 ? '#C9A227' : '#B23A2E');
+  }
+  // Polarisasi negatif (target / realisasi): <95 merah, 95-99 kuning, >=100 hijau
+  function polarHex(p){
+    return p < 95 ? '#B23A2E' : (p < 100 ? '#C9A227' : '#1E7A4C');
+  }
+  // Kartu skor "Unit Melampaui Target": 0–5% hijau, >5–60% kuning, >60–100% merah
+  function unitScoreColor(p){
+    return p <= 5 ? '#1E7A4C' : (p <= 60 ? '#C9A227' : '#B23A2E');
+  }
+  function shareColor(share){
+    if (share >= 10) return {fill:'status-fill-risk', tag:'tag-risk'};
+    if (share >= 3)  return {fill:'status-fill-mid',  tag:'tag-mid'};
+    return {fill:'status-fill-high', tag:'tag-high'};
+  }
+
+  var charts = {};
+  var FONT_SANS = "Arial, Helvetica, sans-serif";
+  var GRID = '#E7E9EC';
+  var TICK = '#41526B';
+  var NAVY = '#0B2E4F';
+
+  if (window.Chart) {
+    Chart.defaults.font.family = FONT_SANS;
+    Chart.defaults.color = TICK;
+    Chart.defaults.font.size = 11;
+  }
+
+  /* ============ LEGEND HTML UNTUK GRAFIK BATANG (klik = transparan/sembunyi) ============ */
+  var LEGDEF = {};
+  var LEGVIS = {};
+  var LEGCUSTOM = {};
+  var LEG_SORT = {kpi:'kpiSort'};
+  function togArr(a, i){
+    if (a[i] && a.filter(Boolean).length === 1) return false;
+    a[i] = !a[i]; return true;
+  }
+  function defLegend(chartKey, el, series, after){
+    LEGDEF[chartKey] = {el:el, series:series, after:after};
+    if (!LEGVIS[el]) LEGVIS[el] = series.map(function(){ return true; });
+  }
+  function legParam(chartKey, map, val){
+    var d = LEGDEF[chartKey]; if (!d) return;
+    var only = map[val];
+    LEGVIS[d.el] = d.series.map(function(x, i){ return only === -1 ? true : i === only; });
+  }
+  function legVis(chartKey){
+    var d = LEGDEF[chartKey];
+    return (d && LEGVIS[d.el]) || [];
+  }
+  function markLegCustom(key){
+    var id = LEG_SORT[key]; if (!id) return;
+    LEGCUSTOM[key] = true;
+    var sel = document.getElementById(id);
+    if (sel && sel.value !== 'custom') sel.value = 'custom';
+  }
+  function legSet(chartKey){
+    var d = LEGDEF[chartKey]; if (!d) return;
+    var c = charts[chartKey]; if (!c) return;
+    var el = document.getElementById(d.el);
+    var v = LEGVIS[d.el];
+    el.innerHTML = d.series.map(function(x, i){
+      return '<span data-i="' + i + '" class="' + (v[i] ? '' : 'off') + '" style="' + legHLStyle(x.color) + '"><i style="background:' + x.color + '"></i>' + x.label + '</span>';
+    }).join('');
+    el.onclick = function(e){
+      var t = e.target.closest('span[data-i]'); if (!t) return;
+      if (!togArr(v, +t.getAttribute('data-i'))) return;
+      markLegCustom(chartKey);
+      legSet(chartKey);
+    };
+    v.forEach(function(on, i){ c.setDatasetVisibility(i, on); });
+    c.update('none');
+    if (d.after) d.after();
+  }
+
+  var KPI_ROWS = null;
+  var KPI_SORTED = [];
+  function sortKpiChart(){
+    var c = charts.kpi; if (!c || !KPI_ROWS) return;
+    var v = legVis('kpi');
+    var key = (v[0] && !v[1]) ? 'tsept' : 'real';
+    var rows = KPI_ROWS.slice().sort(function(x, y){ return y[key] - x[key]; });
+    KPI_SORTED = rows;
+    c.data.labels = rows.map(function(r){ return r.n; });
+    c.data.datasets[0].data = rows.map(function(r){ return r.tsept; });
+    c.data.datasets[1].data = rows.map(function(r){ return r.real; });
+    c.data.datasets[1].backgroundColor = rows.map(function(r){ return pctHex(r.pct); });
+    c.update('none');
+  }
+  // Warna legend realisasi = warna batang realisasi yang paling dominan (pencapaian per unit)
+  var KPI_REAL_LEG = (function(){
+    var cnt = {};
+    KPI_UNITS.forEach(function(u){ var c = pctHex(u.real / u.tsept * 100); cnt[c] = (cnt[c] || 0) + 1; });
+    return Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; })[0];
+  })();
+  defLegend('kpi', 'kpiLeg', [
+    {label:'Target s/d Nov', color:'#C9CED8'},
+    {label:'Realisasi s/d Nov', color:KPI_REAL_LEG}
+  ], sortKpiChart);
+
+  /* % di ujung batang unit: kontribusi unit terhadap total NAC */
+  var unitShareLabels = {
+    id:'unitShareLabels',
+    afterDatasetsDraw:function(chart){
+      if (chart.canvas.id !== 'unitChart') return;
+      var meta = chart.getDatasetMeta(0);
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = NAVY;
+      ctx.font = '400 11px ' + FONT_SANS;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      chart.data.datasets[0].data.forEach(function(v, j){
+        var el = meta.data[j]; if (!el) return;
+        ctx.fillText(fmtPct(v / TOT.real * 100, 2), el.x + 6, el.y);
+      });
+      ctx.restore();
+    }
+  };
+
+  /* ===================== OVERVIEW: GAUGES ===================== */
+  function gauge(label, value, caption, tagCls, tagText, realText, compText, compLabel){
+    var col = pctColNeg(value);
+    var dash = Math.max(0, Math.min(100, value)).toFixed(1);
+    // Jarum jam: pangkal lebar di pusat busur, meruncing ke ujung
+    var hFrac = Math.max(0, Math.min(1, value / 100)), hAng = Math.PI + Math.PI * hFrac;
+    var hux = Math.cos(hAng), huy = Math.sin(hAng), hnx = -huy, hny = hux;
+    var HP = function(r, w){ return (100 + hux * r + hnx * w).toFixed(2) + ',' + (92 + huy * r + hny * w).toFixed(2); };
+    var hand = [HP(0, 5.5), HP(34, 2.4), HP(66, 0), HP(34, -2.4), HP(0, -5.5)].join(' ');
+    var card = document.createElement('div');
+    card.className = 'gauge-card';
+    card.innerHTML =
+      '<div class="gauge-eyebrow">' + label + '</div>' +
+      '<svg viewBox="0 0 200 110" class="gauge-svg">' +
+        '<path d="M 22 92 A 78 78 0 0 1 178 92" pathLength="100" class="gauge-bg"/>' +
+        '<path d="M 22 92 A 78 78 0 0 1 178 92" pathLength="100" class="gauge-fg" style="stroke:' + col + '" stroke-dasharray="' + dash + ' 100"/>' +
+        '<polygon class="gauge-needle" points="' + hand + '" fill="' + col + '"/>' +
+        '<circle cx="100" cy="92" r="6" fill="' + col + '"/>' +
+      '</svg>' +
+      '<div class="gauge-value" style="color:' + col + '">' + fmtPct(value) + '</div>' +
+      '<div class="gauge-caption">' + caption + '</div>' +
+      '<span class="gap ' + tagCls + '" style="color:' + col + '">' + tagText + '</span>' +
+      '<div class="gauge-figs">' +
+        '<div><span>Realisasi</span><b>' + realText + '</b></div>' +
+        '<div><span>' + compLabel + '</span><b>' + compText + '</b></div>' +
+      '</div>';
+    document.getElementById('gaugeGrid').appendChild(card);
+  }
+
+  function renderGauges(){
+    var pTot = ratio(TOT.real, TOT.tsept);
+    var pA   = ratio(CAT.A.real, CAT.A.tsept);
+    var pB   = ratio(CAT.B.real, CAT.B.tsept);
+    gauge("TOTAL NAC", pTot,
+      "realisasi s.d. November terhadap target s.d. November",
+      pTot > 100 ? "gap-risk" : "gap-even", pTot > 100 ? "Di atas target maksimal s/d Nov" : "Di bawah target maksimal s/d Nov",
+      fmtM(TOT.real), fmtM(TOT.tsept), "Target s/d Nov");
+    gauge("KATEGORI A", pA,
+      "realisasi Kategori A terhadap target s/d November",
+      pA > 100 ? "gap-risk" : "gap-even", pA > 100 ? "Di atas target maksimal s/d Nov" : "Di bawah target maksimal s/d Nov",
+      fmtM(CAT.A.real), fmtM(CAT.A.tsept), "Target s/d Nov");
+    gauge("KATEGORI B", pB,
+      "realisasi Kategori B terhadap target s/d November",
+      pB > 100 ? "gap-risk" : "gap-even", pB > 100 ? "Di atas target maksimal s/d Nov" : "Di bawah target maksimal s/d Nov",
+      fmtM(CAT.B.real), fmtM(CAT.B.tsept), "Target s/d Nov");
+  }
+
+  /* ===================== OVERVIEW: CHARTS ===================== */
+  var axisRp = function(v){ return n2(v / 1e9, 0) + ' M'; };
+
+  var DONUT = [
+    {label: CAT.A.name, val: CAT.A.real, color:'#0B2E4F'},
+    {label: CAT.B.name, val: CAT.B.real, color:'#C9A227'}
+  ];
+  var DLEG = 'nacDonutLegend';
+  var DPOP = 'nacDonutPopup';
+  var mod2 = function(a){ a = a % (2 * Math.PI); return a < 0 ? a + 2 * Math.PI : a; };
+  var alphaHex = function(a){ return Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0'); };
+
+  function pulseLoop(chart){
+    if (chart._pulseRaf) return;
+    var step = function(){
+      chart._pulseRaf = null;
+      if (!chart._pulse){ try { chart.draw(); } catch(e){} return; }
+      try { chart.draw(); } catch(e){ chart._pulse = null; return; }
+      chart._pulseRaf = requestAnimationFrame(step);
+    };
+    chart._pulseRaf = requestAnimationFrame(step);
+  }
+
+  function setDonutHover(chart, hit, p){
+    var st = chart._dfx;
+    var vis = hit >= 0 && chart.getDataVisibility(hit);
+    var want = (vis && st) ? hit : -1;
+    chart.canvas.style.cursor = want >= 0 ? 'pointer' : 'default';
+    if (want === (chart._dhover === undefined ? -1 : chart._dhover)){
+      if (want >= 0){
+        chart.setActiveElements([{datasetIndex:0, index:want}]);
+        chart.tooltip.setActiveElements([{datasetIndex:0, index:want}], p || {x:0, y:0});
+        chart.draw();
+      }
+      return;
+    }
+    chart._dhover = want;
+    if (want >= 0){
+      chart.setActiveElements([{datasetIndex:0, index:want}]);
+      chart.tooltip.setActiveElements([{datasetIndex:0, index:want}], p || {x:0, y:0});
+      var ds = chart.data.datasets[0];
+      chart._pulse = {i:want, color:(ds.glowColors || ds.backgroundColor)[want]};
+      pulseLoop(chart);
+    } else {
+      chart.setActiveElements([]);
+      chart.tooltip.setActiveElements([], {x:0, y:0});
+      chart._pulse = null;
+      if (chart.canvas.id === 'donutKategori') hideDonutPopup();
+    }
+    chart.update('none');
+  }
+
+  function drawDonutGlow(chart, ctx, arcs){
+    var pl = chart._pulse;
+    if (!pl || pl.i === undefined || !arcs[pl.i]) return;
+    var ha = arcs[pl.i], now = performance.now();
+    for (var k = 0; k < 2; k++){
+      var ph = ((now / 1400) + k * 0.5) % 1, r = ha.outerRadius + 3 + ph * 16, a = 1 - ph;
+      ctx.beginPath(); ctx.arc(ha.x, ha.y, r, ha.startAngle, ha.endAngle);
+      ctx.lineWidth = 3; ctx.strokeStyle = pl.color + alphaHex(a * 0.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ha.x, ha.y, ha.outerRadius + 1, ha.startAngle, ha.endAngle);
+      ctx.lineWidth = 1; ctx.strokeStyle = pl.color + alphaHex(a * 0.5); ctx.stroke();
+    }
+  }
+
+  var centerTextPlugin = {
+    id: 'centerText',
+    afterDraw: function(chart){
+      var cv = chart.canvas;
+      var val = cv.dataset.center;
+      if (!val) return;
+      var el = chart.getDatasetMeta(0).data[0];
+      if (!el) return;
+      var x = el.x, y = el.y, innerRadius = el.innerRadius;
+      var ctx = chart.ctx;
+      var maxW = innerRadius * 1.8;
+      ctx.save();
+      var fs = Math.round(innerRadius * 0.5);
+      ctx.font = '700 ' + fs + 'px Arial, Helvetica, sans-serif';
+      while (ctx.measureText(val).width > maxW && fs > 8){ fs--; ctx.font = '700 ' + fs + 'px Arial, Helvetica, sans-serif'; }
+      ctx.fillStyle = '#0B2E4F'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(val, x, y + fs * 0.35);
+      var lab = cv.dataset.label;
+      if (lab){
+        var fl = Math.max(9, Math.round(fs * 0.42));
+        ctx.font = '600 ' + fl + 'px Arial, Helvetica, sans-serif';
+        ctx.fillStyle = '#6B7280';
+        ctx.fillText(lab.toUpperCase(), x, y - fs * 0.85);
+      }
+      ctx.restore();
+    }
+  };
+
+  var donutFx = {
+    id: 'donutFx',
+    beforeLayout: function(chart){
+      chart.options.layout.padding = {left:8, right:8, top:8, bottom:8};
+      chart.options.radius = Math.min(chart.width * 0.42, chart.height * 0.44);
+    },
+    afterEvent: function(chart, args){
+      var st = chart._dfx; if (!st) return;
+      var e = args.event;
+      if (e.type === 'mouseout'){ setDonutHover(chart, -1, null); return; }
+      if (e.x == null) return;
+      var p = {x:e.x, y:e.y};
+      var hit = -1;
+      var dx = p.x - st.cx, dy = p.y - st.cy, d = Math.hypot(dx, dy);
+      if (d >= st.inner && d <= st.R + 8){
+        var a = Math.atan2(dy, dx);
+        for (var n = 0; n < st.arcs.length; n++){
+          var A = st.arcs[n];
+          if (!A.vis) continue;
+          if (mod2(a - A.s) <= A.e - A.s){ hit = A.i; break; }
+        }
+      }
+      if (e.type === 'click' && e.native && e.native.pointerType === 'touch'){
+        setDonutHover(chart, hit, p);
+        return;
+      }
+      if (e.type === 'click'){
+        if (hit >= 0){
+          hideDonutPopup();
+          chart.setActiveElements([]);
+          chart.tooltip.setActiveElements([], {x:0, y:0});
+          chart._pulse = null; chart._dhover = -1;
+          chart.toggleDataVisibility(hit);
+          chart.update();
+        }
+        return;
+      }
+      setDonutHover(chart, hit, p);
+    },
+    afterDraw: function(chart){
+      var arcs = chart.getDatasetMeta(0).data;
+      if (!arcs.length) return;
+      var a0 = arcs[0];
+      chart._dfx = {
+        arcs: arcs.map(function(a, i){
+          return {i:i, s:a.startAngle, e:a.endAngle, vis:chart.getDataVisibility(i) && a.endAngle > a.startAngle};
+        }),
+        cx:a0.x, cy:a0.y, R:a0.outerRadius, inner:a0.innerRadius
+      };
+      var legend = document.getElementById(DLEG);
+      if (legend) legend.querySelectorAll('button').forEach(function(button){
+        var visible = chart.getDataVisibility(+button.getAttribute('data-i'));
+        button.classList.toggle('off', !visible);
+        button.setAttribute('aria-pressed', String(visible));
+      });
+      if (chart.canvas.id === 'donutKategori'){
+        var sa = document.getElementById('donutShowAll');
+        if (sa) sa.hidden = !DONUT.some(function(_, i){ return !chart.getDataVisibility(i); });
+      }
+      var ctx = chart.ctx; ctx.save(); drawDonutGlow(chart, ctx, arcs); ctx.restore();
+    }
+  };
+
+  var ALPHA_POPUP = 0.75;
+  var hexRgb = function(h){ h = String(h).replace('#', '');
+    if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join('');
+    var n = parseInt(h.slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  var rgbHex = function(a){ return '#' + a.map(function(v){ return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'); }).join(''); };
+  var mixHex = function(a, b, t){ var A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map(function(v, i){ return v + (B[i] - v) * t; })); };
+  var rgbaStr = function(h, a){ var c = hexRgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+  var lumHex = function(h){ var c = hexRgb(h).map(function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  var contrastHex = function(a, b){ var l1 = lumHex(a), l2 = lumHex(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+
+  var VEILS = [0, 0.06, 0.12, 0.18, 0.24, 0.30, 0.36, 0.42];
+  var BACKDROPS = ['#FFFFFF', '#E8EEF5', '#000000', '#20304A'].concat(DONUT.map(function(d){ return d.color; }));
+  function popupSkin(color){
+    var white = '#FFFFFF', ink = '#081E36';
+    var wajah = function(veil, veilHex, bg){ var dasar = mixHex(bg, color, ALPHA_POPUP); return veil ? mixHex(dasar, veilHex, veil) : dasar; };
+    var out = null;
+    [[ink, white], [white, ink]].forEach(function(pair){
+      var txt = pair[0], veilHex = pair[1];
+      for (var vi = 0; vi < VEILS.length; vi++){
+        var v = VEILS[vi];
+        var min = Math.min.apply(null, BACKDROPS.map(function(bg){ return contrastHex(wajah(v, veilHex, bg), txt); }));
+        if (min >= 4.5){
+          if (!out || v < out.veil || (v === out.veil && min > out.gain)) out = {text:txt, veilHex:veilHex, veil:v, gain:min};
+          break;
+        }
+      }
+    });
+    if (!out) out = {text:white, veilHex:ink, veil:0.42, gain:0};
+    return { hue: rgbaStr(color, ALPHA_POPUP), text: out.text,
+             veil: out.veil ? rgbaStr(out.veilHex, out.veil) : null,
+             edge: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.65),
+             swatch: mixHex(wajah(out.veil, out.veilHex, '#FFFFFF'), out.text, 0.8) };
+  }
+
+  function hideDonutPopup(){
+    var box = document.getElementById(DPOP);
+    if (box){ box.style.display = 'none'; box.setAttribute('aria-hidden', 'true'); }
+  }
+  function externalDonutTooltip(o){
+    var chart = o.chart, tooltip = o.tooltip;
+    var box = document.getElementById(DPOP);
+    if (!box){
+      box = document.createElement('div'); box.id = DPOP; box.className = 'ai-donut-popup';
+      box.setAttribute('role', 'tooltip'); document.body.appendChild(box);
+      var reposition = function(){
+        var active = box._chartRef;
+        if (active) externalDonutTooltip({chart:active, tooltip:active.tooltip});
+      };
+      window.addEventListener('scroll', reposition, true);
+      window.addEventListener('resize', reposition);
+    }
+    box._chartRef = chart;
+    var point = tooltip.dataPoints && tooltip.dataPoints[0];
+    if ((chart._dhover === undefined ? -1 : chart._dhover) < 0 || !point || chart.canvas.offsetParent === null){
+      box.style.display = 'none'; box.setAttribute('aria-hidden', 'true'); return;
+    }
+    var color = chart.data.datasets[0].backgroundColor[point.dataIndex] || '#0B2E4F';
+    var skin = popupSkin(color);
+    var title = document.createElement('strong');
+    title.textContent = point.label;
+    var row = document.createElement('div'); row.className = 'popup-value';
+    var visibleTotal = chart.data.datasets[0].data.reduce(function(s, v, i){
+      return s + (chart.getDataVisibility(i) ? v : 0);
+    }, 0);
+    row.textContent = 'Realisasi: ' + fmtM(point.raw) + ' (' + fmtPct(point.raw / visibleTotal * 100) + ')';
+    box.replaceChildren(title, row);
+    box.style.backgroundColor = skin.hue;
+    box.style.backgroundImage = skin.veil ? 'linear-gradient(' + skin.veil + ',' + skin.veil + ')' : 'none';
+    box.style.color = skin.text;
+    box.style.borderColor = skin.edge;
+    box.style.display = 'block'; box.setAttribute('aria-hidden', 'false');
+    var r = chart.canvas.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    box.style.maxWidth = Math.max(120, Math.min(250, vw - 16)) + 'px';
+    var w = box.offsetWidth, h = box.offsetHeight, gap = 12;
+    var clampN = function(n, max){ return Math.max(8, Math.min(max, n)); };
+    var cx = r.left + tooltip.caretX, cy = r.top + tooltip.caretY;
+    var choices = [
+      {side:'above', x:clampN(cx - w / 2, vw - w - 8), y:clampN(cy - h - gap, vh - h - 8)},
+      {side:'below', x:clampN(cx - w / 2, vw - w - 8), y:clampN(cy + gap, vh - h - 8)},
+      {side:'right', x:clampN(cx + gap, vw - w - 8), y:clampN(cy - h / 2, vh - h - 8)},
+      {side:'left',  x:clampN(cx - w - gap, vw - w - 8), y:clampN(cy - h / 2, vh - h - 8)}
+    ];
+    var fits = function(q){ return q.x >= 8 && q.y >= 8 && q.x + w <= vw - 8 && q.y + h <= vh - 8; };
+    var position = choices.filter(fits)[0] || choices[0];
+    box.style.left = position.x + 'px'; box.style.top = position.y + 'px'; box.dataset.side = position.side;
+  }
+
+  function buildDonutLegend(chart){
+    var el = document.getElementById(DLEG);
+    el.innerHTML = DONUT.map(function(d, i){
+      return '<button type="button" data-i="' + i + '" aria-pressed="true" style="' + legHLStyle(d.color) + '"><i style="background:' + d.color + '"></i><span>' + d.label + '</span></button>';
+    }).join('');
+    el.onclick = function(e){
+      var button = e.target.closest('button[data-i]'); if (!button) return;
+      setDonutHover(chart, -1, null);
+      chart.toggleDataVisibility(+button.getAttribute('data-i'));
+      chart.update('none');
+    };
+    var highlight = function(e){
+      var button = e.target.closest('button[data-i]'); if (!button) return;
+      var i = +button.getAttribute('data-i'), a = chart.getDatasetMeta(0).data[i];
+      if (!a) return;
+      var mid = (a.startAngle + a.endAngle) / 2;
+      setDonutHover(chart, i, {x:a.x + a.outerRadius * Math.cos(mid), y:a.y + a.outerRadius * Math.sin(mid)});
+    };
+    el.onmouseover = highlight;
+    el.onmouseleave = function(){ setDonutHover(chart, -1, null); };
+    el.addEventListener('focusin', highlight);
+    el.addEventListener('focusout', function(ev){ if (!el.contains(ev.relatedTarget)) setDonutHover(chart, -1, null); });
+  }
+
+  function initOverview(){
+    renderGauges();
+    if (!window.Chart) return;
+
+    var donutEl = document.getElementById('donutKategori');
+    donutEl.dataset.center = fmtM(TOT.real);
+    donutEl.dataset.label = 'Total NAC';
+
+    charts.donut = new Chart(donutEl.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: DONUT.map(function(d){ return d.label; }),
+        datasets: [{
+          data: DONUT.map(function(d){ return d.val; }),
+          backgroundColor: DONUT.map(function(d){ return d.color; }),
+          glowColors: DONUT.map(function(d){ return d.color; }),
+          borderColor: '#FFFFFF',
+          borderWidth: 2,
+          hoverOffset: 10
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        cutout: '62%',
+        layout: {padding:8},
+        plugins: {
+          legend: {display:false},
+          tooltip: {enabled:false, external:externalDonutTooltip}
+        }
+      },
+      plugins: [centerTextPlugin, donutFx]
+    });
+    buildDonutLegend(charts.donut);
+
+    document.getElementById('donutShowAll').addEventListener('click', function(){
+      var c = charts.donut;
+      DONUT.forEach(function(_, i){ if (!c.getDataVisibility(i)) c.toggleDataVisibility(i); });
+      setDonutHover(c, -1, null);
+      c.update('none');
+    });
+
+    /* Realisasi per unit: total NAC per unit (satu seri), terbesar ke terkecil */
+    var unitsSorted = UNIT_DATA.map(function(u){ return {code:u.code, name:u.name, v:u.real * 1e6}; })
+      .sort(function(x, y){ return y.v - x.v; });
+
+    charts.unit = new Chart(document.getElementById('unitChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: unitsSorted.map(function(u){ return u.code; }),
+        datasets: [
+          { label: 'Realisasi s/d Nov', data: unitsSorted.map(function(u){ return u.v; }), backgroundColor: '#0B2E4F', borderRadius: 0, maxBarThickness: 26 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {padding: {right: 64}},
+        interaction: {mode: 'index', axis: 'y', intersect: false},
+        plugins: {
+          legend: {display:false},
+          tooltip: {
+            callbacks: {
+              title: function(items){
+                var u = UNIT_DATA.filter(function(x){ return x.code === items[0].label; })[0];
+                return u ? u.code + ' · ' + u.name : items[0].label;
+              },
+              label: function(c){
+                return ' Realisasi: ' + fmtM(c.parsed.x) + ' (' + fmtPct(c.parsed.x / TOT.real * 100, 2) + ')';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: GRID },
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: axisRp }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
+          }
+        }
+      }
+    });
+  }
+
+  /* ===================== RINCIAN NAC: TOP JENIS BIAYA & TABEL ===================== */
+  function initRincianChart(){
+    if (!window.Chart) return;
+    var topAll = ITEMS.A.concat(ITEMS.B)
+      .filter(function(x){ return x.real > 0; })
+      .sort(function(x, y){ return y.real - x.real; });
+    var top8 = topAll.slice(0, 8);
+
+    charts.top = new Chart(document.getElementById('topChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: top8.map(function(x){ return x.n; }),
+        datasets: [{
+          label: 'Realisasi NAC',
+          data: top8.map(function(x){ return x.real; }),
+          backgroundColor: '#0B2E4F',
+          borderRadius: 0,
+          maxBarThickness: 26
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c){ return ' ' + fmtM(c.parsed.x) + ' (' + fmtPct(c.parsed.x / TOT.real * 100) + ')'; }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: GRID },
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: axisRp }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 11, weight: '400'} }
+          }
+        }
+      }
+    });
+  }
+
+  function renderTopList(){
+    var all = ITEMS.A.concat(ITEMS.B)
+      .filter(function(x){ return x.real > 0; })
+      .sort(function(x, y){ return y.real - x.real; });
+    var max = all[0].real;
+    var wrap = document.getElementById('topItemsWrap');
+    all.forEach(function(it, idx){
+      var row = document.createElement('div');
+      row.className = 'top-row';
+      row.innerHTML =
+        '<div class="top-rank">' + (idx + 1) + '</div>' +
+        '<div>' +
+          '<div class="top-name">' + it.n + '</div>' +
+          '<div class="top-meta">' + fmtPct(it.real / TOT.real * 100) + ' dari total NAC</div>' +
+          '<div class="top-track"><div class="top-fill" style="width:' + (it.real / max * 100).toFixed(1) + '%"></div></div>' +
+        '</div>' +
+        '<div class="top-val">' + fmtM(it.real) + '</div>';
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderUnitTable(){
+    var rows = UNIT_DATA.map(function(u){
+      return {code:u.code, name:u.name, real:u.real * 1e6, tsept:u.tsept * 1e6, sel:(u.real - u.tsept) * 1e6};
+    }).sort(function(x, y){ return y.real - x.real; });
+    var max = rows[0].real;
+    var body = document.getElementById('unitTableBody');
+    rows.forEach(function(u, idx){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="rank">' + (idx + 1) + '</td>' +
+        '<td data-sort="' + u.code + '"><b class="unit-name">' + u.code + '</b><span class="unit-sub">' + u.name + '</span></td>' +
+        '<td class="opt" data-sort="' + u.real + '"><div class="mini-track"><div class="mini-fill" style="width:' + (u.real / max * 100).toFixed(1) + '%"></div></div></td>' +
+        '<td class="num" data-sort="' + u.real + '">' + fmtPct(u.real / TOT.real * 100) + '</td>' +
+        '<td class="num" data-sort="' + u.tsept + '">' + fmtRp(u.tsept) + '</td>' +
+        '<td class="num" data-sort="' + u.sel + '">' + fmtRp(u.sel) + '</td>' +
+        '<td class="num" data-sort="' + u.real + '"><b>' + fmtRp(u.real) + '</b></td>';
+      body.appendChild(tr);
+    });
+
+    document.getElementById('unitTableFoot').innerHTML =
+      '<tr class="total">' +
+        '<td></td><td><b>TOTAL</b></td><td class="opt"></td>' +
+        '<td class="num">100,00%</td>' +
+        '<td class="num">' + fmtRp(TOT.tsept) + '</td>' +
+        '<td class="num">' + fmtRp(TOT.real - TOT.tsept) + '</td>' +
+        '<td class="num">' + fmtRp(TOT.real) + '</td>' +
+      '</tr>';
+  }
+
+  /* ===================== GENERIC SORTABLE TABLE ===================== */
+  function sortTbody(tbody, col, dir){
+    var rows = Array.from(tbody.rows);
+    rows.sort(function(a, b){
+      var av = a.cells[col].getAttribute('data-sort');
+      var bv = b.cells[col].getAttribute('data-sort');
+      var an = parseFloat(av), bn = parseFloat(bv);
+      var r = (!isNaN(an) && !isNaN(bn)) ? (an - bn) : String(av).localeCompare(String(bv), 'id');
+      return dir === 'asc' ? r : -r;
+    });
+    rows.forEach(function(r){ tbody.appendChild(r); });
+  }
+
+  function initSortable(tableId){
+    var table = document.getElementById(tableId);
+    var ths = table.querySelectorAll('thead th.sortable');
+    var state = {col:-1, dir:'asc'};
+    ths.forEach(function(th){
+      var ic = document.createElement('span');
+      ic.className = 'sort-ic';
+      ic.textContent = '↕';
+      th.appendChild(ic);
+      th.title = 'Klik untuk mengurutkan';
+      th.addEventListener('click', function(){
+        var col = +th.getAttribute('data-col');
+        var dir;
+        if (state.col === col) dir = state.dir === 'asc' ? 'desc' : 'asc';
+        else dir = th.getAttribute('data-type') === 'num' ? 'desc' : 'asc';
+        state = {col:col, dir:dir};
+        ths.forEach(function(h){
+          h.classList.remove('sort-asc', 'sort-desc');
+          h.querySelector('.sort-ic').textContent = '↕';
+        });
+        th.classList.add(dir === 'asc' ? 'sort-asc' : 'sort-desc');
+        th.querySelector('.sort-ic').textContent = dir === 'asc' ? '↑' : '↓';
+        sortTbody(table.tBodies[0], col, dir);
+      });
+    });
+  }
+
+  function renderCat(key, sumId, listId){
+    var cat = CAT[key];
+    var list = ITEMS[key].slice().sort(function(x, y){ return y.real - x.real; });
+    var pc = cat.real / cat.y25 * 100;
+
+    document.getElementById(sumId).innerHTML =
+      '<div class="ks"><div class="ks-label">Total ' + cat.name + '</div><div class="ks-val">' + fmtM(cat.real) + '</div></div>' +
+      '<div class="ks"><div class="ks-label">% dari Total NAC</div><div class="ks-val">' + fmtPct(cat.real / TOT.real * 100) + '</div></div>' +
+      '<div class="ks"><div class="ks-label">Realisasi 2025</div><div class="ks-val">' + fmtM(cat.y25) + '</div></div>' +
+      '<div class="ks"><div class="ks-label">Realisasi thd 2025</div><div class="ks-val" style="color:' + pctColNeg(pc) + '">' + fmtPct(pc) + '</div></div>';
+
+    var box = document.getElementById(listId);
+    list.forEach(function(it, idx){
+      var share = cat.real ? it.real / cat.real * 100 : 0;
+      var info;
+      if (it.contra)            info = {tag:'Akun Kontra',       cls:'tag-contra', fill:'status-fill-contra'};
+      else if (it.real < 0)     info = {tag:'Koreksi Negatif',   cls:'tag-risk',   fill:'status-fill-risk'};
+      else if (it.real === 0)   info = {tag:'Belum Terealisasi', cls:'tag-minor',  fill:'status-fill-minor'};
+      else {
+        var sc = shareColor(share);
+        info = {
+          tag:  share >= 10 ? 'Dominan' : (share >= 3 ? 'Signifikan' : 'Minor'),
+          cls:  sc.tag,
+          fill: sc.fill
+        };
+      }
+
+      var vs25 = (it.y25 && it.y25 > 0) ? ratio(it.real, it.y25) : null;
+      var row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<div class="item-main">' +
+          '<span class="item-no">' + (idx + 1) + '</span>' +
+          '<span class="item-name">' + it.n + '</span>' +
+          '<span class="item-tag ' + info.cls + '">' + info.tag + '</span>' +
+        '</div>' +
+        '<div class="item-figures">' +
+          '<div class="fig"><span class="fig-label">Realisasi s/d Nov</span><span class="fig-val">' + fmtRp(it.real) + '</span></div>' +
+          '<div class="fig"><span class="fig-label">Realisasi 2025</span><span class="fig-val">' + (it.y25 === null ? '—' : fmtRp(it.y25)) + '</span></div>' +
+          '<div class="fig"><span class="fig-label">Realisasi thd 2025</span><span class="fig-val">' + (vs25 === null ? '—' : fmtPct(vs25)) + '</span></div>' +
+        '</div>' +
+        '<div class="item-bar-wrap">' +
+          '<div class="item-bar-track"><div class="item-bar-fill ' + info.fill + '" style="width:' + Math.max(0, Math.min(100, share)).toFixed(1) + '%"></div></div>' +
+          '<span class="item-bar-pct">' + fmtPct(share) + ' dari ' + cat.name + '</span>' +
+        '</div>';
+      box.appendChild(row);
+    });
+  }
+
+  function initRincian(){
+    initRincianChart();
+    renderTopList();
+    renderUnitTable();
+    initSortable('unitTable');
+    renderCat('A', 'katSummaryA', 'katItemsA');
+    renderCat('B', 'katSummaryB', 'katItemsB');
+  }
+
+  /* ===================== KPI TAB ===================== */
+  function kpiStatus(p){
+    if (p < 95)  return {tag:'Di Bawah Target Maksimal', cls:'tag-high'};
+    if (p < 100) return {tag:'Hampir Batas', cls:'tag-mid'};
+    return {tag:'Melampaui Target Maksimal', cls:'tag-risk'};
+  }
+  function sgn(v){
+    return (v > 0 ? '+' : '') + n2(v, 2);
+  }
+
+  function initKpi(){
+    var rows = KPI_UNITS.map(function(u){
+      return {
+        n:u.n, rev:u.rev, tsept:u.tsept, real:u.real,
+        pct: u.real / u.tsept * 100,
+        pol: u.tsept / u.real * 100
+      };
+    });
+    var byReal = rows.slice().sort(function(x, y){ return y.real - x.real; });
+    var byPol  = rows.slice().sort(function(x, y){ return y.pol - x.pol; });
+
+    var body = document.getElementById('kpiTableBody');
+    byReal.forEach(function(r, idx){
+      var st = kpiStatus(r.pct);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="rank">' + (idx + 1) + '</td>' +
+        '<td data-sort="' + r.n + '"><b class="unit-name">' + r.n + '</b></td>' +
+        '<td class="num opt" data-sort="' + r.rev + '">' + n2(r.rev, 2) + '</td>' +
+        '<td class="num" data-sort="' + r.tsept + '">' + n2(r.tsept, 2) + '</td>' +
+        '<td class="num" data-sort="' + r.real + '">' + n2(r.real, 2) + '</td>' +
+        '<td class="num" data-sort="' + (r.real - r.tsept) + '">' + sgn(r.real - r.tsept) + '</td>' +
+        '<td class="num" data-sort="' + r.pct + '" style="color:' + pctHex(r.pct) + '">' + fmtPct(r.pct) + '</td>' +
+        '<td data-sort="' + r.pct + '"><span class="item-tag ' + st.cls + '">' + st.tag + '</span></td>';
+      body.appendChild(tr);
+    });
+
+    var totPct = KPI_TOT.real / KPI_TOT.tsept * 100;
+    var stTot = kpiStatus(totPct);
+    document.getElementById('kpiTableFoot').innerHTML =
+      '<tr class="total">' +
+        '<td></td><td><b>TOTAL</b></td>' +
+        '<td class="num opt">' + n2(KPI_TOT.rev, 2) + '</td>' +
+        '<td class="num">' + n2(KPI_TOT.tsept, 2) + '</td>' +
+        '<td class="num">' + n2(KPI_TOT.real, 2) + '</td>' +
+        '<td class="num">' + sgn(KPI_TOT.real - KPI_TOT.tsept) + '</td>' +
+        '<td class="num">' + fmtPct(totPct) + '</td>' +
+        '<td><span class="item-tag ' + stTot.cls + '">' + stTot.tag + '</span></td>' +
+      '</tr>';
+
+    initSortable('kpiTable');
+
+    if (!window.Chart) return;
+
+    KPI_ROWS = rows;
+    var kv = legVis('kpi');
+    charts.kpi = new Chart(document.getElementById('kpiChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: byReal.map(function(r){ return r.n; }),
+        datasets: [
+          {
+            label: 'Target s/d Nov',
+            data: byReal.map(function(r){ return r.tsept; }),
+            backgroundColor: '#C9CED8',
+            borderRadius: 0,
+            maxBarThickness: 16,
+            hidden: !kv[0]
+          },
+          {
+            label: 'Realisasi s/d Nov',
+            data: byReal.map(function(r){ return r.real; }),
+            backgroundColor: byReal.map(function(r){ return pctHex(r.pct); }),
+            borderRadius: 0,
+            maxBarThickness: 16,
+            hidden: !kv[1]
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c){
+                if (c.datasetIndex === 1) {
+                  var r = KPI_SORTED[c.dataIndex];
+                  return ' Realisasi: Rp' + n2(c.parsed.x / 1000, 2) + ' M (' + fmtPct(r.pct) + ')';
+                }
+                return ' Target: Rp' + n2(c.parsed.x / 1000, 2) + ' M';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: GRID },
+            ticks: {
+              color: TICK,
+              font: {family: FONT_SANS, size: 10, weight: '400'},
+              callback: function(v){ return n2(v / 1000, 0) + ' M'; }
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
+          }
+        }
+      }
+    });
+    KPI_SORTED = byReal;
+    legSet('kpi');
+
+    var kpiSel = document.getElementById('kpiSort');
+    if (!kpiSel.querySelector('option[value="custom"]')){
+      var opt = document.createElement('option');
+      opt.value = 'custom'; opt.textContent = 'Sesuai legend'; opt.disabled = true;
+      kpiSel.appendChild(opt);
+    }
+    kpiSel.addEventListener('change', function(e){
+      if (e.target.value === 'custom') return;
+      legParam('kpi', {all:-1, real:1, tsept:0}, e.target.value);
+      legSet('kpi');
+    });
+
+    charts.kpiPct = new Chart(document.getElementById('kpiPctChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: byPol.map(function(r){ return r.n; }),
+        datasets: [{
+          label: 'Pencapaian (%)',
+          data: byPol.map(function(r){ return r.pol; }),
+          backgroundColor: byPol.map(function(r){ return polarHex(r.pol); }),
+          borderRadius: 0,
+          maxBarThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c){ return ' Pencapaian: ' + fmtPct(c.parsed.x); }
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            grid: { color: GRID },
+            ticks: { color: TICK, font: {family: FONT_SANS, size: 10, weight: '400'}, callback: function(v){ return v + '%'; } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: NAVY, font: {family: FONT_SANS, size: 12, weight: '400'} }
+          }
+        }
+      }
+    });
+  }
+
+  /* ===================== SPEEDOMETER KARTU SKOR ===================== */
+  function speedometer(label, amount, reference, basis, cls, colorOverride, maxOverride){
+    var percent = ratio(amount, reference) || 0;
+    var max = maxOverride || Math.max(100, Math.ceil(percent / 25) * 25);
+    var fraction = Math.max(0, Math.min(1, percent / max));
+    var angle = Math.PI + Math.PI * fraction;
+    var x = 80 + 52 * Math.cos(angle), y = 78 + 52 * Math.sin(angle);
+    var color = colorOverride || {teal:'#0E7C7B', gold:'#C9A227', green:'#1E7A4C'}[cls] || '#0B2E4F';
+    var ticks = [0, .25, .5, .75, 1].map(function(t){
+      var a = Math.PI + Math.PI * t;
+      return '<line x1="' + (80 + 56 * Math.cos(a)) + '" y1="' + (78 + 56 * Math.sin(a)) + '" x2="' + (80 + 61 * Math.cos(a)) + '" y2="' + (78 + 61 * Math.sin(a)) + '" stroke="#8D9AAC" stroke-width="1"/>';
+    }).join('');
+    return '<div class="card-gauge" data-amount="' + amount + '" data-reference="' + reference + '" data-percent="' + percent + '" data-max="' + max + '" data-angle="' + (angle * 180 / Math.PI) + '">' +
+      '<svg viewBox="0 0 160 110" role="img" aria-label="Speedometer ' + label + ': ' + fmtPct(percent) + ', ' + basis + '">' +
+        '<title>' + label + ': ' + fmtPct(percent) + ', ' + basis + '</title>' +
+        '<path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="#CED8E3" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="' + color + '" stroke-width="9" stroke-linecap="' + (fraction > 0 ? 'round' : 'butt') + '" pathLength="100" stroke-dasharray="' + (fraction * 100) + ' 100"/>' +
+        ticks + '<line class="gauge-needle" x1="80" y1="78" x2="' + x + '" y2="' + y + '" stroke="#0B2E4F" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<circle cx="80" cy="78" r="4.5" fill="#0B2E4F"/>' +
+        '<text x="8" y="96" font-size="10" fill="#6B7280">0%</text>' +
+        '<text x="153" y="96" text-anchor="end" font-size="10" fill="#6B7280">' + max + '%</text>' +
+        '<text x="80" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#0B2E4F">' + fmtPct(percent) + '</text>' +
+      '</svg><div class="gauge-basis">' + basis + '</div></div>';
+  }
+
+  var TOP_UNIT = UNIT_DATA.reduce(function(m, u){ return Math.max(m, u.real); }, 0) * 1e6;
+  var TOP_BIAYA = ITEMS.A.concat(ITEMS.B).reduce(function(m, x){ return Math.max(m, x.real); }, 0);
+
+  var UNIT_OVER_COUNT = UNIT_DATA.filter(function(u){ return u.real > u.tsept; }).length;
+  var UNIT_OVER_TOTAL = UNIT_DATA.length;
+
+  var GAUGES = {
+    'ov-real':  {amount:TOT.real,    reference:TOT.revisi,    basis:'dari target revisi 2 2026'},
+    'ov-pct':   {amount:TOT.real,    reference:TOT.tsept,     basis:'dari target s/d November'},
+    'ov-unit':  {amount:TOP_UNIT,    reference:TOT.real,      basis:'dari total realisasi NAC'},
+    'ov-biaya': {amount:TOP_BIAYA,   reference:TOT.real,      basis:'dari total realisasi NAC'},
+
+    'kpi-rev':  {amount:KPI_TOT.rev,  reference:TOT.y25 / 1e6, basis:'dari realisasi 2025'},
+    'kpi-tsept':{amount:KPI_TOT.tsept,reference:KPI_TOT.rev,  basis:'dari target revisi 2 2026'},
+    'kpi-real': {amount:KPI_TOT.real, reference:KPI_TOT.tsept, basis:'dari target s/d November'},
+    'kpi-unit': {amount:UNIT_OVER_COUNT, reference:UNIT_OVER_TOTAL, basis:'dari 14 unit pelaksana', color:unitScoreColor(ratio(UNIT_OVER_COUNT, UNIT_OVER_TOTAL) || 0), max:100}
+  };
+
+  function initScoreGauges(){
+    document.querySelectorAll('.card[data-g]').forEach(function(card){
+      var g = GAUGES[card.getAttribute('data-g')];
+      var val = card.querySelector('.value'), lab = card.querySelector('.label');
+      if (!g || !val || !lab || val.closest('.card-score')) return;
+      var cls = ['teal', 'gold', 'green'].filter(function(c){ return card.classList.contains(c); })[0] || '';
+      var score = document.createElement('div');
+      score.className = 'card-score';
+      card.insertBefore(score, val);
+      score.appendChild(val);
+      score.insertAdjacentHTML('beforeend', speedometer(lab.textContent, g.amount, g.reference, g.basis, cls, g.color, g.max));
+    });
+  }
+
+  /* ===================== NOMOR SECTION BERURUTAN ===================== */
+  function numberSections(){
+    document.querySelectorAll('.section-title .num').forEach(function(el, i){
+      el.textContent = String(i + 1).padStart(2, '0');
+    });
+  }
+  numberSections();
+  initScoreGauges();
+
+  /* ===================== TAB SWITCHING ===================== */
+  var TAB_KEY = 'nac.tab.v6';
+  var POS_KEY = 'nac.pos.v6';
+  var VALID_TABS = ['overview', 'rincian', 'kpi', 'insight'];
+  var FIRST_TAB = VALID_TABS[0];
+  var inited = {};
+  var inits = {
+    overview: initOverview,
+    rincian: initRincian,
+    kpi: initKpi,
+    insight: function(){}
+  };
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function sess(){
+    try { return window.sessionStorage; } catch(e) { return null; }
+  }
+  function readSS(key){
+    var s = sess();
+    try { return s && s.getItem(key); } catch(e) { return null; }
+  }
+  function writeSS(key, val){
+    var s = sess();
+    try { if (s) s.setItem(key, val); } catch(e) {}
+  }
+  function forgetTab(){
+    var s = sess();
+    try { if (s) { s.removeItem(TAB_KEY); s.removeItem(POS_KEY); } } catch(e) {}
+  }
+  function tabFromStore(){
+    var t = readSS(TAB_KEY);
+    return VALID_TABS.indexOf(t) >= 0 ? t : FIRST_TAB;
+  }
+  function posFromStore(){
+    var n = parseInt(readSS(POS_KEY), 10);
+    return n > 0 ? n : 0;
+  }
+  function navType(){
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (e && e.type) return e.type;
+      if (performance.navigation) return performance.navigation.type === 1 ? 'reload' : 'navigate';
+    } catch(e) {}
+    return 'navigate';
+  }
+
+  var wantPos = 0;
+  var retry = [];
+  function stopRetry(){
+    retry.forEach(clearTimeout); retry = [];
+  }
+  function showPos(y){
+    stopRetry();
+    wantPos = y > 0 ? y : 0;
+    writeSS(POS_KEY, String(wantPos));
+    window.scrollTo(0, wantPos);
+    if (wantPos > 0) [120, 400, 900].forEach(function(d){
+      retry.push(setTimeout(function(){ window.scrollTo(0, wantPos); }, d));
+    });
+  }
+
+  var queued = false;
+  window.addEventListener('scroll', function(){
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function(){
+      queued = false;
+      var y = Math.round(window.scrollY || (document.scrollingElement ? document.scrollingElement.scrollTop : 0));
+      if (Math.abs(y - wantPos) > 4) stopRetry();
+      wantPos = y;
+      writeSS(POS_KEY, String(y));
+    });
+  }, {passive: true});
+  window.addEventListener('pagehide', function(){ writeSS(POS_KEY, String(wantPos)); });
+
+  function activate(name, y){
+    var tab = VALID_TABS.indexOf(name) >= 0 ? name : FIRST_TAB;
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.classList.toggle('active', t.getAttribute('data-tab') === tab);
+    });
+    document.querySelectorAll('.panel').forEach(function(p){
+      p.classList.toggle('active', p.id === 'tab-' + tab);
+    });
+    if (!inited[tab]) {
+      inits[tab]();
+      inited[tab] = true;
+    }
+    writeSS(TAB_KEY, tab);
+    showPos(y || 0);
+    setTimeout(function(){
+      Object.values(charts).forEach(function(c){ c && c.resize(); });
+      window.scrollTo(0, wantPos);
+    }, 100);
+  }
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      activate(t.getAttribute('data-tab'), 0);
+    });
+  });
+
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) { forgetTab(); activate(FIRST_TAB, 0); }
+  });
+
+  (function start(){
+    if (navType() === 'reload') activate(tabFromStore(), posFromStore());
+    else { forgetTab(); activate(FIRST_TAB, 0); }
+  })();
+
+})();
+</script>
+</body>
+</html>
