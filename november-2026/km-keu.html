@@ -203,6 +203,12 @@ button,select,input{font-family:inherit}
 .fig-val{font-size:14px;color:var(--navy-d);font-weight:600;font-variant-numeric:tabular-nums}
 .fig-val.accent{color:var(--navy);font-weight:700}
 
+/* Angka rincian 10_1a: 2 baris x 5 kolom agar sejajar */
+.item-figures-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 24px;margin-bottom:16px}
+.item-figures-grid .fig-val{overflow-wrap:anywhere}
+@media(max-width:1050px){.item-figures-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.item-figures-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* BAR PROGRES (skala dengan label) */
 .bar-block{margin-top:14px}
 .bar-title{font-size:11px;font-weight:700;color:var(--navy-d);margin-bottom:6px}
@@ -317,7 +323,7 @@ button,select,input{font-family:inherit}
       Posisi realisasi s.d. November 2026 dibandingkan target s.d. November 2026 dan target penuh tahun 2026.
     </p>
     <div class="metabar">
-      <div>Rata-rata Capaian s.d November<strong>165,32%</strong></div>
+      <div>Rata-rata Capaian s.d. November<strong>165,32%</strong></div>
       <div>Skor Setelah Cap 110%<strong>104,82%</strong></div>
       <div>Rata-rata thd Target Tahunan<strong>95,22%</strong></div>
       <div>Indikator Mencapai atau Melampaui Target<strong>2 / 3</strong></div>
@@ -348,7 +354,7 @@ button,select,input{font-family:inherit}
   </div>
 
   <div class="section">
-    <h2 class="section-title"><span class="num">02</span>Capaian per KPI thd Target s.d November 2026</h2>
+    <h2 class="section-title"><span class="num">02</span>Capaian per KPI thd Target s.d. November 2026</h2>
     <div class="rule"></div>
     <p class="intro">Speedometer skala 0 sampai batas atas yang menyesuaikan capaian. Urutan mengikuti nomor indikator (10_1, 10_2, 10_3).</p>
     <div class="cards" id="gaugeGrid"></div>
@@ -356,8 +362,8 @@ button,select,input{font-family:inherit}
     <h3 class="sub-title">Rincian per Indikator</h3>
     <div class="strip detail-score-strip">
       <div><div class="k">Jumlah Indikator / Bobot per Indikator</div><div class="big">3 / 1,33</div></div>
-      <div><div class="k">Perolehan Bobot s.d November</div><div class="big">3,92</div></div>
-      <div class="st-green"><div class="k">Rata-rata Capaian s.d November</div><div class="big">165,32%</div></div>
+      <div><div class="k">Perolehan Bobot s.d. November</div><div class="big">3,92</div></div>
+      <div class="st-green"><div class="k">Rata-rata Capaian s.d. November</div><div class="big">165,32%</div></div>
       <div class="st-yellow"><div class="k">Rata-rata Capaian thd Target Tahunan</div><div class="big">95,22%</div></div>
     </div>
 
@@ -372,16 +378,21 @@ button,select,input{font-family:inherit}
       <div class="item-formula">
         Formula: Kesesuaian Realisasi Anggaran Kas Investasi terhadap BA Komitmen Penyerapan AKI &middot; Satuan % &middot; Bobot 1,33
       </div>
-      <div class="item-figures">
-        <div class="fig"><span class="fig-label">Target s.d November 2026</span><span class="fig-val">95&ndash;105%</span></div>
-        <div class="fig"><span class="fig-label">Realisasi</span><span class="fig-val accent">89,74%</span></div>
-        <div class="fig"><span class="fig-label">% Capaian s.d November</span><span class="fig-val" style="color:var(--red);font-weight:700">94,46%</span></div>
-        <div class="fig"><span class="fig-label">Target Tahunan 2026</span><span class="fig-val">95&ndash;105%</span></div>
-        <div class="fig"><span class="fig-label">% Capaian thd Target Tahunan</span><span class="fig-val" style="color:var(--red);font-weight:700">76,58%</span></div>
+            <div class="item-figures item-figures-grid">
+        <div class="fig"><span class="fig-label">Target s.d. November (Rp M)</span><span class="fig-val">Rp1.360,47 M</span></div>
+        <div class="fig"><span class="fig-label">Target s.d. November</span><span class="fig-val">95&ndash;105%</span></div>
+        <div class="fig"><span class="fig-label">Realisasi s.d. November (Rp M)</span><span class="fig-val accent">Rp1.220,85 M</span></div>
+        <div class="fig"><span class="fig-label">Realisasi s.d. November</span><span class="fig-val accent">89,74%</span></div>
+        <div class="fig"><span class="fig-label">% Capaian s.d. November</span><span class="fig-val" style="color:var(--red);font-weight:700">94,46%</span></div>
+        <div class="fig"><span class="fig-label">Target Tahunan (Rp M)</span><span class="fig-val">Rp1.678,20 M</span></div>
+        <div class="fig"><span class="fig-label">Target Tahunan</span><span class="fig-val">95&ndash;105%</span></div>
+        <div class="fig"><span class="fig-label">Realisasi (Rp M)</span><span class="fig-val accent">Rp1.220,85 M</span></div>
+        <div class="fig"><span class="fig-label">Realisasi (%)</span><span class="fig-val accent">72,75%</span></div>
+        <div class="fig"><span class="fig-label">% Capaian Tahunan</span><span class="fig-val" style="color:var(--red);font-weight:700">76,58%</span></div>
       </div>
 
       <div class="range-block">
-        <div class="progress-heading" style="--position:15.8000%"><div class="range-title">Posisi Realisasi dalam Rentang Target (skala 85%&ndash;115%)</div><span class="progress-value">89,74%</span></div>
+        <div class="progress-heading" style="--position:15.8000%"><div class="range-title">Realisasi s.d. Nov</div><span class="progress-value">89,74%</span></div>
         <div class="range-track">
           <div class="range-band" style="left:33.33%; width:33.33%"></div>
           <div class="range-target-mark" aria-label="Titik acuan 100%"></div>
@@ -396,7 +407,7 @@ button,select,input{font-family:inherit}
       </div>
 
       <div class="bar-block">
-        <div class="progress-heading" style="--position:31.4867%"><div class="bar-title">Skor Capaian s.d November</div><span class="progress-value">94,46%</span></div>
+        <div class="progress-heading" style="--position:31.4867%"><div class="bar-title">Capaian s.d. Nov</div><span class="progress-value">94,46%</span></div>
         <div class="bar-track">
           <div class="bar-fill" data-status="below" data-value="94.46" style="width:31.4867%"></div>
           <div class="bar-mark" style="left:33.33%"></div>
@@ -407,6 +418,18 @@ button,select,input{font-family:inherit}
           <span class="r" style="left:33.33%">100%</span>
           <span class="l cap" style="left:36.67%">Capping KM 110%</span>
           <span class="r" style="left:100%">300%</span>
+        </div>
+      </div>
+      <div class="bar-block">
+        <div class="progress-heading" style="--position:51.0533%"><div class="bar-title">Capaian Tahunan (Des 2026)</div><span class="progress-value">76,58%</span></div>
+        <div class="bar-track sm">
+          <div class="bar-fill" data-status="below" data-value="76.58" style="width:51.0533%"></div>
+          <div class="bar-mark" style="left:66.67%"></div>
+        </div>
+        <div class="sr">
+          <span class="l" style="left:0">0%</span>
+          <span class="c" style="left:66.67%">100%</span>
+          <span class="r" style="left:100%">150%</span>
         </div>
       </div>
       <div class="criteria-legend" aria-label="Kriteria warna capaian">
@@ -429,15 +452,27 @@ button,select,input{font-family:inherit}
         Formula: Nilai usulan penghapusan ATTB yang selesai diverifikasi oleh DIV AKT &middot; Satuan Rp Juta &middot; Bobot 1,33
       </div>
       <div class="item-figures">
-        <div class="fig"><span class="fig-label">Target s.d November 2026</span><span class="fig-val">Rp18.098,94 Jt</span></div>
+        <div class="fig"><span class="fig-label">Target s.d. November</span><span class="fig-val">Rp18.098,94 Jt</span></div>
         <div class="fig"><span class="fig-label">Realisasi</span><span class="fig-val accent">Rp51.852,50 Jt</span></div>
-        <div class="fig"><span class="fig-label">% capaian s.d November</span><span class="fig-val accent">286,49%</span></div>
-        <div class="fig"><span class="fig-label">Target Tahunan 2026</span><span class="fig-val">Rp60.329,80 Jt</span></div>
-        <div class="fig"><span class="fig-label">% capaian thd Target Tahunan</span><span class="fig-val" style="color:var(--red);font-weight:700">85,95%</span></div>
+        <div class="fig"><span class="fig-label">% capaian s.d. November</span><span class="fig-val accent">286,49%</span></div>
+        <div class="fig"><span class="fig-label">Target Tahunan</span><span class="fig-val">Rp60.329,80 Jt</span></div>
+        <div class="fig"><span class="fig-label">% capaian Tahunan</span><span class="fig-val" style="color:var(--red);font-weight:700">85,95%</span></div>
       </div>
 
       <div class="bar-block">
-        <div class="progress-heading" style="--position:95.4967%"><div class="bar-title">Skor Capaian s.d November</div><span class="progress-value end-aligned">286,49%</span></div>
+        <div class="progress-heading" style="--position:86.4208%"><div class="bar-title">Realisasi s.d. Nov</div><span class="progress-value">Rp51.852,50 Jt</span></div>
+        <div class="bar-track" style="height:30px">
+          <div class="bar-fill" data-status="met" data-value="51852.5" style="width:86.4208%"></div>
+          <div class="bar-mark" style="top:-7px;height:44px;left:30.1649%"></div>
+        </div>
+        <div class="sr">
+          <span class="l" style="left:0">Rp0</span>
+          <span class="c" style="left:30.1649%">Target Rp18.098,94 Jt</span>
+          <span class="r" style="left:100%">Rp60.000 Jt</span>
+        </div>
+      </div>
+      <div class="bar-block">
+        <div class="progress-heading" style="--position:95.4967%"><div class="bar-title">Capaian s.d. Nov</div><span class="progress-value end-aligned">286,49%</span></div>
         <div class="bar-track">
           <div class="bar-fill" data-status="met" data-value="286.49" style="width:95.4967%"></div>
           <div class="bar-mark" style="left:33.33%"></div>
@@ -452,7 +487,7 @@ button,select,input{font-family:inherit}
       </div>
 
       <div class="bar-block">
-        <div class="progress-heading" style="--position:57.3000%"><div class="bar-title">Progres thd Target Penuh Tahun (Des 2026)</div><span class="progress-value">85,95%</span></div>
+        <div class="progress-heading" style="--position:57.3000%"><div class="bar-title">Capaian Tahunan (Des 2026)</div><span class="progress-value">85,95%</span></div>
         <div class="bar-track sm">
           <div class="bar-fill" data-status="below" data-value="85.95" style="width:57.3000%"></div>
           <div class="bar-mark" style="left:66.67%"></div>
@@ -483,15 +518,27 @@ button,select,input{font-family:inherit}
         Formula: Kesesuaian Realisasi Anggaran NAC terhadap SKAO terbit &middot; Satuan Rp Miliar &middot; Bobot 1,33
       </div>
       <div class="item-figures">
-        <div class="fig"><span class="fig-label">Target s.d November 2026</span><span class="fig-val">Rp331,71 M</span></div>
+        <div class="fig"><span class="fig-label">Target s.d. November</span><span class="fig-val">Rp331,71 M</span></div>
         <div class="fig"><span class="fig-label">Realisasi</span><span class="fig-val accent">Rp288,43 M</span></div>
-        <div class="fig"><span class="fig-label">% capaian s.d November</span><span class="fig-val" style="color:var(--green);font-weight:700">115,01%</span></div>
-        <div class="fig"><span class="fig-label">Target Tahunan 2026</span><span class="fig-val">Rp355,12 M</span></div>
-        <div class="fig"><span class="fig-label">% capaian thd Target Tahunan</span><span class="fig-val accent">123,12%</span></div>
+        <div class="fig"><span class="fig-label">% capaian s.d. November</span><span class="fig-val" style="color:var(--green);font-weight:700">115,01%</span></div>
+        <div class="fig"><span class="fig-label">Target Tahunan</span><span class="fig-val">Rp355,12 M</span></div>
+        <div class="fig"><span class="fig-label">% capaian Tahunan</span><span class="fig-val accent">123,12%</span></div>
       </div>
 
       <div class="bar-block">
-        <div class="progress-heading" style="--position:38.3367%"><div class="bar-title">Skor Capaian s.d November</div><span class="progress-value">115,01%</span></div>
+        <div class="progress-heading" style="--position:57.6860%"><div class="bar-title">Realisasi s.d. Nov: realisasi 81,22% dari pagu tahunan &middot; sisa pagu Rp66,69 M</div><span class="progress-value">Rp288,43 M</span></div>
+        <div class="bar-track" style="height:30px">
+          <div class="bar-fill" data-status="met" data-value="288.43" style="width:57.6860%"></div>
+          <div class="bar-mark" style="top:-7px;height:44px;left:66.3420%"></div>
+        </div>
+        <div class="sr">
+          <span class="l" style="left:0">Rp0</span>
+          <span class="c" style="left:66.3420%">Target Rp331,71 M</span>
+          <span class="r" style="left:100%">Rp500 M</span>
+        </div>
+      </div>
+      <div class="bar-block">
+        <div class="progress-heading" style="--position:38.3367%"><div class="bar-title">Capaian s.d. Nov</div><span class="progress-value">115,01%</span></div>
         <div class="bar-track">
           <div class="bar-fill" data-status="met" data-value="115.01" style="width:38.3367%"></div>
           <div class="bar-mark" style="left:33.33%"></div>
@@ -506,7 +553,7 @@ button,select,input{font-family:inherit}
       </div>
 
       <div class="bar-block">
-        <div class="progress-heading" style="--position:82.0800%"><div class="bar-title">Realisasi 81,22% dari pagu tahunan &middot; sisa pagu Rp66,69 M &middot; waktu berjalan 91,67% (11/12 bulan)</div><span class="progress-value">123,12%</span></div>
+        <div class="progress-heading" style="--position:82.0800%"><div class="bar-title">Capaian Tahunan (Des 2026)</div><span class="progress-value">123,12%</span></div>
         <div class="bar-track sm">
           <div class="bar-fill" data-status="met" data-value="123.12" style="width:82.0800%"></div>
           <div class="bar-mark" style="left:66.67%"></div>
@@ -527,18 +574,18 @@ button,select,input{font-family:inherit}
   </div>
 
   <div class="section">
-    <h2 class="section-title"><span class="num">03</span>Perbandingan Capaian: s.d November vs Target Tahunan</h2>
+    <h2 class="section-title"><span class="num">03</span>Perbandingan Capaian: s.d. November vs Target Tahunan</h2>
     <div class="rule"></div>
 
     <div class="box">
       <h3>% Capaian thd Target per Indikator</h3>
-      <div class="chart-sub">Diurutkan dari capaian terbesar ke terkecil. Gunakan dropdown untuk mengurutkan berdasarkan capaian s.d November atau capaian tahunan.</div>
+      <div class="chart-sub">Diurutkan dari capaian terbesar ke terkecil. Gunakan dropdown untuk mengurutkan berdasarkan capaian s.d. November atau capaian tahunan.</div>
       <div class="ctrl-row">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="chart-toolbar"><label for="cmpSort">Urutkan</label>
             <select id="cmpSort">
               <option value="all" selected>Semua parameter</option>
-              <option value="sep">% thd Target s.d November</option>
+              <option value="sep">% thd Target s.d. November</option>
               <option value="annual">% thd Target Tahunan</option>
             </select></div>
           <div class="mode-toggle">
@@ -557,13 +604,13 @@ button,select,input{font-family:inherit}
 
     <div class="grid">
       <div class="box">
-        <h3>% Capaian s.d November</h3>
+        <h3>% Capaian s.d. November</h3>
         <div class="chart-sub">Persentase capaian per indikator dihitung tergantung polaritas KPI. Untuk KPI 10_1 Pengendalian AKI (polaritas range), % capaian dihitung <b>realisasi &divide; batas bawah (95%)</b>. Untuk KPI 10_2 Usulan Penghapusan ATTB (polaritas positif), % capaian dihitung <b>realisasi &divide; target</b>. Untuk KPI 10_3 Pengendalian NAC (polaritas negatif), % capaian dihitung <b>target &divide; realisasi</b>.</div>
         <div class="ctrl-row">
           <div class="chart-toolbar"><label for="trendSort">Urutkan</label>
             <select id="trendSort">
               <option value="all" selected>Semua parameter</option>
-              <option value="sep">% Capaian s.d November</option>
+              <option value="sep">% Capaian s.d. November</option>
             </select></div>
           <div class="leg-wrap">
             <div class="leg" id="trendLeg"></div>
@@ -1021,12 +1068,12 @@ button,select,input{font-family:inherit}
   }
 
   defLegend('cmp','cmpLeg',[
-    {label:'% thd Target s.d November 2026', color:C.pln},
+    {label:'% thd Target s.d. November 2026', color:C.pln},
     {label:'% thd Target Tahunan 2026', color:C.gold},
     {label:'Target 100%', color:C.red}
   ]);
   defLegend('trend','trendLeg',[
-    {label:'% Capaian s.d November', color:C.pln},
+    {label:'% Capaian s.d. November', color:C.pln},
     {label:'Target 100%', color:C.red}
   ]);
   defLegend('pace','paceLeg',[
@@ -1102,7 +1149,7 @@ button,select,input{font-family:inherit}
   var ST = { cmp:{mode:'raw', sort:'all'}, trend:{sort:'all'}, pace:{sort:'all'}, annual:{sort:'all'} };
   var NOTES = {
     raw:'Nilai riil menampilkan capaian apa adanya. Indikator b (286,49%) dan c (115,01%) ditampilkan tanpa batas cap.',
-    capped:'Mode cap 110% menampilkan nilai yang dipakai dalam perhitungan skor Kontrak Manajemen. Skor rata-rata s.d November menjadi 104,82%.'
+    capped:'Mode cap 110% menampilkan nilai yang dipakai dalam perhitungan skor Kontrak Manajemen. Skor rata-rata s.d. November menjadi 104,82%.'
   };
   var compareNote = document.getElementById('compareNote');
 
@@ -1115,7 +1162,7 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: sep,
       datasets:[
-        {type:'bar', label:'% thd Target s.d November 2026', data:sep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
+        {type:'bar', label:'% thd Target s.d. November 2026', data:sep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
         {type:'bar', label:'% thd Target Tahunan 2026', data:ann, backgroundColor:C.gold, borderRadius:0, maxBarThickness:72, categoryPercentage:.9, barPercentage:.95},
         {type:'line', edgeReference:true, label:'Target 100%', data:[100,100,100], borderColor:C.red, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
@@ -1134,7 +1181,7 @@ button,select,input{font-family:inherit}
       labels: DATA.labels,
       sortVals: DATA.capaianSep,
       datasets:[
-        {type:'bar', label:'% Capaian s.d November', data:DATA.capaianSep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:44},
+        {type:'bar', label:'% Capaian s.d. November', data:DATA.capaianSep, backgroundColor:C.pln, borderRadius:0, maxBarThickness:44},
         {type:'line', edgeReference:true, label:'Target 100%', data:[100,100,100], borderColor:C.red, borderDash:[6,4], borderWidth:2, pointRadius:0, fill:false}
       ],
       options: barOpts()
@@ -1373,7 +1420,7 @@ button,select,input{font-family:inherit}
   }
 
   var SUMMARY = [
-    {cls:'', label:'Rata-rata Capaian s.d November', value:165.32, basis:'Rata-rata dari 3 indikator (nilai riil)'},
+    {cls:'', label:'Rata-rata Capaian s.d. November', value:165.32, basis:'Rata-rata dari 3 indikator (nilai riil)'},
     {cls:'gold', label:'Indikator Tertinggi', value:286.49, basis:'b. Usulan Penghapusan ATTB'},
     {cls:'teal', label:'Indikator Terendah', value:94.46, basis:'a. Pengendalian AKI (polaritas range)'},
     {cls:'green', label:'Skor Kontrak Manajemen', value:104.82, basis:'Setelah capping 110% pada indikator b dan c'}

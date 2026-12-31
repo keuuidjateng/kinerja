@@ -295,7 +295,7 @@
           <div class="card teal" data-g="ov-terk"><div class="label">Terkontrak (% thd Total Komitmen)</div><div class="value">Rp2.466,5 M</div><div class="delta pos">99,41% dari Total Komitmen</div><div class="small">Nilai SPK terkontrak</div></div>
           <div class="card gold" data-g="ov-sisa"><div class="label">Sisa SKKI Belum Komitmen (% thd SKKI)</div><div class="value">Rp82,4 M</div><div class="delta neg">3,21% dari SKKI</div><div class="small">Didominasi SAR &amp; SRN</div></div>
           <div class="card green" data-g="ov-pb"><div class="label">Permintaan Bayar (% thd Terkontrak)</div><div class="value">Rp1.677,7 M</div><div class="delta pos">68,03% dari Terkontrak</div><div class="small">Tertagih s.d. November</div></div>
-          <div class="card teal" data-g="ov-rb"><div class="label">Realisasi Bayar (% thd AKI)</div><div class="value">Rp1.220,9 M</div><div class="delta pos">72,75% dari AKI</div><div class="small">Selisih AKI Rp457,3 M</div></div>
+          <div class="card teal" data-g="ov-rb"><div class="label">Realisasi Bayar (% thd AKI Tahunan)</div><div class="value">Rp1.220,9 M</div><div class="delta pos">72,75% dari AKI</div><div class="small">Selisih AKI Rp457,3 M</div></div>
         </div>
 
         <div class="grid">
@@ -358,9 +358,9 @@
         <div class="rule"></div>
 
         <div class="cards">
-          <div class="card" data-g="bl-aki"><div class="label">Total AKI</div><div class="value">Rp1.678,2 M</div><div class="small">Jan–Des terjadwal</div></div>
-          <div class="card teal" data-g="bl-rb"><div class="label">Total Realisasi Bayar</div><div class="value">Rp1.220,9 M</div><div class="small">Realisasi s.d. November</div></div>
-          <div class="card green" data-g="bl-pct"><div class="label">% Realisasi thd AKI</div><div class="value">72,75%</div><div class="delta neg">Belum tuntas</div><div class="small">Kumulatif s.d. November</div></div>
+          <div class="card" data-g="bl-aki"><div class="label">AKI</div><div class="value">Rp1.678,2 M</div><div class="small">Jan–Des terjadwal</div></div>
+          <div class="card teal" data-g="bl-rb"><div class="label">Realisasi Bayar</div><div class="value">Rp1.220,9 M</div><div class="small">Realisasi s.d. November</div></div>
+          <div class="card green" data-g="bl-pct"><div class="label">% Realisasi thd AKI Tahunan (s.d. Des)</div><div class="value">72,75%</div><div class="delta neg">Belum tuntas</div><div class="small">Realisasi Bayar s.d. Nov thd AKI s.d. Des</div></div>
           <div class="card gold" data-g="bl-saldo"><div class="label">Saldo AKI November</div><div class="value">Rp139,6 M</div><div class="delta neg">Perlu monitoring</div><div class="small">AKI Nov Rp235,6 M − realisasi Rp96,0 M</div></div>
         </div>
 
@@ -2741,6 +2741,9 @@ const BID = {skki:sum(bidangData,u=>u.skki), kon:sum(bidangData,u=>u.kon), rb:su
 const UNT = {skki:sum(unitData,u=>u.skki), kon:sum(unitData,u=>u.kon), rb:sum(unitData,u=>u.rb), sisa:sum(unitData,u=>u.sisa)};
 const mOkt = monthly.find(m=>m.b==='Okt');
 const mNov = monthly.find(m=>m.b==='Nov');
+const mSdNov = monthly.slice(0, LAST_REAL_IDX+1);
+const mAkiSdNov = sum(mSdNov, m=>m.aki||0);
+const mRealSdNov = sum(mSdNov, m=>m.real||0);
 
 const GAUGES = {
   'ov-ai':     {amount:TOT.ai,    reference:TOT.ai,    basis:'Dari total AI'},
@@ -2753,8 +2756,8 @@ const GAUGES = {
   'ov-pb':     {amount:TOT.pb,    reference:TOT.spk,   basis:'Dari Terkontrak'},
 
   'bl-aki':    {amount:mAkiTot,   reference:TOT.ai,    basis:'Dari Nilai AI'},
-  'bl-rb':     {amount:mRealTot,  reference:mAkiTot,   basis:'Dari AKI'},
-  'bl-pct':    {amount:mRealTot,  reference:mAkiTot,   basis:'Dari AKI'},
+  'bl-rb':     {amount:mRealSdNov, reference:mAkiSdNov, basis:'Dari AKI s.d. Nov'},
+  'bl-pct':    {amount:mRealTot,  reference:mAkiTot,   basis:'Dari AKI Tahunan'},
   'bl-saldo':  {amount:mNov.aki-mNov.real, reference:mNov.aki, basis:'Dari AKI November'},
 
   'pg-prk':    {amount:TOT.prkK,  reference:TOT.prkT,  basis:'Dari total PRK'},
